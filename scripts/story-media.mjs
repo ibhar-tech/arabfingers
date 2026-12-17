@@ -15,6 +15,9 @@
  *        whatever the fleet has already made into public/images/spots/<name>.webp; also cuts each
  *        story's card cover from the scene number listed under "covers"
  *
+ * <slug> is a story (lib/stories.ts) or a vegetable (lib/vegetables.ts). A vegetable's pictures are
+ * described in scripts/assets/vegetable-art.json; its first page is a cut-out on a transparent background.
+ *
  * Paths must match lib/storyMedia.ts. Fleet output folders must sit under one of the
  * bridge's allowed roots, hence gc_pro_plus/arabfingers. Arabic never goes in a picture.
  */
@@ -25,6 +28,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { stories } from "../lib/stories.ts";
+import { vegetables } from "../lib/vegetables.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FLEET_OUT = join(homedir(), "Desktop/gc_pro_plus/arabfingers");
@@ -33,6 +37,7 @@ const WHISPER = join(homedir(), "socials/workers");
 const NO_TEXT = "STRICT: zero text, zero letters, zero numbers, zero logos, zero signatures.";
 const STYLE = readFileSync(join(ROOT, "scripts/assets/story-style.txt"), "utf8").trim();
 const CAST = JSON.parse(readFileSync(join(ROOT, "scripts/assets/story-cast.json"), "utf8"));
+const VEG_ART = JSON.parse(readFileSync(join(ROOT, "scripts/assets/vegetable-art.json"), "utf8"));
 const TTS = { accounts: [2, 3, 5, 6, 1, 4], allow_u0: false, model: "gemini-3.8-flash-tts" };
 const STYLE_AR =
   "Warm, gentle bedtime storyteller reading a picture book aloud to a 4-year-old in clear Modern Standard Arabic. Slow, calm pace, every vowel and case ending pronounced exactly as written in the tashkeel, a small pause at each full stop, smiling tone.";
@@ -49,9 +54,11 @@ const write = (p, data) => {
   writeFileSync(p, typeof data === "string" ? data : JSON.stringify(data, null, 1) + "\n");
 };
 const story = () => {
+  const v = vegetables.find((x) => x.slug === slug);
+  if (v) return { set: "vegetables", titleEn: v.nameEn, scenes: v.pages };
   const s = stories.find((x) => x.slug === slug);
-  if (!s) throw new Error(`unknown story slug: ${slug}`);
-  return s;
+  if (s) return { set: "stories", titleEn: s.titleEn, scenes: s.scenes };
+  throw new Error(`unknown slug: ${slug}`);
 };
 /** The fleet saves an item as <name>.<ext>; take whatever image/audio it chose. */
 const find = (dir, name, exts) => {
@@ -62,12 +69,22 @@ const sh = (bin, args) => execFileSync(bin, args, { stdio: ["ignore", "pipe", "p
 
 function jobs() {
   const s = story();
-  const cast = CAST[slug];
-  if (!cast) throw new Error(`add a cast line for ${slug} to scripts/assets/story-cast.json`);
+  const veg = s.set === "vegetables" ? VEG_ART[slug] : undefined;
+  const cast = veg ? veg.cast : CAST[slug];
+  if (!cast) throw new Error(`describe ${slug} in scripts/assets/${s.set === "vegetables" ? "vegetable-art" : "story-cast"}.json`);
   const voiceAr = flag("voice-ar"), voiceEn = flag("voice-en");
   if (!voiceAr || !voiceEn) throw new Error("--voice-ar and --voice-en are required");
   const out = join(FLEET_OUT, slug);
   const dir = join(WORK, slug);
+  if (veg)
+    write(join(dir, "hello.json"), {
+      name: `arabfingers_${slug}_hello`,
+      title: `ArabFingers vegetable ${slug} cut-out`,
+      kind: "aistudio_image",
+      output_dir: join(out, "images"),
+      config: { accounts: [1, 3, 4, 6], aspect_ratio: "3:4", resolution: "2K", background: "Transparent" },
+      items: [{ name: pad2(0), prompt: `${cast} ${veg.pages[0]} A single die-cut sticker of the character alone, with no ground, no shadow, no border and nothing behind it. Hand-painted in soft watercolour and coloured pencil with fine loose ink outlines, like a cosy picture book. ${NO_TEXT}` }],
+    });
   write(join(dir, "images.json"), {
     name: `arabfingers_${slug}_images`,
     title: `ArabFingers story ${slug} scene paintings`,
@@ -76,8 +93,10 @@ function jobs() {
     config: { accounts: [1, 3, 4, 6], aspect_ratio: "4:3", resolution: "2K", background: "Opaque" },
     items: s.scenes.map((sc, i) => ({
       name: pad2(i),
-      prompt: `Character guide (draw only the characters this moment needs): ${cast} Illustrate scene ${i + 1} of ${s.scenes.length} of the story "${s.titleEn}": ${sc.en} Show the moment through pose and expression, with no speech bubbles. ${STYLE} ${NO_TEXT}`,
-    })),
+      prompt: veg
+        ? `${cast} ${veg.pages[i]} No speech bubbles. ${STYLE} ${NO_TEXT}`
+        : `Character guide (draw only the characters this moment needs): ${cast} Illustrate scene ${i + 1} of ${s.scenes.length} of the story "${s.titleEn}": ${sc.en} Show the moment through pose and expression, with no speech bubbles. ${STYLE} ${NO_TEXT}`,
+    })).slice(veg ? 1 : 0),
   });
   for (const [lang, voice, style] of [["ar", voiceAr, flag("style-ar") ?? STYLE_AR], ["en", voiceEn, flag("style-en") ?? STYLE_EN]]) {
     write(join(dir, `tts_${lang}.json`), {
@@ -86,7 +105,7 @@ function jobs() {
       kind: "aistudio_tts",
       output_dir: join(out, `tts_${lang}`),
       config: { voice, style, ...TTS },
-      items: s.scenes.map((sc, i) => ({ name: pad2(i), text: lang === "ar" ? sc.ar : sc.en })),
+      items: s.scenes.map((sc, i) => ({ name: pad2(i), text: (lang === "ar" ? sc.ar : sc.en).replaceAll("\n", " ") })),
     });
   }
   if (process.argv.includes("--frame")) {
@@ -118,14 +137,15 @@ const plain = (t) => t.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[^\p
 
 async function finish() {
   const s = story();
-  const img = join(ROOT, "public/images/stories", slug), aud = join(ROOT, "public/audio/stories", slug);
+  const img = join(ROOT, "public/images", s.set, slug), aud = join(ROOT, "public/audio", s.set, slug);
   mkdirSync(img, { recursive: true });
   mkdirSync(aud, { recursive: true });
   const timings = { v: 1, ar: [], en: [] };
   const qa = [`# ${slug} narration QA\n\nWhisper's text has no tashkeel, so "ok" proves the words, not the vowels:\na person must still listen for vowels and case endings.\n`];
   for (let i = 0; i < s.scenes.length; i++) {
     const src = find(join(FLEET_OUT, slug, "images"), pad2(i), ["png", "jpg", "jpeg", "webp"]);
-    if (src) await toWebp(src, join(img, `${pad2(i)}.webp`), 1000, 68);
+    if (src && s.set === "vegetables" && i === 0) await sharp(src).trim().resize({ height: 900 }).webp({ quality: 72 }).toFile(join(img, "01.webp"));
+    else if (src) await toWebp(src, join(img, `${pad2(i)}.webp`), 1000, 68);
     else qa.push(`- MISSING image ${pad2(i)}`);
   }
   for (const lang of ["ar", "en"]) {
