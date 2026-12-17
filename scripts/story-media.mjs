@@ -87,17 +87,17 @@ function jobs() {
   }
   if (process.argv.includes("--frame")) {
     const desk = "seen from directly above, lying on a pale sage-green painted wooden desk with soft window light";
-    write(join(WORK, "_frame/frame.json"), {
-      name: "arabfingers_storybook_frame",
-      title: "ArabFingers storybook frame",
-      kind: "aistudio_image",
-      output_dir: join(FLEET_OUT, "_frame"),
-      config: { accounts: [1, 3, 4, 6], aspect_ratio: "16:10", resolution: "2K", background: "Opaque" },
-      items: [
-        { name: "frame", prompt: `A hand-painted open spiral-bound sketchbook ${desk}: two large completely blank warm cream pages with deckled edges and faint paper grain, brass spiral rings down the centre, a deep leaf-green cloth cover showing around the pages, a strip of saffron washi tape on one top corner, a terracotta ribbon bookmark hanging from the bottom, a coloured pencil and a small olive sprig resting on the desk at the edges. The two pages fill most of the picture and are empty. Soft watercolour and gouache, cosy picture-book style. ${NO_TEXT}` },
-        { name: "page", prompt: `A single hand-painted portrait sheet of warm cream sketchbook paper ${desk}: deckled edges, faint paper grain, completely blank, filling almost the whole picture, a hint of leaf-green cover behind it. Soft watercolour, cosy picture-book style. ${NO_TEXT}` },
-      ],
-    });
+    const frameJob = (name, ratio, prompt) =>
+      write(join(WORK, `_frame/${name}.json`), {
+        name: `arabfingers_storybook_${name}`,
+        title: `ArabFingers storybook ${name}`,
+        kind: "aistudio_image",
+        output_dir: join(FLEET_OUT, "_frame"),
+        config: { accounts: [1, 3, 4, 6], aspect_ratio: ratio, resolution: "2K", background: "Opaque" },
+        items: [{ name, prompt: `${prompt} ${NO_TEXT}` }],
+      });
+    frameJob("frame", "3:2", `A hand-painted open spiral-bound sketchbook ${desk}: two large completely blank warm cream pages with deckled edges and faint paper grain, brass spiral rings down the centre, a deep leaf-green cloth cover showing around the pages, a strip of saffron washi tape on one top corner, a terracotta ribbon bookmark hanging from the bottom, a coloured pencil and a small olive sprig resting on the desk at the edges. The two pages fill most of the picture and are empty. Soft watercolour and gouache, cosy picture-book style.`);
+    frameJob("page", "3:4", `A single hand-painted portrait sheet of warm cream sketchbook paper ${desk}: deckled edges, faint paper grain, completely blank, filling almost the whole picture, a hint of leaf-green cover behind it. Soft watercolour, cosy picture-book style.`);
   }
   console.log(`jobs written to ${dir}${process.argv.includes("--frame") ? " and .media-work/_frame" : ""}`);
 }
@@ -121,7 +121,7 @@ async function finish() {
   const qa = [`# ${slug} narration QA\n`];
   for (let i = 0; i < s.scenes.length; i++) {
     const src = find(join(FLEET_OUT, slug, "images"), pad2(i), ["png", "jpg", "jpeg", "webp"]);
-    if (src) await toWebp(src, join(img, `${pad2(i)}.webp`), 1200, 78);
+    if (src) await toWebp(src, join(img, `${pad2(i)}.webp`), 1000, 68);
     else qa.push(`- MISSING image ${pad2(i)}`);
   }
   for (const lang of ["ar", "en"]) {
@@ -158,8 +158,12 @@ async function frame() {
   const dir = join(FLEET_OUT, "_frame"), out = join(ROOT, "public/images/storybook");
   mkdirSync(out, { recursive: true });
   for (const [name, width, quality] of [["frame", 1800, 72], ["page", 900, 72]]) {
-    const src = find(dir, name, ["png", "jpg", "jpeg", "webp"]);
-    if (!src) throw new Error(`no fleet output for ${name} in ${dir}`);
+    // ponytail: a hand-cropped <name>_crop (paper only, no desk) wins when present.
+    const src = find(dir, `${name}_crop`, ["png", "jpg", "jpeg", "webp"]) ?? find(dir, name, ["png", "jpg", "jpeg", "webp"]);
+    if (!src) {
+      console.warn(`no fleet output for ${name} in ${dir} yet`);
+      continue;
+    }
     await toWebp(src, join(out, `${name}.webp`), width, quality);
   }
   console.log(`frame written to ${out}`);

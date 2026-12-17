@@ -3,10 +3,12 @@
    two pages stack, each on page.webp. Arabic mirrors the painting, not the text. */
 
 .book {
-  --inset-top: 7%;
-  --inset-bottom: 9%;
-  --inset-side: 8.5%;
-  --spine: 7%;
+  /* Measured on frame.webp (3:2). Vertical padding % resolves against the
+     width too, hence the small top/bottom values. */
+  --inset-top: 9.6%;
+  --inset-bottom: 9.6%;
+  --inset-side: 15.4%;
+  --spine: 9%;
   position: relative;
   margin-inline: auto;
   max-width: 72rem;
@@ -21,7 +23,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: var(--spine);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   padding: var(--inset-top) var(--inset-side) var(--inset-bottom);
   perspective: 2200px;
 }
@@ -83,6 +85,8 @@
   object-fit: contain;
   border-radius: 0.75rem;
   mix-blend-mode: multiply;
+  /* Feather the painting's own paper into the page it sits on. */
+  mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
 }
 
 .arabic {

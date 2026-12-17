@@ -7,6 +7,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale, locales } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { stories } from "@/lib/stories";
+import { STORIES_WITH_MEDIA } from "@/lib/storyMedia";
+import { ReadingAds } from "@/components/ReadingAds";
+import { StoryBook } from "@/components/storybook/StoryBook";
 
 /* One page per story: scene-by-scene reading view, fully vocalised Arabic with
    transliteration and English, then a printable PDF for offline bedtime use. */
@@ -41,6 +44,9 @@ export default async function StoryPage({ params }: Props) {
   const isAr = locale === "ar";
   const tt = (en: string, ar: string) => (isAr ? ar : en);
   const others = stories.filter((s) => s.slug !== story.slug);
+  // Stories with paintings and narration open as a book; the ad sits above
+  // it, never inside, and the scene list below stays the full text version.
+  const hasBook = STORIES_WITH_MEDIA.includes(story.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -64,7 +70,7 @@ export default async function StoryPage({ params }: Props) {
   };
 
   return (
-    <PageLayout locale={locale}>
+    <PageLayout locale={locale} topAd={!hasBook}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,8 +121,26 @@ export default async function StoryPage({ params }: Props) {
         </p>
       </header>
 
+      {hasBook && (
+        <>
+          <ReadingAds placement="top" />
+          <div className="mt-8">
+            <StoryBook
+              slug={story.slug}
+              locale={isAr ? "ar" : "en"}
+              scenes={story.scenes.map(({ ar, translit, en }) => ({ ar, translit, en }))}
+              titleAr={story.titleAr}
+              titleEn={story.titleEn}
+            />
+          </div>
+          <h2 className="mx-auto mt-12 max-w-3xl font-display text-xl font-extrabold text-ink">
+            {tt("Read the whole story", "اقرأ القصة كاملة")}
+          </h2>
+        </>
+      )}
+
       {/* ---------- the scenes ---------- */}
-      <ol className="mt-10 space-y-5">
+      <ol className={`${hasBook ? "mt-5" : "mt-10"} space-y-5`}>
         {story.scenes.map((scene, i) => (
           <li
             key={i}

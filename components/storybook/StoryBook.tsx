@@ -170,8 +170,8 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
               <img
                 src={storyImage(slug, page)}
                 alt={rtl ? scene.ar : scene.en}
-                width={1200}
-                height={900}
+                width={1000}
+                height={750}
                 className={styles.art}
                 loading={page === 0 ? "eager" : "lazy"}
                 decoding="async"

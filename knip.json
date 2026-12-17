@@ -17,6 +17,7 @@
   ],
   "ignoreExportsUsedInFile": true,
   "ignoreBinaries": [
-    "google-chrome"
+    "google-chrome",
+    "uv"
   ]
 }
