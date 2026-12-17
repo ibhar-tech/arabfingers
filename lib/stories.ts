@@ -80,7 +80,7 @@ export const stories: Story[] = [
     introEn:
       "Ramadan is here and Ahmad hangs his little lantern on the door. When guests arrive, he learns that the sweetest part of the month is sharing it. A gentle Ramadan story for the days when the house smells of qatayef.",
     introAr:
-      "جاء رمضان، وعقّق أحمد فانوسه الصغير على الباب. وحين حضر الضيوف تعلّم أنّ أجمل ما في الشهر هو مشاركته. قصة رمضانية لطيفة لأيام يكون فيها البيت فوحاه بالقطايف.",
+      "جاء رمضان، وعلّق أحمد فانوسه الصغير على الباب. وحين حضر الضيوف تعلّم أنّ أجمل ما في الشهر هو مشاركته. قصة رمضانية لطيفة لأيام تفوح فيها من البيت رائحة القطايف.",
     agesEn: "Ages 4–7",
     agesAr: "من 4 إلى 7 سنوات",
     minutesEn: "3 min",
@@ -314,7 +314,7 @@ export const stories: Story[] = [
     introEn:
       "A Letter Tale for noon: Nour cannot sleep, so she counts stars from her window — نافذة, نجوم, نوم — until a falling star grants her a very small, very perfect wish.",
     introAr:
-      "حكاية حرف النون: لا ينام نور، فتعدّ النجوم من نافذتها — نافذة ونجوم ونوم — حتى تمنّيها من نجمةٍ ساقطة أمنيةً صغيرةً جميلة.",
+      "حكاية حرف النون: لا تنام نور، فتعدّ النجوم من نافذتها — نافذة ونجوم ونوم — حتى ترى نجمةً ساقطة فتتمنّى أمنيةً صغيرةً جميلة.",
     agesEn: "Ages 3–6",
     agesAr: "من 3 إلى 6 سنوات",
     minutesEn: "3 min",
