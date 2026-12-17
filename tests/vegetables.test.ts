@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CONTENT_LAST_UPDATED } from "@/lib/contentDates";
 import { storyAudio, storyImage, storyTimingsUrl } from "@/lib/storyMedia";
 import { VEGETABLE_TABS, vegetables } from "@/lib/vegetables";
 import { vocabTopics } from "@/lib/vocabTopics";
@@ -35,5 +36,9 @@ describe("vegetables book", () => {
 
   it.each(vegetables)("$slug uses the word page's name", (v) => {
     expect(wordPage).toContain(bare(v.nameAr));
+  });
+
+  it.each(vegetables)("$slug has its own date for the sitemap", (v) => {
+    expect(CONTENT_LAST_UPDATED).toHaveProperty([`/vegetables/${v.slug}`]);
   });
 });

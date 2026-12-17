@@ -81,14 +81,127 @@ test("tapping the character makes it speak", async ({ page }) => {
   await expect.poll(() => live(page)).toContain("/audio/vegetables/carrot/01_ar.mp3");
 });
 
-test("a tab further back turns the picture page once", async ({ page }) => {
+test("a tab further back turns the picture page, not the text page", async ({ page }) => {
   await page.goto("/en/vegetables/carrot");
   await openTab(page, 4);
   await page.waitForTimeout(800);
-  await tab(page, 1).click();
-  await expect(counter(page)).toHaveText("2 / 6");
-  await expect(page.locator(`${book} [data-leaf="picture"]`)).toHaveCount(1);
+  const turned = await page.evaluate(async () => {
+    (document.querySelectorAll('[role="tab"]')[1] as HTMLElement).click();
+    const seen = { picture: false, text: false };
+    const end = performance.now() + 1500;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      for (const el of document.querySelectorAll("[data-leaf]")) {
+        const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+        if (Math.abs(m.m13) > 0.05 || m.m11 < 0.95) seen[el.getAttribute("data-leaf") as "picture" | "text"] = true;
+      }
+    }
+    return seen;
+  });
+  expect(turned).toEqual({ picture: true, text: false });
   await expect(page.locator(`${book} [data-leaf="picture"] img`)).toHaveAttribute("src", /\/02\.webp/);
+});
+
+test("quick tab changes never leave a page blank", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 1);
+  const stuck = await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const tabs = document.querySelectorAll<HTMLElement>('[role="tab"]');
+    const bad: string[] = [];
+    for (const gap of [200, 350, 400, 450, 500]) {
+      // Each starts from the first page, at rest, and comes back to a page that is still turning.
+      for (const order of [[5, 3, 0], [4, 0]]) {
+        tabs[0].click();
+        await wait(1300);
+        for (const i of order) {
+          tabs[i].click();
+          await wait(gap);
+        }
+        await wait(1300);
+        const leaves = [...document.querySelectorAll("[data-leaf]")];
+        const flat = leaves.every((el) => getComputedStyle(el).opacity === "1" && new DOMMatrixReadOnly(getComputedStyle(el).transform).m11 > 0.99);
+        if (leaves.length !== 2 || !flat) bad.push(`${order} every ${gap} ms`);
+      }
+    }
+    return bad;
+  });
+  expect(stuck).toEqual([]);
+});
+
+test("reduced motion: pages change without turning", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 1);
+  await page.waitForTimeout(500);
+  const turned = await page.evaluate(async () => {
+    (document.querySelectorAll('[role="tab"]')[3] as HTMLElement).click();
+    const end = performance.now() + 900;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      for (const el of document.querySelectorAll("[data-leaf]")) if (new DOMMatrixReadOnly(getComputedStyle(el).transform).m11 < 0.95) return true;
+    }
+    return false;
+  });
+  expect(turned).toBe(false);
+  await expect(page.locator(`${book} [data-leaf="text"]`)).toHaveCount(1);
+});
+
+test("a swipe keeps the reader's place on the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 1);
+  await page.evaluate(() => window.scrollBy({ top: 700, behavior: "instant" }));
+  const before = await page.evaluate(() => window.scrollY);
+  await page.locator(book).evaluate((el) => {
+    const at = (type: string, clientX: number) => el.dispatchEvent(new PointerEvent(type, { clientX, bubbles: true }));
+    at("pointerdown", 300);
+    at("pointerup", 100);
+  });
+  await expect(counter(page)).toHaveText("3 / 6");
+  await page.waitForTimeout(300);
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(5);
+});
+
+test("the last page leads to the next vegetable, but not on a double tap", async ({ page }) => {
+  await page.goto("/en/vegetables/peas");
+  await openTab(page, 4);
+  await page.locator(`${book} nav`).evaluate(async (nav) => {
+    (nav.lastElementChild as HTMLElement).click();
+    await new Promise((r) => setTimeout(r, 200));
+    (nav.lastElementChild as HTMLElement).click();
+  });
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveURL(/\/vegetables\/peas$/);
+  await expect(counter(page)).toHaveText("6 / 6");
+  await page.locator(`${book} nav a`).click();
+  await expect(page).toHaveURL(/\/vegetables\/carrot$/);
+});
+
+test("keyboard: turning to the last page or from the character keeps the focus in the book", async ({ page }) => {
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 4);
+  await page.getByRole("button", { name: "Next page" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(`${book} nav a`)).toBeFocused();
+  await openTab(page, 0);
+  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: "Say hello to Carrot" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(900);
+  await expect(page.getByRole("button", { name: "Next page" })).toBeFocused();
+});
+
+test("keyboard: Home and End go to the first and last tab", async ({ page }) => {
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 1);
+  await tab(page, 1).focus();
+  await page.keyboard.press("End");
+  await expect(tab(page, 5)).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(tab(page, 0)).toBeFocused();
+  await expect(counter(page)).toHaveText("1 / 6");
 });
 
 test("keyboard: the focus stays on the tabs while pages turn", async ({ page }) => {

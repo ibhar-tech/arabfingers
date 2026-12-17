@@ -64,7 +64,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 /** The top-level sections under app/[locale]. */
 const LOCALELESS_SECTIONS = new Set([
   "about", "author", "blog", "coloring", "contact", "games", "glossary",
-  "learn", "play", "printables", "privacy", "resources", "stories", "terms",
+  "learn", "play", "printables", "privacy", "resources", "stories", "terms", "vegetables",
 ]);
 
 export function middleware(request: NextRequest) {

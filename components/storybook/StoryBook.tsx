@@ -38,6 +38,9 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
   const t = (en: string, ar: string) => (rtl ? ar : en);
   const reduced = useReducedMotion();
   const [page, setPage] = useState(0);
+  // Every turn lays a new sheet. Keyed by page number instead, a sheet still
+  // turning away was picked up again when the reader came back to it, and stayed blank.
+  const [sheet, setSheet] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
   const [lang, setLang] = useState<Lang>("ar");
   const [playing, setPlaying] = useState(false);
@@ -45,7 +48,11 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
   const [compact, setCompact] = useState(false);
   const timings = useRef<StoryTimings | null | undefined>(undefined);
   const raf = useRef(0);
+  const book = useRef<HTMLElement>(null);
   const tablist = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const turnedAt = useRef(0);
+  const hadFocus = useRef(false);
 
   const audio = useRef<HTMLAudioElement | null>(null);
   const narrator = useRef<ReturnType<typeof createNarrator> | null>(null);
@@ -79,12 +86,23 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
       silence();
       setDir(target > page ? 1 : -1);
       setPage(target);
+      setSheet((n) => n + 1);
+      turnedAt.current = performance.now();
+      hadFocus.current = !!book.current?.contains(document.activeElement);
       // A reader on the tabs keeps their place there while the page turns.
-      if (tablist.current?.contains(document.activeElement)) (tablist.current.children[target] as HTMLElement).focus();
+      if (tablist.current?.contains(document.activeElement)) (tablist.current.children[target] as HTMLElement).focus({ preventScroll: true });
     },
     [page, scenes.length, silence],
   );
   const turn = useCallback((step: 1 | -1) => open(page + step), [open, page]);
+
+  // A turn can take away the control that had the focus (the last "next", the
+  // character): the focus moves to the button that turns on from here.
+  useEffect(() => {
+    const at = document.activeElement;
+    if (!hadFocus.current || (at !== document.body && !at?.matches(":disabled, [data-leaf] *"))) return;
+    [...(nav.current?.querySelectorAll<HTMLElement>("a, button:not(:disabled)") ?? [])].at(-1)?.focus({ preventScroll: true });
+  }, [page]);
 
   // Arrow keys follow the reading direction: ArrowLeft is "next" in Arabic.
   useEffect(() => {
@@ -212,6 +230,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
 
   return (
     <section
+      ref={book}
       aria-roledescription={t("book", "كتاب")}
       aria-label={label}
       className={styles.book}
@@ -227,9 +246,10 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
             aria-label={t("Pages of the book", "صفحات الكتاب")}
             className={styles.tabs}
             onKeyDown={(e) => {
-              if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+              const target = { ArrowDown: page + 1, ArrowUp: page - 1, Home: 0, End: scenes.length - 1 }[e.key];
+              if (target === undefined) return;
               e.preventDefault();
-              turn(e.key === "ArrowDown" ? 1 : -1);
+              open(target);
             }}
           >
             {tabs.map((name, i) => (
@@ -241,7 +261,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
         )}
         <div className={`${styles.page} ${styles.picture}`}>
           <AnimatePresence initial={false} custom={dir}>
-            <motion.div key={page} data-leaf="picture" className={`${styles.leaf} ${styles.leafPicture}`} variants={flip("picture")} custom={dir} initial="initial" animate="animate" exit="exit">
+            <motion.div key={sheet} data-leaf="picture" className={`${styles.leaf} ${styles.leafPicture}`} variants={flip("picture")} custom={dir} initial="initial" animate="animate" exit="exit">
               {character && page === 0 ? (
                 <button
                   type="button"
@@ -274,7 +294,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
 
         <div className={`${styles.page} ${styles.text}`} {...(tabs && { role: "tabpanel", id: `${slug}-page`, "aria-labelledby": `${slug}-tab-${page}` })}>
           <AnimatePresence initial={false} custom={dir}>
-            <motion.div key={page} data-leaf="text" className={`${styles.leaf} ${styles.leafText} ${recipe ? styles.recipe : ""}`} variants={flip("text")} custom={dir} initial="initial" animate="animate" exit="exit">
+            <motion.div key={sheet} data-leaf="text" className={`${styles.leaf} ${styles.leafText} ${recipe ? styles.recipe : ""}`} variants={flip("text")} custom={dir} initial="initial" animate="animate" exit="exit">
               <p className={`${styles.arabic} font-arabic-display`} lang="ar" dir="rtl">
                 {words(scene.ar, playing && lang === "ar")}
               </p>
@@ -307,7 +327,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
         </div>
       </div>
 
-      <nav className={styles.nav} aria-label={tabs ? t("Turn the page", "تقليب الصفحات") : t("Story pages", "صفحات القصة")}>
+      <nav ref={nav} className={styles.nav} aria-label={tabs ? t("Turn the page", "تقليب الصفحات") : t("Story pages", "صفحات القصة")}>
         <button type="button" className={styles.turn} onClick={() => turn(-1)} disabled={page === 0} aria-label={t("Previous page", "الصفحة السابقة")}>
           {rtl ? <ChevronRight aria-hidden /> : <ChevronLeft aria-hidden />}
         </button>
@@ -315,7 +335,8 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
           {page + 1} / {scenes.length}
         </p>
         {next && page === scenes.length - 1 ? (
-          <Link href={next.href} className={styles.turn} aria-label={next.label}>
+          // It takes the place of "next page": the second half of a double tap must not leave the book.
+          <Link href={next.href} className={styles.turn} aria-label={next.label} onClick={(e) => performance.now() - turnedAt.current < 700 && e.preventDefault()}>
             {rtl ? <ChevronLeft aria-hidden /> : <ChevronRight aria-hidden />}
           </Link>
         ) : (

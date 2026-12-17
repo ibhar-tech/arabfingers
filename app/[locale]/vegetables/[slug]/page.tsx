@@ -110,8 +110,8 @@ export default async function VegetablePage({ params }: Props) {
         <aside className="mt-8 rounded-2xl border-2 border-ink/15 bg-saffron-soft/40 p-5 text-sm leading-relaxed text-ink/80">
           <strong className="text-ink">{tt("For parents: ", "للأهل: ")}</strong>
           {tt(
-            "A grown-up does the cutting, grating and heating. For the youngest, grate raw carrot, cut cucumber into narrow sticks and squash peas. Check for allergies, such as sesame in tahini and milk in yoghurt.",
-            "القطع والبشر والطبخ على الكبار. للصغار جداً: ابشروا الجزر النيء، وقطّعوا الخيار أصابع رفيعة، واهرسوا البازلاء. وانتبهوا للحساسية، كالسمسم في الطحينة والحليب في الزبادي.",
+            "A grown-up does the cutting, grating and heating. For the youngest, grate raw carrot, cut cucumber and pepper into narrow sticks, quarter cherry tomatoes and squash peas. Check for allergies, such as sesame in tahini and zaatar, egg, milk in yoghurt and wheat in bread.",
+            "القطع والبشر والطبخ على الكبار. للصغار جداً: ابشروا الجزر النيء، وقطّعوا الخيار والفلفل أصابع رفيعة، وقطّعوا الطماطم الكرزية أرباعاً، واهرسوا البازلاء. وانتبهوا للحساسية، كالسمسم في الطحينة والزعتر، والبيض، والحليب في الزبادي، والقمح في الخبز.",
           )}
         </aside>
       </section>
