@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     titleEn: `${v.nameEn} in Arabic: a Picture Book for Kids with Audio`,
     titleAr: `${ar} للأطفال: كتاب مصوّر ومسموع`,
     descriptionEn: `${v.nameEn} in Arabic is ${v.nameAr} (${v.translit}). Hear it say where it grows, what is inside, how it helps and how it tastes, then cook a simple dish together.`,
-    descriptionAr: `كتاب مصوّر ومسموع عن ${ar}: أين ينمو، وماذا في داخله، وكيف يفيدنا، وما طعمه، ووصفة سهلة نحضّرها معاً. نصّ مشكول مع الترجمة الإنجليزية.`,
+    descriptionAr: `كتاب مصوّر ومسموع عن ${ar}: مكان النموّ، وما في الداخل، والفائدة، والطعم، ووصفة سهلة نحضّرها معاً. نصّ مشكول مع الترجمة الإنجليزية.`,
     ogType: "article",
   });
 }

@@ -136,7 +136,7 @@ export const vocabTopics: VocabTopic[] = [
       ] },
       { id: "vegetables", en: "Vegetables", ar: "الخضروات", words: [
         w("جزر", "carrot", "jazar", "🥕"), w("طماطم", "tomato", "tamaatim", "🍅"), w("خيار", "cucumber", "khiyaar", "🥒"),
-        w("بطاطا", "potato", "bataata", "🥔"), w("بصل", "onion", "basal", "🧅"), w("ثوم", "garlic", "thuum", "🧄"),
+        w("بطاطس", "potato", "bataatis", "🥔"), w("بصل", "onion", "basal", "🧅"), w("ثوم", "garlic", "thuum", "🧄"),
         w("فلفل", "pepper", "filfil", "🫑"), w("فلفل حار", "chilli", "filfil haarr", "🌶️"), w("ذرة", "corn", "dhura", "🌽"),
         w("باذنجان", "aubergine", "baadhinjaan", "🍆"), w("خس", "lettuce", "khass", "🥬"), w("بروكلي", "broccoli", "brokli", "🥦"),
         w("فطر", "mushroom", "fitr", "🍄"), w("بازلاء", "peas", "baazillaa'", "🫛"),
@@ -153,7 +153,7 @@ export const vocabTopics: VocabTopic[] = [
       "اقطعا تفاحة وبرتقالة وخيارة من الوسط وقارنا الرسم في داخلها، مع تسمية كلّ منها بالعربية.",
     ],
     faq: [
-      { qEn: "Why are there two words for tomato and potato in Arabic?", aEn: "Different countries use different everyday names. Tomato is طماطم in Egypt, the Gulf and North Africa and بندورة in Syria, Lebanon, Jordan and Palestine. Potato is بطاطا in most countries and بطاطس in Egypt. Teach the one your family uses.", qAr: "لماذا للطماطم والبطاطا اسمان بالعربية؟", aAr: "لكلّ بلد اسمه الشائع: الطماطم في مصر والخليج والمغرب العربي هي البندورة في سوريا ولبنان والأردن وفلسطين، والبطاطا في أكثر البلدان هي البطاطس في مصر. علّم طفلك الاسم الذي تستعمله أسرتك." },
+      { qEn: "Why are there two words for tomato and potato in Arabic?", aEn: "Different countries use different everyday names. Tomato is طماطم in Egypt, the Gulf and North Africa and بندورة in Syria, Lebanon, Jordan and Palestine. Potato is بطاطس in Egypt and بطاطا in the Levant; in Egypt بطاطا usually means sweet potato, so the list uses بطاطس. Teach the one your family uses.", qAr: "لماذا للطماطم والبطاطس اسمان بالعربية؟", aAr: "لكلّ بلد اسمه الشائع: الطماطم في مصر والخليج والمغرب العربي هي البندورة في سوريا ولبنان والأردن وفلسطين، والبطاطس في مصر هي البطاطا في الشام. ولأن البطاطا في مصر هي البطاطا الحلوة غالباً، كتبنا في القائمة «بطاطس». علّم طفلك الاسم الذي تستعمله أسرتك." },
       { qEn: "How do you say fruit and vegetables in Arabic?", aEn: "Fruit is فاكهة (faakiha), plural فواكه (fawaakih). Vegetables are خضار (khudaar) or خضروات (khudrawaat).", qAr: "ما معنى فاكهة وخضار؟", aAr: "الفاكهة كلّ ثمر حلو يؤكل نيّئاً غالباً، وجمعها فواكه. والخضار أو الخضروات نباتات تؤكل مطبوخة أو في السلطة، مثل الجزر والخيار والبصل." },
       { qEn: "Is a tomato a fruit or a vegetable?", aEn: "A tomato is a fruit to a botanist, because it grows from the flower and holds the seeds — but everyone cooks it as a vegetable, so most children's books list it with the vegetables, as we do.", qAr: "هل الطماطم فاكهة أم خضار؟", aAr: "الطماطم فاكهة في علم النبات، لأنها تنمو من الزهرة وتحمل البذور — لكنّ الناس يطبخونها خضاراً، ولذلك تضعها كتب الأطفال مع الخضروات كما فعلنا." },
     ],
