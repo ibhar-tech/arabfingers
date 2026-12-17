@@ -30,7 +30,7 @@ What the export says:
 
 | Query / page | Impr. (28d) | Pos | CTR | Diagnosis | Status |
 |---|---|---|---|---|---|
-| "arabic letters for kids" + "arabic alphabet for kids" + "arabic alphabets for kids" | 1,075 | 7–8 | ~0.8% | Page 1 bottom; title said "Alphabet" only, H1 was "A Complete Guide" with no "for kids" | ✅ Title + H1 of `/learn/arabic-alphabet-guide` now say "Arabic Alphabet for Kids: All 28 Letters" Live since 17 Dec 2026, after pinning `@swc/core` for Cloudflare's builder. Pages with a book load no popunder: in Safari it covered the Listen button. |
+| "arabic letters for kids" + "arabic alphabet for kids" + "arabic alphabets for kids" | 1,075 | 7–8 | ~0.8% | Page 1 bottom; title said "Alphabet" only, H1 was "A Complete Guide" with no "for kids" | ✅ Title + H1 of `/learn/arabic-alphabet-guide` now say "Arabic Alphabet for Kids: All 28 Letters" |
 | `/en/learn/first-arabic-words` | 987 | 5.8 | 1.9% | 80-char title truncated, never led with "arabic words for kids" | ✅ New title "Arabic Words for Kids: 25 Easy First Words, by Theme" |
 | `/ar/printables/letters/*` (tha 387, ha 196, jeem 190, kha 182…) | ~2,000 | 7–9 | ~1% | Arabic searchers type the bare letter ("ظ", "ث ٤", "ظً") and want **its shapes** and **how to write it**; the Arabic title only said "tracing sheet" | ✅ Arabic titles now "حرف الثاء (ث) بأشكاله الأربعة — ورقة كتابة وتتبّع PDF مجانية" |
 | "نقطة حرف الجيم" | 79 | 7.5 | 0% | No page stated how many dots a letter has | ✅ Every letter page now states its dots (visible FAQ + description), and llms.txt lists them |
@@ -251,7 +251,7 @@ Everything below is live on www.arabfingers.site and on `main`.
 - [ ] G2. Judge by 31 Jan: that group at least doubles per day and both new pages earn clicks. If so, plan native-voiced phrases and one dialect; if not, stop.
 
 **Track H — Storybook redesign (17 Dec)** · design and plan in `docs/superpowers/`
-- [x] H1. Pilot: "The Happy Rabbit" opens as a painted notebook (12 paintings, Arabic and English narration with word highlighting, RTL page turns). The scene list stays in the HTML below it, so the indexable text is unchanged. Media comes from `scripts/story-media.mjs`.
+- [x] H1. Pilot: "The Happy Rabbit" opens as a painted notebook (12 paintings, Arabic and English narration with word highlighting, RTL page turns). The scene list stays in the HTML below it, so the indexable text is unchanged. Media comes from `scripts/story-media.mjs`. Live since 17 Dec 2026, after pinning `@swc/core` for Cloudflare's builder. Pages with a book load no popunder: in Safari it covered the Listen button.
 - [ ] H2. The other stories, after proofreading their tashkeel. `STORIES_WITH_MEDIA` in `lib/storyMedia.ts` switches each one on.
 - [ ] H3. The notebook's materials (paper, watercolour, tape) across the rest of the site.
 - [ ] H4. An original Arabic vegetables book, «تعرّف على الخضار».
