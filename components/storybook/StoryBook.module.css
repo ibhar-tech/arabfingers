@@ -1,0 +1,223 @@
+/* Painted notebook: frame.webp holds the desk, cover, rings and two blank
+   pages; --inset-* place the live pages over the painted ones. On phones the
+   two pages stack, each on page.webp. Arabic mirrors the painting, not the text. */
+
+.book {
+  --inset-top: 7%;
+  --inset-bottom: 9%;
+  --inset-side: 8.5%;
+  --spine: 7%;
+  position: relative;
+  margin-inline: auto;
+  max-width: 72rem;
+  color: var(--ink);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.spread {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--spine);
+  aspect-ratio: 16 / 10;
+  padding: var(--inset-top) var(--inset-side) var(--inset-bottom);
+  perspective: 2200px;
+}
+
+.spread::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/storybook/frame.webp") center / 100% 100% no-repeat;
+  border-radius: 1.25rem;
+}
+
+.book[dir="rtl"] .spread::before {
+  transform: scaleX(-1);
+}
+
+.page {
+  position: relative;
+  min-width: 0;
+  display: grid;
+}
+
+/* Leaves stack in one cell so the old page can turn over the new one. */
+.leaf {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.leafPicture {
+  align-items: center;
+  justify-content: center;
+  transform-origin: right center;
+}
+
+.book[dir="rtl"] .leafPicture {
+  transform-origin: left center;
+}
+
+.leafText {
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 5.5rem;
+  text-align: center;
+  transform-origin: left center;
+}
+
+.book[dir="rtl"] .leafText {
+  transform-origin: right center;
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  mix-blend-mode: multiply;
+}
+
+.arabic {
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  line-height: 1.9;
+}
+
+.translit {
+  font-size: 0.95rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.english {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  opacity: 0.85;
+}
+
+.word {
+  background: var(--saffron-soft);
+  color: inherit;
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 0.12em var(--saffron-soft);
+}
+
+.controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.4rem 1.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--saffron);
+  box-shadow: 0 4px 0 var(--ink);
+  font: 800 1.1rem var(--font-display), sans-serif;
+  cursor: pointer;
+}
+
+.listen:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.langs {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fffaf0;
+}
+
+.lang {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fffaf0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.turn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fffaf0;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.turn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.counter {
+  min-width: 4.5rem;
+  text-align: center;
+  font: 800 1.1rem var(--font-display), sans-serif;
+}
+
+.listen:focus-visible,
+.lang:focus-visible,
+.turn:focus-visible {
+  outline: 3px dashed var(--qalam);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .spread {
+    grid-template-columns: 1fr;
+    row-gap: 0.75rem;
+    aspect-ratio: auto;
+    padding: 0;
+    perspective: none;
+  }
+
+  .spread::before {
+    display: none;
+  }
+
+  .page {
+    padding: 1.25rem 1rem;
+    background: url("/images/storybook/page.webp") center / cover no-repeat;
+    border-radius: 1rem;
+    box-shadow: 0 6px 18px rgb(32 58 41 / 0.18);
+  }
+
+  .text {
+    min-height: 15rem;
+  }
+}
