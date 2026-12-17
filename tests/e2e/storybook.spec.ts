@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
+import { stories } from "../../lib/stories";
+import { STORIES_WITH_MEDIA } from "../../lib/storyMedia";
 import { AD_HOSTS, expect, test } from "./fixtures";
 
 const PILOT = "/stories/al-arnab-al-saeed";
@@ -17,8 +19,12 @@ test("book renders and turns", async ({ page }) => {
 test("rtl turns with ArrowLeft", async ({ page }) => {
   await page.goto(`/ar${PILOT}`);
   await expect(page.locator(book)).toBeVisible();
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(`${book} [aria-live]`)).toHaveText("2 / 12");
+  // The book is visible before React listens for keys, so press until it turns.
+  const count = page.locator(`${book} [aria-live]`);
+  await expect(async () => {
+    if ((await count.textContent()) === "1 / 12") await page.keyboard.press("ArrowLeft");
+    await expect(count).toHaveText("2 / 12", { timeout: 500 });
+  }).toPass();
 });
 
 // Records which clip is playing now. Playwright's WebKit on Linux has no MP3
@@ -125,11 +131,16 @@ test("phone layout", async ({ page }) => {
   }
 });
 
-test("fallback: a story without media keeps the text version", async ({ page }) => {
-  await page.goto("/en/stories/al-fanoos-al-sagheer");
-  await expect(page.locator(book)).toHaveCount(0);
-  await expect(page.locator("main ol").first()).toBeVisible();
-});
+for (const slug of STORIES_WITH_MEDIA) {
+  test(`${slug} opens as a book and keeps its text version`, async ({ page }) => {
+    const { scenes } = stories.find((s) => s.slug === slug)!;
+    await page.goto(`/ar/stories/${slug}`);
+    const img = page.locator(`${book} img`).first();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator(`${book} [aria-live]`)).toHaveText(`1 / ${scenes.length}`);
+    await expect(page.locator('main ol p[lang="ar"]')).toHaveCount(scenes.length);
+  });
+}
 
 for (const locale of ["en", "ar"] as const) {
   test(`axe ${locale} pilot story`, async ({ page }) => {

@@ -62,17 +62,16 @@ export const CONTENT_LAST_UPDATED: Record<string, string> = {
     "arabic-complete-workbook",
   ].map((id) => [`/printables/${id}`, "2026-09-05"])),
 
-  // Original illustrated stories (stories launch, Sept 2026)
-  "/stories": "2026-09-29",
+  // Original illustrated stories (painted, narrated books since Dec 2026)
+  "/stories": "2026-12-17",
   ...Object.fromEntries(
     [
       "al-arnab-al-saeed", "al-fanoos-al-sagheer", "rihla-ila-l-qamar",
       "al-huut-al-sagheer", "iidun-saeed", "al-ghuraabu-aldhakiy",
       "yawmun-maa-baba", "al-mataru-fi-l-madrasa", "al-fiilu-wal-faraasha",
       "suadu-wal-sahab", "nuura-wan-nujuum", "tuffaahatu-t-timsaah",
-      "yawmun-maa-baba", "al-mataru-fi-l-madrasa", "al-fiilu-wal-faraasha",
     ].map(
-      (slug) => [`/stories/${slug}`, "2026-09-05"],
+      (slug) => [`/stories/${slug}`, "2026-12-17"],
     ),
   ),
 

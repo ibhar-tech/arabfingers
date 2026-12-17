@@ -1,5 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { storyImage, storyAudio, wordStarts, activeWord, STORIES_WITH_MEDIA } from "@/lib/storyMedia";
+import { storyImage, storyAudio, storyTimingsUrl, wordStarts, activeWord, STORIES_WITH_MEDIA } from "@/lib/storyMedia";
 import { stories } from "@/lib/stories";
 
 describe("storyMedia", () => {
@@ -23,5 +24,16 @@ describe("storyMedia", () => {
   });
   it("lists only real story slugs", () => {
     for (const s of STORIES_WITH_MEDIA) expect(stories.some((x) => x.slug === s)).toBe(true);
+  });
+  it.each(STORIES_WITH_MEDIA)("%s has every painting, clip and timing", (slug) => {
+    const onDisk = (url: string) => `public${url.split("?")[0]}`;
+    const { scenes } = stories.find((x) => x.slug === slug)!;
+    const files = scenes.flatMap((_, i) => [storyImage(slug, i), storyAudio(slug, i, "ar"), storyAudio(slug, i, "en")]);
+    expect(files.map(onDisk).filter((f) => !existsSync(f))).toEqual([]);
+    const timings = JSON.parse(readFileSync(onDisk(storyTimingsUrl(slug)), "utf8"));
+    for (const lang of ["ar", "en"]) {
+      expect(timings[lang]).toHaveLength(scenes.length);
+      for (const starts of timings[lang]) expect(starts.length).toBeGreaterThan(0);
+    }
   });
 });

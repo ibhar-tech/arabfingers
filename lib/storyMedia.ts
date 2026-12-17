@@ -5,7 +5,20 @@
 // imports it). Files are produced by scripts/story-media.mjs.
 
 /** Stories whose paintings and narration exist; the others render as text. */
-export const STORIES_WITH_MEDIA: readonly string[] = ["al-arnab-al-saeed"];
+export const STORIES_WITH_MEDIA: readonly string[] = [
+  "al-arnab-al-saeed",
+  "al-fanoos-al-sagheer",
+  "rihla-ila-l-qamar",
+  "al-huut-al-sagheer",
+  "iidun-saeed",
+  "al-ghuraabu-aldhakiy",
+  "yawmun-maa-baba",
+  "al-mataru-fi-l-madrasa",
+  "al-fiilu-wal-faraasha",
+  "suadu-wal-sahab",
+  "nuura-wan-nujuum",
+  "tuffaahatu-t-timsaah",
+];
 
 /** Per scene, the start (seconds) of each word in the clip. */
 export type StoryTimings = { v: 1; ar: number[][]; en: number[][] };

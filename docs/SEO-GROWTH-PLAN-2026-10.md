@@ -252,7 +252,7 @@ Everything below is live on www.arabfingers.site and on `main`.
 
 **Track H — Storybook redesign (17 Dec)** · design and plan in `docs/superpowers/`
 - [x] H1. Pilot: "The Happy Rabbit" opens as a painted notebook (12 paintings, Arabic and English narration with word highlighting, RTL page turns). The scene list stays in the HTML below it, so the indexable text is unchanged. Media comes from `scripts/story-media.mjs`. Live since 17 Dec 2026, after pinning `@swc/core` for Cloudflare's builder. Pages with a book load no popunder: in Safari it covered the Listen button.
-- [ ] H2. The other stories, after proofreading their tashkeel. `STORIES_WITH_MEDIA` in `lib/storyMedia.ts` switches each one on.
+- [x] H2. The other 11 stories are books too (79 paintings, 158 clips), so no story page loads the popunder any more. Their Arabic was corrected first, from the owner's approved list, and nine PDFs were rebuilt. A new story needs a cast line in `scripts/assets/story-cast.json`, its media, and a slug in `STORIES_WITH_MEDIA`; until then it shows as text.
 - [ ] H3. The notebook's materials (paper, watercolour, tape) across the rest of the site.
 - [ ] H4. An original Arabic vegetables book, «تعرّف على الخضار».
 
