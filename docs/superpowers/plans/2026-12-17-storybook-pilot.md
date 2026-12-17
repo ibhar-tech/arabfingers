@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn `/[locale]/stories/al-arnab-al-saeed` into a painted-notebook reader with one watercolour painting per scene and Google TTS narration in Arabic and English with word highlighting, as the pilot for the remaining 12 stories.
+**Goal:** Turn `/[locale]/stories/al-arnab-al-saeed` into a painted-notebook reader with one watercolour painting per scene and Google TTS narration in Arabic and English with word highlighting, as the pilot for the remaining 11 stories.
 
 **Architecture:**
 - **Media:** generated off-site through the hidden Chrome fleet (`aistudio_image` and `aistudio_tts` jobs), finished locally (WebP, loudness, Whisper word timings), then committed under `public/`.
@@ -39,7 +39,7 @@
 
 ## Review Focus
 
-1. **Missing media:** a story whose images or audio don't exist yet (the other 12 until they are batched) must render exactly as today, with no broken images or dead Listen buttons. *Pinned in Task 4 (`fallback` e2e).*
+1. **Missing media:** a story whose images or audio don't exist yet (the other 11 until they are batched) must render exactly as today, with no broken images or dead Listen buttons. *Pinned in Task 4 (`fallback` e2e).*
 2. **RTL:** on `/ar`, the "next" control and the page turn go right to left, and ArrowLeft advances. *Pinned in Task 4.*
 3. **Phones (390×844):** the book stacks with no horizontal scroll, and its controls are at least 44 px. *Pinned in Task 4.*
 4. **Leaving a playing page:** turning the page or switching language while a clip plays stops it; two clips never overlap. *Pinned in Task 3 (unit) and Task 4.*

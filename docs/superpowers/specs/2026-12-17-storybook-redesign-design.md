@@ -53,12 +53,12 @@ The owner wants the style to feel like one site, not one fancy section.
     Arabic, and keyboard and swipe.
   - The PDF download stays.
 - **Phones (390 px wide):** the two pages stack, as the reference does.
-- **Media:** one watercolour painting per story scene, about 160 scenes across
-  13 stories, made with Nano Banana through the hidden Chrome fleet.
+- **Media:** one watercolour painting per story scene, 91 scenes across
+  12 stories, made with Nano Banana through the hidden Chrome fleet.
   - Consistent characters per story.
   - Our palette: ink green, terracotta, saffron, cream paper.
 - **Narration:** Google AI Studio TTS through the fleet (`aistudio_tts`), one
-  clip per scene per language. About 160 Arabic and 160 English clips.
+  clip per scene per language. 91 Arabic and 91 English clips.
 - **Site-wide look:** the shared materials applied to the header, the home hero,
   hub cards (stories, printables, games) and section headings. Emoji give way
   to painted spot art where it shows most.
@@ -115,7 +115,7 @@ The owner wants the style to feel like one site, not one fancy section.
    - the new reader on `/en` and `/ar`.
 
    The owner looks and listens before any batch.
-2. **Batch the other 12 stories** in small fleet jobs, with the same checks.
+2. **Batch the other 11 stories** in small fleet jobs, with the same checks.
 3. **Site-wide materials:** header, home hero, hub cards and headings, then the
    rest of the hubs.
 4. **Vegetables book:** its own brainstorm on content (which vegetables, Arabic
