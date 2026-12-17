@@ -468,7 +468,7 @@ export default function ColoringClient() {
   };
 
   return (
-    <section dir={isAr ? "rtl" : "ltr"} className="bg-[#f1f7f6] px-3 py-6 sm:px-6 sm:py-8">
+    <section dir={isAr ? "rtl" : "ltr"} className="px-3 py-6 sm:px-6 sm:py-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>

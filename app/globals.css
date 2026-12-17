@@ -734,7 +734,7 @@ body {
 @media (max-width: 700px) { .taped::before { top: -9px; left: calc(50% - 33px); width: 66px; height: 19px; } }
 /* Arabic headings keep Baloo: a handwritten Arabic face joins some letters so
    tightly that the vowel marks get hard to read. */
-.theme-warm[dir="ltr"] :where(h1, h2, h3) { font-family: var(--font-playpen), var(--font-baloo), sans-serif; letter-spacing: 0; }
+.theme-warm[dir="ltr"] :where(h1, h2, h3) { font-family: var(--font-playpen), var(--font-baloo-arabic), var(--font-baloo), sans-serif; letter-spacing: 0; }
 .theme-warm main .text-center > h2::after { inset-inline-start: calc(50% - min(120px, 50%)); }
 .theme-warm main .counting-game > h2::after { display: none; }
 /* A brush stroke behind the foot of section headings, outside the text flow. */
