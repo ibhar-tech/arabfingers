@@ -100,12 +100,12 @@ export const vegetables: Vegetable[] = [
       },
       {
         ar: "أُسَاعِدُ جِلْدَكَ. فِيَّ فِيتَامِينُ سِي، لِيَبْقَى جِلْدُكَ قَوِيًّا.",
-        translit: "usaaʿidu jildak. fiyya fiitaamiin sii, li-yabqaa jilduka qawiyyaa.",
+        translit: "usaaʿidu jildak. fiyya fiitaamiin sii, li-yabqaa jilduka qawiyyan.",
         en: "I help your skin. I have vitamin C, to keep your skin strong.",
       },
       {
-        ar: "طَعْمِي حُلْوٌ وَحَامِضٌ قَلِيلًا. عَصِيرِي يَسِيلُ عَلَى ذَقْنِكَ!",
-        translit: "Taʿmii Hulw wa-HaamiD qaliilan. ʿaSiirii yasiilu ʿalaa dhaqnik!",
+        ar: "طَعْمِي حُلْوٌ وَحَامِضٌ قَلِيلًا. عَصِيرِي يَسِيلُ عَلَى ذَقَنِكَ!",
+        translit: "Taʿmii Hulw wa-HaamiD qaliilan. ʿaSiirii yasiilu ʿalaa dhaqanik!",
         en: "I taste sweet and a little sour. My juice runs down your chin!",
       },
       {
@@ -187,9 +187,9 @@ export const vegetables: Vegetable[] = [
         en: "I taste mild. I turn soft when I'm cooked.",
       },
       {
-        ar: "الْبَطَاطِسُ بِالزَّعْتَرِ.\nاِغْسِلِ الْبَطَاطِسَ.\nاِشْوِهَا مَعَ مَامَا أَوْ بَابَا.\nأَضِفِ الزَّيْتَ وَالزَّعْتَرَ، ثُمَّ ذُقْ!",
-        translit: "al-baTaaTisu bi-z-zaʿtar.\nighsili-l-baTaaTis.\nishwihaa maʿa maamaa aw baabaa.\naDifi-z-zayta wa-z-zaʿtar, thumma dhuq!",
-        en: "Potatoes with zaatar.\nWash the potatoes.\nRoast them with mama or baba.\nAdd olive oil and zaatar, then taste!",
+        ar: "الْبَطَاطِسُ بِالزَّعْتَرِ.\nاِغْسِلِ الْبَطَاطِسَ.\nأَضِفْ زَيْتَ الزَّيْتُونِ وَالزَّعْتَرَ.\nاِشْوِهَا مَعَ مَامَا أَوْ بَابَا، ثُمَّ ذُقْ!",
+        translit: "al-baTaaTisu bi-z-zaʿtar.\nighsili-l-baTaaTis.\naDif zayta-z-zaytuuni wa-z-zaʿtar.\nishwihaa maʿa maamaa aw baabaa, thumma dhuq!",
+        en: "Potatoes with zaatar.\nWash the potatoes.\nAdd olive oil and zaatar.\nRoast them with mama or baba, then taste!",
       },
     ],
   },
@@ -206,9 +206,9 @@ export const vegetables: Vegetable[] = [
         en: "Hello! I'm the onion. I am golden, and my coat is thin.",
       },
       {
-        ar: "أَنْمُو فِي التُّرَابِ، وَرَأْسِي فَوْقَهُ. أَوْرَاقِي خَضْرَاءُ وَطَوِيلَةٌ.",
-        translit: "anmuu fi-t-turaab, wa-ra'sii fawqah. awraaqii khaDraa' wa-Tawiila.",
-        en: "I grow in the soil, with my head above it. My leaves are green and long.",
+        ar: "أَنْمُو وَنِصْفِي تَحْتَ التُّرَابِ. أَوْرَاقِي خَضْرَاءُ وَطَوِيلَةٌ.",
+        translit: "anmuu wa-niSfii taHta-t-turaab. awraaqii khaDraa' wa-Tawiila.",
+        en: "I grow with half of me under the soil. My leaves are green and long.",
       },
       {
         ar: "اُنْظُرْ! فِي دَاخِلِي طَبَقَةٌ تَحْتَ طَبَقَةٍ تَحْتَ طَبَقَةٍ.",
@@ -226,8 +226,8 @@ export const vegetables: Vegetable[] = [
         en: "I taste strong. I turn sweet when I'm cooked.",
       },
       {
-        ar: "الْمُجَدَّرَةُ بِالْبَصَلِ.\nاِغْسِلِ الْعَدَسَ وَالْأَرُزَّ.\nاُطْبُخْهُمَا مَعَ مَامَا أَوْ بَابَا.\nزَيِّنِ الطَّبَقَ بِالْبَصَلِ، ثُمَّ ذُقْ!",
-        translit: "al-mujaddaratu bi-l-baSal.\nighsili-l-ʿadasa wa-l-aruzz.\nuTbukhhumaa maʿa maamaa aw baabaa.\nzayyini-T-Tabaqa bi-l-baSal, thumma dhuq!",
+        ar: "الْمُجَدَّرَةُ بِالْبَصَلِ.\nاِغْسِلِ الْعَدَسَ وَالْأَرُزَّ.\nاُطْبُخْهُمَا مَعَ مَامَا أَوْ بَابَا.\nزَيِّنِ الطَّبَقَ بِالْبَصَلِ الذَّهَبِيِّ، ثُمَّ ذُقْ!",
+        translit: "al-mujaddaratu bi-l-baSal.\nighsili-l-ʿadasa wa-l-aruzz.\nuTbukhhumaa maʿa maamaa aw baabaa.\nzayyini-T-Tabaqa bi-l-baSali-dh-dhahabiyy, thumma dhuq!",
         en: "Mujaddara with onions.\nWash the lentils and the rice.\nCook them with mama or baba.\nTop the dish with golden onions, then taste!",
       },
     ],
@@ -265,9 +265,9 @@ export const vegetables: Vegetable[] = [
         en: "I taste delicious when I'm roasted. I melt in your mouth!",
       },
       {
-        ar: "مُتَبَّلُ الْبَاذِنْجَانِ.\nاِغْسِلِ الْبَاذِنْجَانَ.\nاِشْوِهِ مَعَ مَامَا أَوْ بَابَا.\nاُهْرُسْهُ مَعَ الطَّحِينَةِ، ثُمَّ ذُقْ!",
-        translit: "mutabbalu-l-baadhinjaan.\nighsili-l-baadhinjaan.\nishwihi maʿa maamaa aw baabaa.\nuhrushu maʿa-T-TaHiina, thumma dhuq!",
-        en: "Aubergine mutabbal.\nWash the aubergine.\nRoast it with mama or baba.\nMash it with tahini, then taste!",
+        ar: "مُتَبَّلُ الْبَاذِنْجَانِ.\nاِغْسِلِ الْبَاذِنْجَانَ.\nاِشْوِهِ وَقَشِّرْهُ مَعَ مَامَا أَوْ بَابَا.\nاُهْرُسْهُ مَعَ الطَّحِينَةِ، ثُمَّ ذُقْ!",
+        translit: "mutabbalu-l-baadhinjaan.\nighsili-l-baadhinjaan.\nishwihi wa-qashshirhu maʿa maamaa aw baabaa.\nuhrus-hu maʿa-T-TaHiina, thumma dhuq!",
+        en: "Aubergine mutabbal.\nWash the aubergine.\nRoast and peel it with mama or baba.\nMash it with tahini, then taste!",
       },
     ],
   },
@@ -294,8 +294,8 @@ export const vegetables: Vegetable[] = [
         en: "Look! Inside me there is an empty room and white seeds.",
       },
       {
-        ar: "أُسَاعِدُ جِسْمَكَ. عِنْدِي فِيتَامِينُ سِي أَكْثَرُ مِنَ الْبُرْتُقَالِ!",
-        translit: "usaaʿidu jismak. ʿindii fiitaamiin sii aktharu mina-l-burtuqaal!",
+        ar: "أُسَاعِدُ جِسْمَكَ. عِنْدِي مِنْ فِيتَامِينِ سِي أَكْثَرُ مِمَّا فِي الْبُرْتُقَالِ!",
+        translit: "usaaʿidu jismak. ʿindii min fiitaamiin sii aktharu mimmaa fi-l-burtuqaal!",
         en: "I help your body. I have more vitamin C than an orange!",
       },
       {
@@ -304,9 +304,9 @@ export const vegetables: Vegetable[] = [
         en: "I taste sweet, and I'm not hot. Crunch me with your teeth!",
       },
       {
-        ar: "الْفِلْفِلُ الْمَحْشُوُّ.\nاِغْسِلِ الْفِلْفِلَ.\nاِحْشُهُ بِالْأَرُزِّ.\nاُطْبُخْهُ مَعَ مَامَا أَوْ بَابَا، ثُمَّ ذُقْ!",
-        translit: "al-filfilu-l-maHshuww.\nighsili-l-filfil.\niHshuhu bi-l-aruzz.\nuTbukhhu maʿa maamaa aw baabaa, thumma dhuq!",
-        en: "Stuffed peppers.\nWash the peppers.\nFill them with rice.\nCook them with mama or baba, then taste!",
+        ar: "الْفِلْفِلُ الْمَحْشُوُّ.\nاِغْسِلِ الْفِلْفِلَ، وَافْتَحْهُ مَعَ مَامَا أَوْ بَابَا.\nاُحْشُهُ بِالْأَرُزِّ.\nاُطْبُخْهُ مَعَ الْكِبَارِ، ثُمَّ ذُقْ!",
+        translit: "al-filfilu-l-maHshuww.\nighsili-l-filfil, wa-ftaHhu maʿa maamaa aw baabaa.\nuHshuhu bi-l-aruzz.\nuTbukhhu maʿa-l-kibaar, thumma dhuq!",
+        en: "Stuffed peppers.\nWash the peppers, and open them with mama or baba.\nFill them with rice.\nCook them with a grown-up, then taste!",
       },
     ],
   },
@@ -323,9 +323,9 @@ export const vegetables: Vegetable[] = [
         en: "Hello! We're the peas. We are green, and we are round.",
       },
       {
-        ar: "أَنْمُو عَلَى نَبْتَةٍ تَتَسَلَّقُ. بَيْتِي قَرْنٌ أَخْضَرُ.",
-        translit: "anmuu ʿalaa nabta tatasallaq. baytii qarn akhDar.",
-        en: "We grow on a plant that climbs. Our home is a green pod.",
+        ar: "أَنْمُو عَلَى نَبْتَةٍ تَتَسَلَّقُ. بَيْتِي أَخْضَرُ، وَاسْمُهُ الْقَرْنُ.",
+        translit: "anmuu ʿalaa nabta tatasallaq. baytii akhDar, wa-smuhu-l-qarn.",
+        en: "We grow on a plant that climbs. Our home is green, and it is called a pod.",
       },
       {
         ar: "اُنْظُرْ! فِي دَاخِلِ بَيْتِي حَبَّاتٌ كَثِيرَةٌ فِي صَفٍّ وَاحِدٍ.",
@@ -333,8 +333,8 @@ export const vegetables: Vegetable[] = [
         en: "Look! Inside our home there are many peas in one row.",
       },
       {
-        ar: "أُسَاعِدُكَ لِتَكْبُرَ. فِيَّ بُرُوتِينٌ يَبْنِي جِسْمَكَ.",
-        translit: "usaaʿiduka li-takbur. fiyya buruutiin yabnii jismak.",
+        ar: "أُسَاعِدُكَ لِتَكْبَرَ. فِيَّ بُرُوتِينٌ يَبْنِي جِسْمَكَ.",
+        translit: "usaaʿiduka li-takbar. fiyya buruutiin yabnii jismak.",
         en: "We help you grow. We have protein, which builds your body.",
       },
       {
