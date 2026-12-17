@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/PageLayout";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
+import { VegetableBooksLink } from "@/components/VegetableBooksLink";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
@@ -118,6 +119,8 @@ export default async function VocabPage({ params }: { params: Promise<{ locale: 
           text={tt(topic.titleEn(n), topic.titleAr(n))}
         />
       </div>
+
+      {topic.slug === "arabic-fruits-vegetables" && <VegetableBooksLink locale={locale} />}
 
       {pack && (
         <WorksheetCrossLink

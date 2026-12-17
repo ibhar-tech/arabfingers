@@ -1,6 +1,7 @@
 import { worksheetSets } from "@/lib/worksheets";
 import { stories } from "@/lib/stories";
 import { spotArt, storyCover } from "@/lib/cardArt";
+import { vegetables } from "@/lib/vegetables";
 
 export type ActivityKind = "worksheets" | "games" | "stories" | "science";
 export type LearningActivity = {
@@ -38,6 +39,14 @@ export function getActivityCatalog(locale: string): LearningActivity[] {
     ages: ageRange(story.agesEn), detail: ar ? story.minutesAr : story.minutesEn,
     image: storyCover(story.slug),
   }));
+  const vegetableBooks: LearningActivity = {
+    href: "/vegetables", kind: "stories",
+    title: ar ? "تعرّف على الخضار" : "Meet our vegetable friends",
+    description: ar ? "خضار مرسومة تعرّف بنفسها بالعربية: أين تنمو، وما طعمها، وماذا نطبخ بها." : "Painted vegetables introduce themselves in Arabic: where they grow, how they taste and what to cook.",
+    searchText: vegetables.map((v) => `${v.nameEn} ${v.nameAr.replace(/[\u064B-\u0652\u0670]/g, "")} ${v.also.join(" ")}`).join(" ") + " vegetables vegetable خضار خضروات",
+    ages: [3, 7], detail: ar ? `${vegetables.length} كتب` : `${vegetables.length} books`,
+    image: spotArt("/vegetables"),
+  };
   const interactives = [
     { href: "/games/count", kind: "games", en: "Count & discover", ar: "عُدّ واكتشف", descEn: "Count the fruit and match Arabic numerals from 1 to 10.", descAr: "عُدّ الفاكهة واختر الرقم المناسب من 1 إلى 10.", ages: [3, 6] },
     { href: "/games/dots", kind: "games", en: "How many dots?", ar: "كم نقطة؟", descEn: "Read the dots and tap the right letter among look-alikes.", descAr: "اقرأ النقاط وانقر الحرف الصحيح بين الحروف المتشابهة.", ages: [4, 7] },
@@ -58,6 +67,6 @@ export function getActivityCatalog(locale: string): LearningActivity[] {
     ages: [...activity.ages], image: spotArt(activity.href),
     detail: ar ? "نشاط تفاعلي" : "Interactive activity",
   }));
-  return [worksheets[0], games[0], storyActivities[0], worksheets[2], games[1], games[5],
+  return [worksheets[0], games[0], vegetableBooks, storyActivities[0], worksheets[2], games[1], games[5],
     ...worksheets.slice(1, 2), ...worksheets.slice(3), ...games.slice(2, 5), ...games.slice(6), ...storyActivities.slice(1)];
 }

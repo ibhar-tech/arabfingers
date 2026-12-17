@@ -75,6 +75,14 @@ export const CONTENT_LAST_UPDATED: Record<string, string> = {
     ),
   ),
 
+  // «تعرّف على الخضار»: painted, narrated books
+  "/vegetables": "2026-12-17",
+  ...Object.fromEntries(
+    ["carrot", "tomato", "cucumber", "potato", "onion", "aubergine", "pepper", "peas"].map(
+      (slug) => [`/vegetables/${slug}`, "2026-12-17"],
+    ),
+  ),
+
   // The numeral sheets and collected workbook were regenerated with 0–9 digits.
   "/printables/arabic-numbers-tracing": "2026-09-29",
   "/printables/arabic-numbers-11-20": "2026-09-29",
@@ -97,7 +105,7 @@ export const CONTENT_LAST_UPDATED: Record<string, string> = {
   "/learn/letter-of-the-week": "2026-11-01",
   "/learn/ramadan-activities-for-kids": "2026-11-01",
   "/learn/arabic-animals": "2026-11-01",
-  "/learn/arabic-fruits-vegetables": "2026-11-01",
+  "/learn/arabic-fruits-vegetables": "2026-12-17",
   "/learn/arabic-body-parts": "2026-11-01",
   "/learn/arabic-days-months": "2026-11-01",
   "/learn/arabic-shapes": "2026-11-01",

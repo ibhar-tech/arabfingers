@@ -2,6 +2,7 @@ import { blogPosts } from "@/lib/blog-data";
 import { learnArticles } from "@/lib/related";
 import { lastUpdatedFor } from "@/lib/contentDates";
 import { stories } from "@/lib/stories";
+import { vegetables } from "@/lib/vegetables";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,12 @@ export async function GET() {
       description: story.introEn,
       url: `${SITE_URL}/en/stories/${story.slug}`,
       date: new Date(lastUpdatedFor(`/stories/${story.slug}`, "2026-09-05")),
+    })),
+    ...vegetables.map((v) => ({
+      title: `${v.nameEn} in Arabic — picture book for kids`,
+      description: v.pages[0].en,
+      url: `${SITE_URL}/en/vegetables/${v.slug}`,
+      date: new Date(lastUpdatedFor(`/vegetables/${v.slug}`, "2026-12-17")),
     })),
   ].sort((a, b) => b.date.getTime() - a.date.getTime());
 

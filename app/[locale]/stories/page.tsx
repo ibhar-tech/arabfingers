@@ -8,6 +8,7 @@ import { generatePageMetadata } from "@/lib/seo";
 import { stories } from "@/lib/stories";
 import { storyCover } from "@/lib/cardArt";
 import { CardArt } from "@/components/CardArt";
+import { VegetableBooksLink } from "@/components/VegetableBooksLink";
 
 /* Original illustrated Arabic mini-stories for beginning readers.
    Every sentence is fully vocalised (tashkeel) and translated, because the
@@ -157,6 +158,8 @@ export default async function StoriesPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <VegetableBooksLink locale={locale} />
 
       <section className="mt-12 rounded-2xl border-2 border-ink bg-saffron-soft/40 p-6">
         <h2 className="font-display text-lg font-extrabold text-ink">

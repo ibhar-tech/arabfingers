@@ -20,6 +20,7 @@ const footerGroups = [
       { href: "/games", labelEn: "Learning games", labelAr: "ألعاب تعليمية" },
       { href: "/coloring", labelEn: "Coloring studio", labelAr: "مرسم التلوين" },
       { href: "/stories", labelEn: "Children’s stories", labelAr: "قصص الأطفال" },
+      { href: "/vegetables", labelEn: "Vegetable friends", labelAr: "تعرّف على الخضار" },
     ],
   },
   {

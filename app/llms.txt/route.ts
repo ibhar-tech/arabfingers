@@ -3,6 +3,7 @@ import { learnArticles } from "@/lib/related";
 import { letterGuide } from "@/lib/letterGuide";
 import { letterDotsOf, letterWorksheetPages } from "@/lib/letterWorksheets";
 import { stories } from "@/lib/stories";
+import { vegetables } from "@/lib/vegetables";
 import { gradePages } from "@/lib/gradePages";
 import { totalWorksheetPages, worksheetSets } from "@/lib/worksheets";
 
@@ -71,6 +72,10 @@ ${stories.filter((s) => !s.letter).map(storyLine).join("\n")}
 
 ## Letter Tales — one story per letter
 ${tales.map(storyLine).join("\n")}
+
+## Vegetable friends — a painted, narrated book per vegetable (Arabic with English)
+- [All vegetable books](${SITE}/en/vegetables): where each one grows, what is inside, how it helps, its taste and a simple dish
+${vegetables.map((v) => `- [${v.nameEn} (${v.nameAr}, ${v.translit})](${SITE}/en/vegetables/${v.slug})`).join("\n")}
 
 ## Guides for parents
 ${learnArticles.map((a) => `- [${a.titleEn}](${SITE}/en/learn/${a.slug}): ${a.descEn}`).join("\n")}

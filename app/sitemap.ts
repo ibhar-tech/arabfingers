@@ -5,6 +5,7 @@ import { learnArticles } from "@/lib/related";
 import { blogPosts } from "@/lib/blog-data";
 import { letterWorksheetPages } from "@/lib/letterWorksheets";
 import { stories } from "@/lib/stories";
+import { vegetables } from "@/lib/vegetables";
 import { gradePages } from "@/lib/gradePages";
 
 // Always use www to match canonical domain — avoids redirect chains in Google's index
@@ -83,6 +84,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Original illustrated stories (stories launch, Sept 2026)
     ...localizedUrls("/stories", 0.9),
     ...stories.flatMap((s) => localizedUrls(`/stories/${s.slug}`, 0.8)),
+    // The vegetables' tabbed books (Dec 2026)
+    ...localizedUrls("/vegetables", 0.9),
+    ...vegetables.flatMap((v) => localizedUrls(`/vegetables/${v.slug}`, 0.8)),
 
     // Science interactive lessons (expanded into full articles 2026-06-11)
     ...localizedUrls("/learn/states-of-matter", 0.8),

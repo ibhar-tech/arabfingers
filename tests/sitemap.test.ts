@@ -4,6 +4,7 @@ import { worksheetSets } from "@/lib/worksheets";
 import { letterWorksheetPages } from "@/lib/letterWorksheets";
 import { stories } from "@/lib/stories";
 import { gradePages } from "@/lib/gradePages";
+import { vegetables } from "@/lib/vegetables";
 
 const SITE = "https://www.arabfingers.site";
 
@@ -61,6 +62,12 @@ describe("sitemap", () => {
         expect(existsSync(file), `${file} missing`).toBe(true);
       }
     }
+  });
+
+  it("lists the vegetables' cover and every book", () => {
+    const urls = new Set(pages.map((e) => e.url));
+    for (const locale of ["en", "ar"])
+      for (const path of ["", ...vegetables.map((v) => `/${v.slug}`)]) expect(urls).toContain(`${SITE}/${locale}/vegetables${path}`);
   });
 
   it("indexes every worksheet PDF directly", () => {

@@ -13,7 +13,8 @@
  *   node scripts/story-media.mjs spots
  *        writes the hub-card art job (scripts/assets/spot-art.json) to .media-work/_spots.json and turns
  *        whatever the fleet has already made into public/images/spots/<name>.webp; also cuts each
- *        story's card cover from the scene number listed under "covers"
+ *        story's card cover from the scene number listed under "covers", and groups the vegetables' cut-outs
+ *        into vegetables.webp
  *
  * <slug> is a story (lib/stories.ts) or a vegetable (lib/vegetables.ts). A vegetable's pictures are
  * described in scripts/assets/vegetable-art.json; its first page is a cut-out on a transparent background.
@@ -210,6 +211,17 @@ async function spots() {
     if (src) await toWebp(src, join(out, `${name}.webp`), 640, 66);
     else console.warn(`no fleet output for ${name} yet`);
   }
+  // The vegetables' card: their own cut-outs in a row, on the card's paper colour.
+  const heads = await Promise.all(
+    ["cucumber", "tomato", "carrot", "aubergine", "peas"].map(async (v, i) => ({
+      input: await sharp(join(ROOT, "public/images/vegetables", v, "01.webp")).resize({ width: 170, height: i === 2 ? 400 : 330, fit: "inside" }).toBuffer({ resolveWithObject: true }),
+      i,
+    })),
+  );
+  await sharp({ create: { width: 640, height: 480, channels: 3, background: "#f3ead3" } })
+    .composite(heads.map(({ input, i }) => ({ input: input.data, left: Math.round(76 + i * 122 - input.info.width / 2), top: 450 - input.info.height })))
+    .webp({ quality: 66 })
+    .toFile(join(out, "vegetables.webp"));
   for (const [story, scene] of Object.entries(covers)) {
     const img = join(ROOT, "public/images/stories", story);
     await toWebp(join(img, `${pad2(scene - 1)}.webp`), join(img, "cover.webp"), 560, 60);

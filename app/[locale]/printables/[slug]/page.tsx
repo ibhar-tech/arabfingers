@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { PageLayout } from "@/components/PageLayout";
+import { VegetableBooksLink } from "@/components/VegetableBooksLink";
 import { ReadingAds } from "@/components/ReadingAds";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { StickyDownload } from "@/components/StickyDownload";
@@ -198,6 +199,8 @@ export default async function Page({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {set.id === "arabic-fruits-vegetables-coloring" && <VegetableBooksLink locale={locale} />}
 
       {/* ---------- faq ---------- */}
       <section className="mt-12">

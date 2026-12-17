@@ -1,15 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
-const HUBS = ["", "/stories", "/games", "/printables", "/learn", "/blog"];
-const MATERIALS = ["/stories/al-arnab-al-saeed", "/learn/arabic-alphabet-guide", "/learn/arabic-days-months", "/learn/gravity", "/printables/arabic-alphabet-tracing", "/games/count", "/coloring", "/about"];
+const HUBS = ["", "/stories", "/vegetables", "/games", "/printables", "/learn", "/blog"];
+const MATERIALS = ["/stories/al-arnab-al-saeed", "/vegetables/carrot", "/learn/arabic-alphabet-guide", "/learn/arabic-days-months", "/learn/gravity", "/printables/arabic-alphabet-tracing", "/games/count", "/coloring", "/about"];
 
 for (const locale of ["en", "ar"]) {
   for (const path of [...HUBS, ...MATERIALS]) {
     test(`paper look ${locale}${path || "/"}: card pictures load and the text keeps its contrast`, async ({ page }) => {
       await page.goto(`/${locale}${path}`);
       const art = page.locator("main .card-art");
-      if (HUBS.includes(path) && path !== "/printables") expect(await art.count()).toBeGreaterThan(0);
+      if (HUBS.includes(path) && !["/printables", "/vegetables"].includes(path)) expect(await art.count()).toBeGreaterThan(0);
       for (const picture of await art.all()) {
         await picture.scrollIntoViewIfNeeded();
         await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

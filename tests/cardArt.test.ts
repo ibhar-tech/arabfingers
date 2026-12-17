@@ -11,6 +11,7 @@ const catalog = getActivityCatalog("en");
 const spots = [
   ...catalog.filter((a) => a.kind === "games" || a.kind === "science").map((a) => spotArt(a.href)),
   ...blogPosts.map((p) => spotArt(p.slug)),
+  spotArt("/vegetables"),
 ];
 
 describe("card pictures", () => {
