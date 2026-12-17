@@ -28,7 +28,7 @@ export type Vegetable = {
 };
 
 export const VEGETABLE_TABS = [
-  { en: "Hello", ar: "مرحباً" },
+  { en: "Hello", ar: "مرحبا" },
   { en: "I grow", ar: "أين أنمو" },
   { en: "Inside me", ar: "في داخلي" },
   { en: "I help", ar: "كيف أساعدك" },
@@ -77,3 +77,6 @@ export const vegetables: Vegetable[] = [
     ],
   },
 ];
+
+/** The name with its article and without vowel marks, for titles and labels. */
+export const vegetableTitleAr = (v: Vegetable) => `ال${v.nameAr.replace(/[\u064B-\u0652\u0670]/g, "")}`;

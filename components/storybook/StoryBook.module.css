@@ -222,9 +222,115 @@
 
 .listen:focus-visible,
 .lang:focus-visible,
-.turn:focus-visible {
+.turn:focus-visible,
+.tab:focus-visible,
+.character:focus-visible {
   outline: 3px dashed var(--qalam);
   outline-offset: 3px;
+}
+
+/* ---------- index tabs, cut-out character, tag and recipe (vegetables) ---------- */
+
+/* On the desk beside the text page, tucked against the cover. */
+.tabs {
+  position: absolute;
+  inset-inline: 86.2% 1%;
+  inset-block: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.tab {
+  --tone: #f3d6a2;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-inline-start-width: 0;
+  border-start-end-radius: 0.8rem;
+  border-end-end-radius: 0.8rem;
+  background: var(--tone);
+  color: var(--ink);
+  font: 700 clamp(0.8rem, 1.15vw, 1rem) / 1.25 var(--font-display), sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tab:nth-child(6n + 2) { --tone: #cfe0b4; }
+.tab:nth-child(6n + 3) { --tone: #f6c3a6; }
+.tab:nth-child(6n + 4) { --tone: #bfe0dc; }
+.tab:nth-child(6n + 5) { --tone: #f5dd83; }
+.tab:nth-child(6n) { --tone: #e9c3c3; }
+
+.tab[aria-selected="true"] {
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 3px var(--tone);
+  text-decoration: underline 3px;
+  text-underline-offset: 0.25em;
+}
+
+/* Out of the flow, so a tall character never makes its page taller than the rest. */
+.character {
+  position: absolute;
+  inset: 4% 6%;
+  cursor: pointer;
+}
+
+.character img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: sway 3.6s ease-in-out infinite alternate;
+}
+
+.character[data-talking] img {
+  animation-duration: 0.7s;
+}
+
+@keyframes sway {
+  from { rotate: -2.5deg; }
+  to { rotate: 2.5deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character img { animation: none; }
+}
+
+.tag {
+  align-self: center;
+  padding: 0.3rem 0.9rem;
+  border: 1.5px dashed rgb(32 58 41 / 0.5);
+  border-radius: 0.5rem;
+  background: var(--saffron-soft);
+  font-size: 0.95rem;
+  rotate: -1.5deg;
+}
+
+.recipe .dish,
+.recipe .step {
+  display: block;
+}
+
+.recipe .arabic {
+  font-size: clamp(1.3rem, 2.1vw, 2.1rem);
+  line-height: 1.75;
+}
+
+.recipe .english {
+  font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.recipe .dish {
+  font-weight: 700;
+  text-decoration: underline 0.14em var(--saffron);
+  text-underline-offset: 0.3em;
 }
 
 /* Must match the matchMedia query in StoryBook.tsx: below this, a page of the
@@ -250,5 +356,27 @@
 
   .text {
     min-height: 15rem;
+  }
+
+  .tabs {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+
+  .tab {
+    border-inline-start-width: 2px;
+    border-radius: 0.8rem;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  /* The same box as a painting. */
+  .character {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
 }

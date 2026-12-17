@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { STORIES_WITH_MEDIA } from "@/lib/storyMedia";
 
-const READING_ROUTES = ["/blog", "/learn", "/printables", "/glossary", "/resources", "/stories"];
+const READING_ROUTES = ["/blog", "/learn", "/printables", "/glossary", "/resources", "/stories", "/vegetables"];
 const INTERACTIVE_LESSONS = ["/learn/gravity", "/learn/water-cycle", "/learn/solar-system", "/learn/states-of-matter"];
 // Adsterra moved the 728x90 and 320x50 units to a new script host; the 300x250 is still on the old one.
 const BANNERS = {
@@ -25,8 +25,9 @@ export function ReadingAds({ placement = "bottom" }: { placement?: "top" | "bott
   const path = `/${pathname.split("/").slice(2).join("/")}`;
   const allowed = (path === "/" || READING_ROUTES.some((route) => path === route || path.startsWith(`${route}/`))) && !INTERACTIVE_LESSONS.includes(path);
   // In Safari the popunder covers the page with an invisible link, so a tap on
-  // the book's Listen button would open an ad. Pages with a book go without it.
-  const hasBook = STORIES_WITH_MEDIA.some((slug) => path === `/stories/${slug}`);
+  // the book's Listen button would open an ad. Pages with a book go without it,
+  // and so does the vegetables' cover, where a child taps the pictures.
+  const hasBook = path.split("/")[1] === "vegetables" || STORIES_WITH_MEDIA.some((slug) => path === `/stories/${slug}`);
   useEffect(() => {
     const tags = !allowed ? [] : hasBook ? [SOCIAL_BAR] : [POPUNDER, SOCIAL_BAR];
     // ponytail: these tags leave document-wide listeners we cannot remove, so a client-side

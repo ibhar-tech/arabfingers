@@ -1,20 +1,39 @@
 "use client";
 
-// The painted-notebook reader for a story (design: docs/superpowers/specs/
-// 2026-12-17-storybook-redesign-design.md). The scene list under it stays in
+// The painted-notebook reader for a story or a vegetable (designs: docs/
+// superpowers/specs/2026-12-17-*-design.md). The scene list under it stays in
 // the server HTML; this adds the paintings, page turns and narration.
 
 import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Volume2 } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { activeWord, storyAudio, storyImage, storyTimingsUrl, wordStarts, type StoryTimings } from "@/lib/storyMedia";
+import { activeWord, storyAudio, storyImage, storyTimingsUrl, wordStarts, type BookSet, type StoryTimings } from "@/lib/storyMedia";
 import { createNarrator } from "./narrator";
 import styles from "./StoryBook.module.css";
 
 type Scene = { ar: string; translit: string; en: string };
 type Lang = "ar" | "en";
 
-export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: string; locale: "en" | "ar"; scenes: Scene[]; titleAr: string; titleEn: string }) {
+type Props = {
+  slug: string;
+  locale: "en" | "ar";
+  scenes: Scene[];
+  titleAr: string;
+  titleEn: string;
+  /** The folder the pictures and clips sit in. */
+  set?: BookSet;
+  /** Index tabs on the notebook's edge, one per scene. */
+  tabs?: string[];
+  /** The first picture is a cut-out character that sways and can be tapped. */
+  character?: string;
+  /** A paper tag under the first page's text. */
+  tag?: string;
+  /** Where "next" leads from the last page. */
+  next?: { href: string; label: string };
+};
+
+export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stories", tabs, character, tag, next }: Props) {
   const rtl = locale === "ar";
   const t = (en: string, ar: string) => (rtl ? ar : en);
   const reduced = useReducedMotion();
@@ -26,6 +45,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
   const [compact, setCompact] = useState(false);
   const timings = useRef<StoryTimings | null | undefined>(undefined);
   const raf = useRef(0);
+  const tablist = useRef<HTMLDivElement>(null);
 
   const audio = useRef<HTMLAudioElement | null>(null);
   const narrator = useRef<ReturnType<typeof createNarrator> | null>(null);
@@ -50,19 +70,21 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
 
   // The next painting is fetched while this page is read.
   useEffect(() => {
-    if (page + 1 < scenes.length) new Image().src = storyImage(slug, page + 1);
-  }, [page, scenes.length, slug]);
+    if (page + 1 < scenes.length) new Image().src = storyImage(slug, page + 1, set);
+  }, [page, scenes.length, set, slug]);
 
-  const turn = useCallback(
-    (step: 1 | -1) => {
-      const next = page + step;
-      if (next < 0 || next >= scenes.length) return;
+  const open = useCallback(
+    (target: number) => {
+      if (target === page || target < 0 || target >= scenes.length) return;
       silence();
-      setDir(step);
-      setPage(next);
+      setDir(target > page ? 1 : -1);
+      setPage(target);
+      // A reader on the tabs keeps their place there while the page turns.
+      if (tablist.current?.contains(document.activeElement)) (tablist.current.children[target] as HTMLElement).focus();
     },
     [page, scenes.length, silence],
   );
+  const turn = useCallback((step: 1 | -1) => open(page + step), [open, page]);
 
   // Arrow keys follow the reading direction: ArrowLeft is "next" in Arabic.
   useEffect(() => {
@@ -95,7 +117,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
   function listen() {
     if (playing) return silence();
     if (timings.current === undefined) {
-      fetch(storyTimingsUrl(slug))
+      fetch(storyTimingsUrl(slug, set))
         .then((r) => (r.ok ? (r.json() as Promise<StoryTimings>) : null))
         .catch(() => null)
         .then((v) => {
@@ -118,7 +140,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
         },
       };
     });
-    narrator.current.play(storyAudio(slug, page, lang));
+    narrator.current.play(storyAudio(slug, page, lang, set));
     const a = audio.current;
     if (!a) return;
     setPlaying(true);
@@ -140,13 +162,23 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
     setLang(l);
   };
 
-  const words = (text: string, on: boolean) =>
-    text.split(/\s+/).map((w, k) => (
-      <span key={k}>
-        {k > 0 && " "}
-        {on && k === word ? <mark className={styles.word}>{w}</mark> : w}
-      </span>
-    ));
+  // `word` counts across the whole text; a recipe's lines each get their own row.
+  const words = (text: string, on: boolean) => {
+    let at = 0;
+    const row = (line: string) =>
+      line.split(/\s+/).map((w, k) => {
+        const i = at++;
+        return (
+          <span key={i}>
+            {k > 0 && " "}
+            {on && i === word ? <mark className={styles.word}>{w}</mark> : w}
+          </span>
+        );
+      });
+    const lines = text.split("\n");
+    return lines.length === 1 ? row(text) : lines.map((line, i) => <span key={line} className={i ? styles.step : styles.dish}>{row(line)}</span>);
+  };
+  const recipe = scene.ar.includes("\n");
 
   // Next turns the text page over the spine; back turns the picture page. In
   // Arabic the spread is mirrored, so each leaf turns the other way. These are
@@ -188,35 +220,74 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
       onPointerUp={onPointerUp}
     >
       <div className={styles.spread}>
+        {tabs && (
+          <div
+            ref={tablist}
+            role="tablist"
+            aria-label={t("Pages of the book", "صفحات الكتاب")}
+            className={styles.tabs}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+              e.preventDefault();
+              turn(e.key === "ArrowDown" ? 1 : -1);
+            }}
+          >
+            {tabs.map((name, i) => (
+              <button key={name} type="button" role="tab" id={`${slug}-tab-${i}`} aria-controls={`${slug}-page`} aria-selected={i === page} tabIndex={i === page ? 0 : -1} className={styles.tab} onClick={() => open(i)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
         <div className={`${styles.page} ${styles.picture}`}>
           <AnimatePresence initial={false} custom={dir}>
             <motion.div key={page} data-leaf="picture" className={`${styles.leaf} ${styles.leafPicture}`} variants={flip("picture")} custom={dir} initial="initial" animate="animate" exit="exit">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static WebP sized by the pipeline; no optimiser on Workers */}
-              <img
-                src={storyImage(slug, page)}
-                alt={rtl ? scene.ar : scene.en}
-                width={1000}
-                height={750}
-                className={styles.art}
-                loading={page === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
+              {character && page === 0 ? (
+                <button
+                  type="button"
+                  className={styles.character}
+                  aria-label={t(`Say hello to ${character}`, `سلّم على ${character}`)}
+                  data-talking={playing || undefined}
+                  onClick={(e) => {
+                    e.currentTarget.firstElementChild?.animate?.(reduced ? [] : [{ translate: "0 0" }, { translate: "0 -9%" }, { translate: "0 0" }], { duration: 420, easing: "ease-out" });
+                    if (!playing) listen();
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- as below */}
+                  <img src={storyImage(slug, 0, set)} alt="" decoding="async" />
+                </button>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element -- static WebP sized by the pipeline; no optimiser on Workers
+                <img
+                  src={storyImage(slug, page, set)}
+                  alt={rtl ? scene.ar : scene.en}
+                  width={1000}
+                  height={750}
+                  className={styles.art}
+                  loading={page === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <div className={`${styles.page} ${styles.text}`}>
+        <div className={`${styles.page} ${styles.text}`} {...(tabs && { role: "tabpanel", id: `${slug}-page`, "aria-labelledby": `${slug}-tab-${page}` })}>
           <AnimatePresence initial={false} custom={dir}>
-            <motion.div key={page} data-leaf="text" className={`${styles.leaf} ${styles.leafText}`} variants={flip("text")} custom={dir} initial="initial" animate="animate" exit="exit">
+            <motion.div key={page} data-leaf="text" className={`${styles.leaf} ${styles.leafText} ${recipe ? styles.recipe : ""}`} variants={flip("text")} custom={dir} initial="initial" animate="animate" exit="exit">
               <p className={`${styles.arabic} font-arabic-display`} lang="ar" dir="rtl">
                 {words(scene.ar, playing && lang === "ar")}
               </p>
-              <p className={styles.translit} lang="ar-Latn" dir="ltr">
-                {scene.translit}
-              </p>
+              {/* A recipe has no room for it; the full text below the book has. */}
+              {!recipe && (
+                <p className={styles.translit} lang="ar-Latn" dir="ltr">
+                  {scene.translit}
+                </p>
+              )}
               <p className={styles.english} lang="en" dir="ltr">
                 {words(scene.en, playing && lang === "en")}
               </p>
+              {tag && page === 0 && <p className={styles.tag}>{tag}</p>}
             </motion.div>
           </AnimatePresence>
 
@@ -236,16 +307,22 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
         </div>
       </div>
 
-      <nav className={styles.nav} aria-label={t("Story pages", "صفحات القصة")}>
+      <nav className={styles.nav} aria-label={tabs ? t("Turn the page", "تقليب الصفحات") : t("Story pages", "صفحات القصة")}>
         <button type="button" className={styles.turn} onClick={() => turn(-1)} disabled={page === 0} aria-label={t("Previous page", "الصفحة السابقة")}>
           {rtl ? <ChevronRight aria-hidden /> : <ChevronLeft aria-hidden />}
         </button>
         <p className={styles.counter} aria-live="polite" dir="ltr">
           {page + 1} / {scenes.length}
         </p>
-        <button type="button" className={styles.turn} onClick={() => turn(1)} disabled={page === scenes.length - 1} aria-label={t("Next page", "الصفحة التالية")}>
-          {rtl ? <ChevronLeft aria-hidden /> : <ChevronRight aria-hidden />}
-        </button>
+        {next && page === scenes.length - 1 ? (
+          <Link href={next.href} className={styles.turn} aria-label={next.label}>
+            {rtl ? <ChevronLeft aria-hidden /> : <ChevronRight aria-hidden />}
+          </Link>
+        ) : (
+          <button type="button" className={styles.turn} onClick={() => turn(1)} disabled={page === scenes.length - 1} aria-label={t("Next page", "الصفحة التالية")}>
+            {rtl ? <ChevronLeft aria-hidden /> : <ChevronRight aria-hidden />}
+          </button>
+        )}
       </nav>
     </section>
   );
