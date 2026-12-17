@@ -1,6 +1,6 @@
 # «تعرّف على الخضار»: the vegetables book, design
 
-Date: 2026-12-17 · Status: draft, awaiting owner approval
+Date: 2026-12-17 · Status: approved by the owner, 17 Dec 2026
 Parent: `2026-12-17-storybook-redesign-design.md` (decision 2)
 
 ## Intent
