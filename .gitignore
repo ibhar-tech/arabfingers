@@ -58,3 +58,6 @@ public/sounds/_preview/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+.media-work/
+.superpowers/
