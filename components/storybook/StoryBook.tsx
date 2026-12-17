@@ -61,7 +61,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
   useEffect(() => silence, [silence]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 899px)");
+    const mq = window.matchMedia("(max-width: 1023px)");
     const on = () => setCompact(mq.matches);
     on();
     mq.addEventListener("change", on);

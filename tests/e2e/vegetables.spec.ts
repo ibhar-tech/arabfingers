@@ -114,14 +114,15 @@ for (const width of [390, 1280]) {
   });
 }
 
-for (const width of [360, 820, 900, 1024, 1440]) {
+for (const width of [360, 820, 1023, 1024, 1440]) {
   test(`${width} px: text, tag and tabs keep clear of each other`, async ({ page }) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
     for (const v of vegetables) {
       await page.goto(`/ar/vegetables/${v.slug}`);
-      for (const i of [0, 5]) {
+      for (let i = 0; i < VEGETABLE_TABS.length; i++) {
         await openTab(page, i, "ar");
-        await page.waitForTimeout(800);
+        await expect(page.locator(`${book} [data-leaf="text"]`)).toHaveCount(1);
         const boxes = await page.locator(book).evaluate((el) => {
           const box = (s: string) => [...el.querySelectorAll(s)].map((x) => x.getBoundingClientRect());
           return {
