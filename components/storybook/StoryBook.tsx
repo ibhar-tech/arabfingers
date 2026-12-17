@@ -4,7 +4,7 @@
 // 2026-12-17-storybook-redesign-design.md). The scene list under it stays in
 // the server HTML; this adds the paintings, page turns and narration.
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { activeWord, storyAudio, storyImage, storyTimingsUrl, wordStarts, type StoryTimings } from "@/lib/storyMedia";
@@ -24,7 +24,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
   const [playing, setPlaying] = useState(false);
   const [word, setWord] = useState(-1);
   const [compact, setCompact] = useState(false);
-  const timings = useRef<StoryTimings | null>(null);
+  const timings = useRef<StoryTimings | null | undefined>(undefined);
   const raf = useRef(0);
 
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -41,7 +41,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
   useEffect(() => silence, [silence]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
+    const mq = window.matchMedia("(max-width: 899px)");
     const on = () => setCompact(mq.matches);
     on();
     mq.addEventListener("change", on);
@@ -90,19 +90,27 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
   const scene = scenes[page];
   const spoken = lang === "ar" ? scene.ar : scene.en;
 
-  async function listen() {
+  // play() must run inside the tap itself (Safari refuses audio started after
+  // an await), so the word timings load alongside and join in when they arrive.
+  function listen() {
     if (playing) return silence();
-    if (!timings.current) {
-      timings.current = await fetch(storyTimingsUrl(slug))
+    if (timings.current === undefined) {
+      fetch(storyTimingsUrl(slug))
         .then((r) => (r.ok ? (r.json() as Promise<StoryTimings>) : null))
-        .catch(() => null);
+        .catch(() => null)
+        .then((v) => {
+          timings.current = v;
+        });
     }
     // Built on first use (in a handler, never during render).
     narrator.current ??= createNarrator((src) => {
       const el = new Audio(src);
       audio.current = el;
       return {
-        play: () => void el.play().catch(() => setPlaying(false)),
+        play: () =>
+          void el.play().catch(() => {
+            if (audio.current === el) silence();
+          }),
         stop: () => el.pause(),
         unload: () => {
           el.removeAttribute("src");
@@ -114,9 +122,11 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
     const a = audio.current;
     if (!a) return;
     setPlaying(true);
+    cancelAnimationFrame(raf.current);
     const tick = () => {
-      if (!a.paused && Number.isFinite(a.duration)) {
-        setWord(activeWord(wordStarts(spoken, timings.current?.[lang][page], a.duration), a.currentTime));
+      // undefined = still loading: no highlight yet. null = failed: spaced evenly.
+      if (!a.paused && Number.isFinite(a.duration) && timings.current !== undefined) {
+        setWord(activeWord(wordStarts(spoken, timings.current?.[lang]?.[page], a.duration), a.currentTime));
       }
       raf.current = requestAnimationFrame(tick);
     };
@@ -138,16 +148,21 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
       </span>
     ));
 
-  // Next turns the text page over the spine; back turns the picture page.
-  // In Arabic the spread is mirrored, so each leaf turns the other way.
-  const flip = (side: "text" | "picture") => {
+  // Next turns the text page over the spine; back turns the picture page. In
+  // Arabic the spread is mirrored, so each leaf turns the other way. These are
+  // functions of `custom` because a leaf on its way out keeps its old props:
+  // only AnimatePresence's custom tells it which way the reader went.
+  const flip = (side: "text" | "picture"): Variants => {
     if (reduced || compact) return { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.15 } } };
-    const turning = (side === "text") === (dir === 1);
-    const sign = (side === "text" ? -1 : 1) * (rtl ? -1 : 1);
+    const turns = (d: number) => (side === "text") === (d === 1);
+    const angle = (side === "text" ? -180 : 180) * (rtl ? -1 : 1);
     return {
-      initial: { opacity: turning ? 1 : 0 },
+      initial: (d: number) => ({ opacity: turns(d) ? 1 : 0 }),
       animate: { opacity: 1, rotateY: 0 },
-      exit: turning ? { rotateY: sign * 180, transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] as const } } : { opacity: 0, transition: { duration: 0.2, delay: 0.3 } },
+      exit: (d: number) =>
+        turns(d)
+          ? { rotateY: angle, transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] } }
+          : { opacity: 0, transition: { duration: 0.2, delay: 0.3 } },
     };
   };
 
@@ -165,7 +180,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
       <div className={styles.spread}>
         <div className={`${styles.page} ${styles.picture}`}>
           <AnimatePresence initial={false} custom={dir}>
-            <motion.div key={page} className={`${styles.leaf} ${styles.leafPicture}`} {...flip("picture")}>
+            <motion.div key={page} data-leaf="picture" className={`${styles.leaf} ${styles.leafPicture}`} variants={flip("picture")} custom={dir} initial="initial" animate="animate" exit="exit">
               {/* eslint-disable-next-line @next/next/no-img-element -- static WebP sized by the pipeline; no optimiser on Workers */}
               <img
                 src={storyImage(slug, page)}
@@ -182,7 +197,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
 
         <div className={`${styles.page} ${styles.text}`}>
           <AnimatePresence initial={false} custom={dir}>
-            <motion.div key={page} className={`${styles.leaf} ${styles.leafText}`} {...flip("text")}>
+            <motion.div key={page} data-leaf="text" className={`${styles.leaf} ${styles.leafText}`} variants={flip("text")} custom={dir} initial="initial" animate="animate" exit="exit">
               <p className={`${styles.arabic} font-arabic-display`} lang="ar" dir="rtl">
                 {words(scene.ar, playing && lang === "ar")}
               </p>

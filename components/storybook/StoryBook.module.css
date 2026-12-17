@@ -201,7 +201,9 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 767px) {
+/* Must match the matchMedia query in StoryBook.tsx: below this, a page of the
+   spread is too narrow for the sentence and the controls. */
+@media (max-width: 899px) {
   .spread {
     grid-template-columns: 1fr;
     row-gap: 0.75rem;

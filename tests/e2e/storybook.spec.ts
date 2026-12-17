@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
 const PILOT = "/stories/al-arnab-al-saeed";
@@ -20,20 +21,89 @@ test("rtl turns with ArrowLeft", async ({ page }) => {
   await expect(page.locator(`${book} [aria-live]`)).toHaveText("2 / 12");
 });
 
-test("listen plays the arabic clip", async ({ page }) => {
-  // Record what play() is asked to play: Playwright's WebKit on Linux has no
-  // MP3 decoder, so the network request alone isn't a cross-browser signal.
+// Records which clip is playing now. Playwright's WebKit on Linux has no MP3
+// decoder, so play()/pause() are what's observable across browsers.
+async function stubAudio(page: Page, timingsDelay = 0) {
   await page.addInitScript(() => {
-    const w = window as unknown as { __played: string[] };
-    w.__played = [];
+    const w = window as unknown as { __live: string | null };
+    w.__live = null;
     HTMLMediaElement.prototype.play = function () {
-      w.__played.push(this.src);
+      w.__live = this.src;
       return Promise.resolve();
     };
+    HTMLMediaElement.prototype.pause = function () {
+      if (w.__live === this.src) w.__live = null;
+    };
   });
+  if (timingsDelay)
+    await page.route("**/timings.json*", async (route) => {
+      await new Promise((r) => setTimeout(r, timingsDelay));
+      await route.continue().catch(() => {});
+    });
+}
+const live = (page: Page) => page.evaluate(() => (window as unknown as { __live: string | null }).__live);
+
+test("listen plays the arabic clip", async ({ page }) => {
+  await stubAudio(page);
   await page.goto(`/en${PILOT}`);
   await page.getByRole("button", { name: "Listen" }).click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played.join())).toContain("/audio/stories/al-arnab-al-saeed/01_ar.mp3");
+  await expect.poll(() => live(page)).toContain("/audio/stories/al-arnab-al-saeed/01_ar.mp3");
+});
+
+test("turning the page on a slow connection never plays the old page", async ({ page }) => {
+  await stubAudio(page, 1200);
+  await page.goto(`/en${PILOT}`);
+  await page.getByRole("button", { name: "Listen" }).click();
+  await page.getByRole("button", { name: "Next page" }).click();
+  await page.waitForTimeout(1800);
+  expect(await live(page)).toBeNull();
+});
+
+test("leaving the story stops the narration", async ({ page }) => {
+  await stubAudio(page, 1200);
+  await page.goto(`/en${PILOT}`);
+  await page.getByRole("button", { name: "Listen" }).click();
+  await page.locator('main a[href="/en/stories"]').first().click();
+  await expect(page).toHaveURL(/\/en\/stories$/);
+  await page.waitForTimeout(1800);
+  expect(await live(page)).toBeNull();
+});
+
+test("going back turns the picture page, not the text page", async ({ page }) => {
+  await page.goto(`/en${PILOT}`);
+  for (const n of [2, 3]) {
+    await page.getByRole("button", { name: "Next page" }).click();
+    await expect(page.locator(`${book} [aria-live]`)).toHaveText(`${n} / 12`);
+  }
+  await page.waitForTimeout(800);
+  const turned = await page.evaluate(async () => {
+    const spun = (el: Element) => {
+      const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+      return Math.abs(m.m13) > 0.05 || m.m11 < 0.95;
+    };
+    (document.querySelector('button[aria-label="Previous page"]') as HTMLButtonElement).click();
+    const seen = { picture: false, text: false };
+    const end = performance.now() + 500;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      for (const el of document.querySelectorAll("[data-leaf]")) if (spun(el)) seen[el.getAttribute("data-leaf") as "picture" | "text"] = true;
+    }
+    return seen;
+  });
+  expect(turned).toEqual({ picture: true, text: false });
+});
+
+test("tablet: the controls never cover the story text", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto(`/en${PILOT}`);
+  for (let n = 1; n <= 12; n++) {
+    await expect(page.locator(`${book} [aria-live]`)).toHaveText(`${n} / 12`);
+    await page.waitForTimeout(700);
+    const text = await page.locator(`${book} p[lang="en"]`).last().boundingBox();
+    const listen = await page.getByRole("button", { name: "Listen" }).boundingBox();
+    expect(text && listen && text.y + text.height <= listen.y + 1, `page ${n}`).toBe(true);
+    if (n < 12) await page.getByRole("button", { name: "Next page" }).click();
+  }
 });
 
 test("no ad inside the book", async ({ page }) => {
@@ -46,7 +116,9 @@ test("phone layout", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/en${PILOT}`);
   await expect(page.locator(book)).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  // PageLayout hides overflow, so measure the book's own boxes.
+  const widest = await page.locator(book).evaluate((el) => Math.max(...[el, ...el.querySelectorAll("*")].map((x) => x.getBoundingClientRect().right)));
+  expect(widest).toBeLessThanOrEqual(390.5);
   for (const b of await page.locator(`${book} button`).all()) {
     const box = await b.boundingBox();
     expect(box && box.width >= 44 && box.height >= 44).toBe(true);

@@ -10,15 +10,21 @@ export const STORIES_WITH_MEDIA: readonly string[] = ["al-arnab-al-saeed"];
 /** Per scene, the start (seconds) of each word in the clip. */
 export type StoryTimings = { v: 1; ar: number[][]; en: number[][] };
 
+/**
+ * One version for a story's paintings, clips and timings. /images/* and
+ * /audio/* are served immutable for a year, so bump it when any of them is
+ * regenerated: new clips with old timings would drift the highlight.
+ */
+const MEDIA_V = 1;
+
 const pad2 = (i: number) => String(i + 1).padStart(2, "0");
 
-export const storyImage = (slug: string, i: number) => `/images/stories/${slug}/${pad2(i)}.webp`;
+export const storyImage = (slug: string, i: number) => `/images/stories/${slug}/${pad2(i)}.webp?v=${MEDIA_V}`;
 
-// ?v= because /audio/* is served immutable for a year; bump it when clips change.
 export const storyAudio = (slug: string, i: number, lang: "ar" | "en") =>
-  `/audio/stories/${slug}/${pad2(i)}_${lang}.mp3?v=1`;
+  `/audio/stories/${slug}/${pad2(i)}_${lang}.mp3?v=${MEDIA_V}`;
 
-export const storyTimingsUrl = (slug: string) => `/audio/stories/${slug}/timings.json`;
+export const storyTimingsUrl = (slug: string) => `/audio/stories/${slug}/timings.json?v=${MEDIA_V}`;
 
 /**
  * Whisper's word starts when they line up one-to-one with the sentence's

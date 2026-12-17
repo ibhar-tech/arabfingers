@@ -4,7 +4,7 @@ import { stories } from "@/lib/stories";
 
 describe("storyMedia", () => {
   it("builds 1-based two-digit paths", () => {
-    expect(storyImage("al-arnab-al-saeed", 0)).toBe("/images/stories/al-arnab-al-saeed/01.webp");
+    expect(storyImage("al-arnab-al-saeed", 0)).toBe("/images/stories/al-arnab-al-saeed/01.webp?v=1");
     expect(storyAudio("al-arnab-al-saeed", 11, "en")).toBe("/audio/stories/al-arnab-al-saeed/12_en.mp3?v=1");
   });
   it("uses Whisper starts when the word counts match", () => {

@@ -17,6 +17,10 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:3777",
     trace: "retain-on-failure",
+    // The site's service worker answers fetches itself, so requests it makes
+    // skip page/context routes: in WebKit the ad tags got past the blocklist in
+    // fixtures.ts and laid a popunder over the page.
+    serviceWorkers: "block",
   },
   projects: [
     // Chromium is the primary gate. WebKit guards the iOS/Safari half of the

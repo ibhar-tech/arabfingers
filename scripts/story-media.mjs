@@ -118,7 +118,7 @@ async function finish() {
   mkdirSync(img, { recursive: true });
   mkdirSync(aud, { recursive: true });
   const timings = { v: 1, ar: [], en: [] };
-  const qa = [`# ${slug} narration QA\n`];
+  const qa = [`# ${slug} narration QA\n\nWhisper's text has no tashkeel, so "ok" proves the words, not the vowels:\na person must still listen for vowels and case endings.\n`];
   for (let i = 0; i < s.scenes.length; i++) {
     const src = find(join(FLEET_OUT, slug, "images"), pad2(i), ["png", "jpg", "jpeg", "webp"]);
     if (src) await toWebp(src, join(img, `${pad2(i)}.webp`), 1000, 68);
