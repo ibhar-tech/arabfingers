@@ -1,6 +1,6 @@
 # Site-wide paper look: design
 
-Date: 2026-12-17 · Status: awaiting owner approval · Step 3 of
+Date: 2026-12-17 · Status: approved by the owner · Step 3 of
 `2026-12-17-storybook-redesign-design.md`
 
 ## Intent
