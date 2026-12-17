@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { stories } from "../../lib/stories";
 import { STORIES_WITH_MEDIA } from "../../lib/storyMedia";
-import { AD_HOSTS, expect, test } from "./fixtures";
+import { AD_HOSTS, expect, settled, test } from "./fixtures";
 
 const PILOT = "/stories/al-arnab-al-saeed";
 const book = "section[aria-roledescription]";
@@ -81,7 +81,7 @@ test("going back turns the picture page, not the text page", async ({ page }) =>
     await page.getByRole("button", { name: "Next page" }).click();
     await expect(page.locator(`${book} [aria-live]`)).toHaveText(`${n} / 12`);
   }
-  await page.waitForTimeout(800);
+  await settled(page);
   const turned = await page.evaluate(async () => {
     const spun = (el: Element) => {
       const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);

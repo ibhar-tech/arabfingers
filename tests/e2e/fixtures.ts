@@ -1,4 +1,4 @@
-import { expect, test as base } from "@playwright/test";
+import { expect, test as base, type Page } from "@playwright/test";
 
 /**
  * Every e2e test runs with the ad network blocked. Real ad tags in CI would
@@ -21,3 +21,18 @@ export const test = base.extend<{ blockAds: void }>({
 });
 
 export { expect };
+
+/** A book's sheets have stopped turning and fading. A slow CI machine can still be finishing the last turn after a fixed wait. */
+export const settled = (page: Page) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll("[data-leaf]")].every((el) => {
+            const s = getComputedStyle(el);
+            return s.opacity === "1" && new DOMMatrixReadOnly(s.transform).m11 > 0.99;
+          }),
+        ),
+      { timeout: 5000 },
+    )
+    .toBe(true);

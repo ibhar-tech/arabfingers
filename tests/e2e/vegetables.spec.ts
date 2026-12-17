@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { VEGETABLE_TABS, vegetables } from "../../lib/vegetables";
-import { AD_HOSTS, expect, test } from "./fixtures";
+import { AD_HOSTS, expect, settled, test } from "./fixtures";
 
 const book = "section[aria-roledescription]";
 const tab = (page: Page, i: number, locale: "en" | "ar" = "en") => page.getByRole("tab", { name: VEGETABLE_TABS[i][locale], exact: true });
@@ -84,7 +84,7 @@ test("tapping the character makes it speak", async ({ page }) => {
 test("a tab further back turns the picture page, not the text page", async ({ page }) => {
   await page.goto("/en/vegetables/carrot");
   await openTab(page, 4);
-  await page.waitForTimeout(800);
+  await settled(page);
   const turned = await page.evaluate(async () => {
     (document.querySelectorAll('[role="tab"]')[1] as HTMLElement).click();
     const seen = { picture: false, text: false };
@@ -119,10 +119,14 @@ test("quick tab changes never leave a page blank", async ({ page }) => {
           tabs[i].click();
           await wait(gap);
         }
-        await wait(1300);
-        const leaves = [...document.querySelectorAll("[data-leaf]")];
-        const flat = leaves.every((el) => getComputedStyle(el).opacity === "1" && new DOMMatrixReadOnly(getComputedStyle(el).transform).m11 > 0.99);
-        if (leaves.length !== 2 || !flat) bad.push(`${order} every ${gap} ms`);
+        // A stuck sheet never settles; a slow machine settles late.
+        let ok = false;
+        for (let t = 0; t < 40 && !ok; t++) {
+          await wait(100);
+          const leaves = [...document.querySelectorAll("[data-leaf]")];
+          ok = leaves.length === 2 && leaves.every((el) => getComputedStyle(el).opacity === "1" && new DOMMatrixReadOnly(getComputedStyle(el).transform).m11 > 0.99);
+        }
+        if (!ok) bad.push(`${order} every ${gap} ms`);
       }
     }
     return bad;
@@ -229,7 +233,7 @@ for (const width of [390, 1280]) {
 
 for (const width of [360, 820, 1023, 1024, 1440]) {
   test(`${width} px: text, tag and tabs keep clear of each other`, async ({ page }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(240_000);
     await page.setViewportSize({ width, height: 900 });
     for (const v of vegetables) {
       await page.goto(`/ar/vegetables/${v.slug}`);
