@@ -250,4 +250,10 @@ Everything below is live on www.arabfingers.site and on `main`.
 - [x] G1c. Arabic science-lesson narration (38 clips) in the same voice, all within their scene timings; 28 letter clips (name plus three long-vowel sounds) with listen buttons on the adult alphabet page.
 - [ ] G2. Judge by 31 Jan: that group at least doubles per day and both new pages earn clicks. If so, plan native-voiced phrases and one dialect; if not, stop.
 
+**Track H — Storybook redesign (17 Dec)** · design and plan in `docs/superpowers/`
+- [x] H1. Pilot: "The Happy Rabbit" opens as a painted notebook (12 paintings, Arabic and English narration with word highlighting, RTL page turns). The scene list stays in the HTML below it, so the indexable text is unchanged. Media comes from `scripts/story-media.mjs`.
+- [ ] H2. The other stories, after proofreading their tashkeel. `STORIES_WITH_MEDIA` in `lib/storyMedia.ts` switches each one on.
+- [ ] H3. The notebook's materials (paper, watercolour, tape) across the rest of the site.
+- [ ] H4. An original Arabic vegetables book, «تعرّف على الخضار».
+
 **Measure**: re-export Search Console at 2 and 4 weeks. Targets by end of January: Arabic letter pages averaging position ≤ 6 and 3%+ CTR on mobile; "جميع الألوان" queries on page 1 top 5; total clicks back above 1.5K/week.
