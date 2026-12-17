@@ -4,7 +4,7 @@
 // 2026-12-17-storybook-redesign-design.md). The scene list under it stays in
 // the server HTML; this adds the paintings, page turns and narration.
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, type TargetAndTransition, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { activeWord, storyAudio, storyImage, storyTimingsUrl, wordStarts, type StoryTimings } from "@/lib/storyMedia";
@@ -156,13 +156,23 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn }: { slug: st
     if (reduced || compact) return { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { duration: 0.15 } } };
     const turns = (d: number) => (side === "text") === (d === 1);
     const angle = (side === "text" ? -180 : 180) * (rtl ? -1 : 1);
+    const now = { duration: 0 };
     return {
       initial: (d: number) => ({ opacity: turns(d) ? 1 : 0 }),
-      animate: { opacity: 1, rotateY: 0 },
-      exit: (d: number) =>
+      // The facing page changes while the turning sheet covers it.
+      animate: (d: number) => ({ opacity: 1, transition: turns(d) ? now : { duration: 0.15, delay: 0.45 } }),
+      exit: (d: number): TargetAndTransition =>
         turns(d)
-          ? { rotateY: angle, transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] } }
-          : { opacity: 0, transition: { duration: 0.2, delay: 0.3 } },
+          ? {
+              rotateY: angle,
+              // --paper shows the sheet itself (StoryBook.module.css). Typed
+              // loosely: framer animates CSS variables but its types omit them.
+              ...({ "--paper": 1 } as object),
+              zIndex: 3,
+              transformPerspective: 2200,
+              transition: { default: now, rotateY: { duration: 0.7, ease: [0.45, 0, 0.25, 1] } },
+            }
+          : { opacity: 0, transition: { duration: 0.15, delay: 0.45 } },
     };
   };
 

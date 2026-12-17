@@ -25,7 +25,6 @@
   column-gap: var(--spine);
   aspect-ratio: 3 / 2;
   padding: var(--inset-top) var(--inset-side) var(--inset-bottom);
-  perspective: 2200px;
 }
 
 .spread::before {
@@ -49,21 +48,48 @@
 
 /* Leaves stack in one cell so the old page can turn over the new one. */
 .leaf {
+  --paper: 0;
   grid-area: 1 / 1;
+  position: relative;
   display: flex;
   flex-direction: column;
-  backface-visibility: hidden;
   transform-style: preserve-3d;
+}
+
+/* A turning leaf is a sheet of paper with a front and a blank back. Both stay
+   invisible until the exit animation sets --paper, so at rest the painted page
+   shows through. */
+.leaf::before,
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: -2% 0;
+  opacity: var(--paper);
+  background: url("/images/storybook/page.webp") center / cover no-repeat;
+  box-shadow: 0 0 24px rgb(32 58 41 / 0.28);
+  backface-visibility: hidden;
+}
+
+.leaf::before {
+  transform: translateZ(-1px);
+}
+
+.leaf::after {
+  transform: translateZ(-1px) rotateY(180deg);
+}
+
+.leaf > * {
+  backface-visibility: hidden;
 }
 
 .leafPicture {
   align-items: center;
   justify-content: center;
-  transform-origin: right center;
+  transform-origin: 110% center;
 }
 
 .book[dir="rtl"] .leafPicture {
-  transform-origin: left center;
+  transform-origin: -10% center;
 }
 
 .leafText {
@@ -71,11 +97,11 @@
   gap: 0.75rem;
   padding: 1rem 1.25rem 5.5rem;
   text-align: center;
-  transform-origin: left center;
+  transform-origin: -10% center;
 }
 
 .book[dir="rtl"] .leafText {
-  transform-origin: right center;
+  transform-origin: 110% center;
 }
 
 .art {
@@ -209,7 +235,6 @@
     row-gap: 0.75rem;
     aspect-ratio: auto;
     padding: 0;
-    perspective: none;
   }
 
   .spread::before {
