@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import { AD_HOSTS, expect, test } from "./fixtures";
 
 const PILOT = "/stories/al-arnab-al-saeed";
 const book = "section[aria-roledescription]";
@@ -141,3 +141,20 @@ for (const locale of ["en", "ar"] as const) {
     expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   });
 }
+
+// In Safari the popunder lays an invisible link over the whole page, so the
+// first tap on Listen would open an ad. The banners and social bar stay.
+test("the popunder stays off pages with a book", async ({ page }) => {
+  await page.route(AD_HOSTS, (route) => route.fulfill({ contentType: "application/javascript", body: "" }));
+  const popunder = page.locator('script[src*="abscloud.org/1/"]');
+  const socialBar = page.locator('script[src*="bauval.org/14/"]');
+
+  await page.goto("/en/stories");
+  await expect(popunder).toHaveCount(1);
+
+  // Arriving by a link must shed the one the last page loaded.
+  await page.locator(`a[href$="${PILOT}"]`).first().click();
+  await expect(page.locator(book)).toBeVisible();
+  await expect(popunder).toHaveCount(0);
+  await expect(socialBar).toHaveCount(1);
+});

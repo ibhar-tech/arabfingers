@@ -30,7 +30,7 @@ What the export says:
 
 | Query / page | Impr. (28d) | Pos | CTR | Diagnosis | Status |
 |---|---|---|---|---|---|
-| "arabic letters for kids" + "arabic alphabet for kids" + "arabic alphabets for kids" | 1,075 | 7–8 | ~0.8% | Page 1 bottom; title said "Alphabet" only, H1 was "A Complete Guide" with no "for kids" | ✅ Title + H1 of `/learn/arabic-alphabet-guide` now say "Arabic Alphabet for Kids: All 28 Letters" |
+| "arabic letters for kids" + "arabic alphabet for kids" + "arabic alphabets for kids" | 1,075 | 7–8 | ~0.8% | Page 1 bottom; title said "Alphabet" only, H1 was "A Complete Guide" with no "for kids" | ✅ Title + H1 of `/learn/arabic-alphabet-guide` now say "Arabic Alphabet for Kids: All 28 Letters" Live since 17 Dec 2026, after pinning `@swc/core` for Cloudflare's builder. Pages with a book load no popunder: in Safari it covered the Listen button. |
 | `/en/learn/first-arabic-words` | 987 | 5.8 | 1.9% | 80-char title truncated, never led with "arabic words for kids" | ✅ New title "Arabic Words for Kids: 25 Easy First Words, by Theme" |
 | `/ar/printables/letters/*` (tha 387, ha 196, jeem 190, kha 182…) | ~2,000 | 7–9 | ~1% | Arabic searchers type the bare letter ("ظ", "ث ٤", "ظً") and want **its shapes** and **how to write it**; the Arabic title only said "tracing sheet" | ✅ Arabic titles now "حرف الثاء (ث) بأشكاله الأربعة — ورقة كتابة وتتبّع PDF مجانية" |
 | "نقطة حرف الجيم" | 79 | 7.5 | 0% | No page stated how many dots a letter has | ✅ Every letter page now states its dots (visible FAQ + description), and llms.txt lists them |
