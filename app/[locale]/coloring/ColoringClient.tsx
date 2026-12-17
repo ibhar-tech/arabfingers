@@ -472,7 +472,7 @@ export default function ColoringClient() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[#08796f]">{isAr ? "مساحة صغيرة لخيال كبير" : "A little space for big imaginations"}</p>
+            <p className="text-xs font-extrabold uppercase tracking-widest text-qalam">{isAr ? "مساحة صغيرة لخيال كبير" : "A little space for big imaginations"}</p>
             <h2 className="mt-1 font-display text-3xl font-extrabold text-ink sm:text-4xl">{isAr ? "استوديو التلوين" : "The colouring studio"} <span aria-hidden>🎨</span></h2>
             <p className="mt-2 text-sm text-ink/75">{isAr ? "10 مواضيع، 84 رسمة وحرفاً. اختر، لوّن، ثم احفظ رسمتك." : "10 topics, 84 pictures and letters. Pick a page, add colour, make it yours."}</p>
           </div>
