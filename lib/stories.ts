@@ -57,7 +57,7 @@ export const stories: Story[] = [
     minutesAr: "3 دقائق",
     scenes: [
       { emoji: "🌳", ar: "فِي الْغَابَةِ أَرْنَبٌ صَغِيرٌ.", translit: "fee-l-ghaabati arnabun Saghiir.", en: "In the forest there is a little rabbit." },
-      { emoji: "😢", ar: "قَالَ الْأَرْنَبُ: أَنَا وَحْيدٌ. أَيْنَ أَصْدِقَائِي؟", translit: "qaala-l-arnabu: anaa waHid. ayna aSdiqaa'i?", en: "The rabbit said: I am alone. Where are my friends?" },
+      { emoji: "😢", ar: "قَالَ الْأَرْنَبُ: أَنَا وَحِيدٌ. أَيْنَ أَصْدِقَائِي؟", translit: "qaala-l-arnabu: anaa waHid. ayna aSdiqaa'i?", en: "The rabbit said: I am alone. Where are my friends?" },
       { emoji: "🐱", ar: "قَالَ لِلْقِطَّةِ: هَلْ تُرِيدِينَ اللَّعِبَ مَعِي؟", translit: "qaala li-l-qitti: hal turiidiina-l-la'ba ma'i?", en: "He asked the cat: do you want to play with me?" },
       { emoji: "🥛", ar: "قَالَتِ الْقِطَّةُ: لا، أَنَا أَشْرَبُ اللَّبَنَ.", translit: "qaalati-l-qittatu: laa, anaa ashrabu-l-laban.", en: "The cat said: no, I am drinking my milk." },
       { emoji: "🐒", ar: "قَالَ لِلْقِرْدِ: هَلْ تُرِيدُ اللَّعِبَ مَعِي؟", translit: "qaala li-l-qirdi: hal turiidu-l-la'ba ma'i?", en: "He asked the monkey: do you want to play with me?" },
