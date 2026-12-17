@@ -57,11 +57,15 @@ test("tape is on picture cards only, and leaves with the paper when printing", a
   }
 });
 
-test("only English headings are handwritten", async ({ page }) => {
+test("only English headings are handwritten", async ({ page, browserName }) => {
   const loaded = () => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family).join(); });
   await page.goto("/en/stories");
   await expect.poll(loaded).toContain("playpen");
   await page.goto("/ar/stories");
-  await expect.poll(loaded).toContain("Baloo Bhaijaan");
+  // Safari draws words that end in a vowel mark above the line in these two fonts.
+  if (browserName === "webkit") {
+    await page.waitForLoadState("networkidle");
+    expect(await loaded()).not.toMatch(/Bhaijaan|Plex/);
+  } else await expect.poll(loaded).toContain("Baloo Bhaijaan");
   expect(await loaded()).not.toContain("playpen");
 });

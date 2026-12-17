@@ -287,6 +287,16 @@ body {
 .theme-warm :where(h1, h2, h3, .font-display) {
   font-family: var(--font-display), var(--font-baloo), sans-serif;
 }
+/* Safari lifts any word ending in a vowel mark (مَعاً) above its line when the font
+   places that mark far from the baseline, as Baloo Bhaijaan and Plex Arabic do:
+   https://bugs.webkit.org/show_bug.cgi?id=285708. Apple devices therefore keep
+   their own Arabic font. Only WebKit passes either test. */
+@supports (-webkit-nbsp-mode: space) or (font: -apple-system-body) {
+  html[dir] {
+    --font-baloo-arabic: var(--font-baloo);
+    --font-ibm-plex-arabic: var(--font-baloo);
+  }
+}
 .theme-warm[dir="rtl"] {
   font-family: var(--font-arabic), var(--font-ibm-plex-arabic), sans-serif;
 }
