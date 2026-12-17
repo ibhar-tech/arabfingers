@@ -32,12 +32,15 @@ const MEDIA_V = 1;
 
 const pad2 = (i: number) => String(i + 1).padStart(2, "0");
 
-export const storyImage = (slug: string, i: number) => `/images/stories/${slug}/${pad2(i)}.webp?v=${MEDIA_V}`;
+/** The folder a book's files sit in, under both /images and /audio. */
+export type BookSet = "stories" | "vegetables";
 
-export const storyAudio = (slug: string, i: number, lang: "ar" | "en") =>
-  `/audio/stories/${slug}/${pad2(i)}_${lang}.mp3?v=${MEDIA_V}`;
+export const storyImage = (slug: string, i: number, set: BookSet = "stories") => `/images/${set}/${slug}/${pad2(i)}.webp?v=${MEDIA_V}`;
 
-export const storyTimingsUrl = (slug: string) => `/audio/stories/${slug}/timings.json?v=${MEDIA_V}`;
+export const storyAudio = (slug: string, i: number, lang: "ar" | "en", set: BookSet = "stories") =>
+  `/audio/${set}/${slug}/${pad2(i)}_${lang}.mp3?v=${MEDIA_V}`;
+
+export const storyTimingsUrl = (slug: string, set: BookSet = "stories") => `/audio/${set}/${slug}/timings.json?v=${MEDIA_V}`;
 
 /**
  * Whisper's word starts when they line up one-to-one with the sentence's
