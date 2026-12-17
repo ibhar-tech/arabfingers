@@ -148,7 +148,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Title & Description Headers */}
       <div className="mb-6 mt-4">
-        <h1 className="text-3xl font-extrabold text-ink mb-2" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h1 className="text-3xl font-extrabold text-ink mb-2">
           {isAr ? "كيف تعمل الجاذبية للأطفال؟ 🍎✨" : "How Gravity Works for Kids 🍎✨"}
         </h1>
         <p className="text-base text-ink/75">
@@ -165,7 +165,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Immersive Educational Summary details below the video */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "💡 ملخص حقائق الجاذبية الرائعة" : "💡 Cool Gravity Facts Summary"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -217,7 +217,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Diagram figure: three gravity worlds */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🪐 رسم توضيحي: عوالم الجاذبية" : "🪐 Diagram: The Worlds of Gravity"}
         </h2>
         <figure className="m-0">
@@ -232,7 +232,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Gravity in your home */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🏠 الجاذبية في بيتك" : "🏠 Gravity in Your Home"}
         </h2>
         <div className="space-y-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -270,7 +270,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Try it at home: the great drop race */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🧪 جرّبها في البيت: سباق السقوط الكبير" : "🧪 Try It at Home: The Great Drop Race"}
         </h2>
         <ol className="list-decimal ms-5 space-y-3 text-sm sm:text-base text-ink/80 leading-relaxed marker:text-accent marker:font-bold">
@@ -309,7 +309,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* FAQ — kids' questions, rendered from faq[] for JSON-LD parity */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "❓ أسئلة يطرحها الأطفال" : "❓ Questions Kids Ask"}
         </h2>
         <div className="space-y-4">
@@ -324,7 +324,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Mini-glossary */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "📚 قاموس الكلمات العلمية" : "📚 Mini Science Glossary"}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -373,7 +373,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
 
       {/* Full Lesson Transcript — crawlable by Google for SEO */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "📝 نص الدرس الكامل" : "📝 Full Lesson Transcript"}
         </h2>
         <p className="text-xs text-ink/70 mb-4">

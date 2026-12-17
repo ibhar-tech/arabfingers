@@ -352,15 +352,15 @@ export function ParentPanel() {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="rounded-lg border border-white/8 bg-white/5 p-3 text-center">
-                    <div className="text-lg font-semibold text-accent">{keyCount}</div>
+                    <div className="text-lg font-semibold text-saffron">{keyCount}</div>
                     <div className="text-[10px] text-white/40">{t("totalPresses")}</div>
                   </div>
                   <div className="rounded-lg border border-white/8 bg-white/5 p-3 text-center">
-                    <div className="text-lg font-semibold text-accent">{uniqueLetterCount}/{arabicLetters.length}</div>
+                    <div className="text-lg font-semibold text-saffron">{uniqueLetterCount}/{arabicLetters.length}</div>
                     <div className="text-[10px] text-white/40">{t("lettersFound")}</div>
                   </div>
                   <div className="rounded-lg border border-white/8 bg-white/5 p-3 text-center">
-                    <div className="text-lg font-semibold text-accent">
+                    <div className="text-lg font-semibold text-saffron">
                       {Math.floor((Date.now() - sessionStartTime) / 60000)}m
                     </div>
                     <div className="text-[10px] text-white/40">{t("sessionTime")}</div>

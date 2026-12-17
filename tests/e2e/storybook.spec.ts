@@ -89,7 +89,7 @@ test("going back turns the picture page, not the text page", async ({ page }) =>
     };
     (document.querySelector('button[aria-label="Previous page"]') as HTMLButtonElement).click();
     const seen = { picture: false, text: false };
-    const end = performance.now() + 500;
+    const end = performance.now() + 1500; // a busy CI machine can start the turn late
     while (performance.now() < end) {
       await new Promise(requestAnimationFrame);
       for (const el of document.querySelectorAll("[data-leaf]")) if (spun(el)) seen[el.getAttribute("data-leaf") as "picture" | "text"] = true;

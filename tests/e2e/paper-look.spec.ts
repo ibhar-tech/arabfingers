@@ -2,14 +2,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
 const HUBS = ["", "/stories", "/games", "/printables", "/learn", "/blog"];
-const MATERIALS = ["/stories/al-arnab-al-saeed", "/learn/arabic-alphabet-guide", "/learn/arabic-days-months", "/printables/arabic-alphabet-tracing", "/about"];
+const MATERIALS = ["/stories/al-arnab-al-saeed", "/learn/arabic-alphabet-guide", "/learn/arabic-days-months", "/learn/gravity", "/printables/arabic-alphabet-tracing", "/games/count", "/coloring", "/about"];
 
 for (const locale of ["en", "ar"]) {
-  for (const path of HUBS) {
+  for (const path of [...HUBS, ...MATERIALS]) {
     test(`paper look ${locale}${path || "/"}: card pictures load and the text keeps its contrast`, async ({ page }) => {
       await page.goto(`/${locale}${path}`);
       const art = page.locator("main .card-art");
-      if (path !== "/printables") expect(await art.count()).toBeGreaterThan(0);
+      if (HUBS.includes(path) && path !== "/printables") expect(await art.count()).toBeGreaterThan(0);
       for (const picture of await art.all()) {
         await picture.scrollIntoViewIfNeeded();
         await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -17,8 +17,11 @@ for (const locale of ["en", "ar"]) {
       // Axe gives up on text over a background image, so check it against the
       // paper's average tone, grain included, with the brush strokes and tape out.
       await page.addStyleTag({ content: ".theme-warm{--grain:none!important;--canvas:#f5ecd9!important;--card:#f9f6ee!important}.theme-warm ::before,.theme-warm ::after{display:none!important}" });
-      const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-      expect(violations.flatMap((v) => v.nodes.map((n) => `${n.target} ${n.any[0]?.message}`))).toEqual([]);
+      // Retried, because the science players fade their buttons in.
+      await expect(async () => {
+        const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+        expect(violations.flatMap((v) => v.nodes.map((n) => `${n.target} ${n.any[0]?.message}`))).toEqual([]);
+      }).toPass({ timeout: 8_000 });
     });
   }
 

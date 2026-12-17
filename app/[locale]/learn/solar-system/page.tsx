@@ -150,7 +150,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Title & Description Headers */}
       <div className="mb-6 mt-4">
-        <h1 className="text-3xl font-extrabold text-ink mb-2" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h1 className="text-3xl font-extrabold text-ink mb-2">
           {isAr ? "النظام الشمسي وكواكبه للأطفال 🚀✨" : "Our Spectacular Solar System 🚀✨"}
         </h1>
         <p className="text-base text-ink/75">
@@ -167,7 +167,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Immersive Educational Summary details below the video */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "💡 ملخص كواكب مجموعتنا الشمسية" : "💡 Neighbors of Our Solar System"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -219,7 +219,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Diagram figure: the Sun's family of planets */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🪐 رسم توضيحي: عائلة الشمس" : "🪐 Diagram: The Sun's Family"}
         </h2>
         <figure className="m-0">
@@ -234,7 +234,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* The solar system from your window */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🔭 النظام الشمسي من نافذتك" : "🔭 The Solar System From Your Window"}
         </h2>
         <div className="space-y-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -272,7 +272,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Try it at home: orbit in the living room */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "🧪 جرّبها في البيت: مدار في غرفة الجلوس" : "🧪 Try It at Home: Orbit in the Living Room"}
         </h2>
         <ol className="list-decimal ms-5 space-y-3 text-sm sm:text-base text-ink/80 leading-relaxed marker:text-accent marker:font-bold">
@@ -306,7 +306,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* FAQ — kids' questions, rendered from faq[] for JSON-LD parity */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "❓ أسئلة يطرحها الأطفال" : "❓ Questions Kids Ask"}
         </h2>
         <div className="space-y-4">
@@ -321,7 +321,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Mini-glossary */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "📚 قاموس الكلمات العلمية" : "📚 Mini Science Glossary"}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -370,7 +370,7 @@ export default async function SolarSystemPage({ params }: { params: Promise<{ lo
 
       {/* Full Lesson Transcript — crawlable by Google for SEO */}
       <section className="mb-10 p-6 rounded-2xl border border-ink/8 bg-card">
-        <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
+        <h2 className="text-lg font-bold text-ink mb-3">
           {isAr ? "📝 نص الدرس الكامل" : "📝 Full Lesson Transcript"}
         </h2>
         <p className="text-xs text-ink/70 mb-4">

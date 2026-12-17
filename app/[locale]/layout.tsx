@@ -36,7 +36,8 @@ const balooArabic = Baloo_Bhaijaan_2({ variable: "--font-baloo-arabic", subsets:
 // Handwritten headings, English pages only: the CSS asks for it under [dir="ltr"],
 // so Arabic pages never download it. Cut to Latin letters and the one weight the
 // headings use, 23 KB against the 197 KB Google serves (SIL OFL 1.1, licence beside it).
-const playpen = localFont({ src: "../fonts/playpen-sans-700-latin.woff2", weight: "400 800", variable: "--font-playpen", preload: false });
+// No Arial fallback: Arial has Arabic letters and would take them before Baloo Bhaijaan.
+const playpen = localFont({ src: "../fonts/playpen-sans-700-latin.woff2", weight: "400 800", variable: "--font-playpen", preload: false, adjustFontFallback: false });
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex-arabic",
   subsets: ["arabic", "latin"],
