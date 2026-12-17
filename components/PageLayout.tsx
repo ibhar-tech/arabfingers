@@ -32,13 +32,6 @@ export function PageLayout({ locale, children, fullBleed = false, topAd = true }
       className="theme-warm site-warm page-scrollable relative flex min-h-dvh flex-col overflow-x-hidden"
       dir={isAr ? "rtl" : "ltr"}
     >
-      {/* soft ambient blobs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden">
-        <div className="absolute -top-20 -start-16 h-80 w-80 rounded-full bg-saffron/20 blur-[100px]" />
-        <div className="absolute top-1/3 -end-20 h-96 w-96 rounded-full bg-violet/15 blur-[110px]" />
-        <div className="absolute bottom-0 start-1/3 h-72 w-72 rounded-full bg-qalam/12 blur-[100px]" />
-      </div>
-
       <SiteHeader locale={locale} />
 
       {/* Content */}

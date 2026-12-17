@@ -173,9 +173,9 @@ function PhoneticTable({ isAr }: { isAr: boolean }) {
           const letter = arabicLetters.find((l) => l.ar === ch);
           return (
             <div key={key} className="rounded-lg border border-ink/8 bg-card p-2 text-center">
-              <div className="font-mono text-xs uppercase text-ink/50">{key === "," ? "," : key === ";" ? ";" : key}</div>
+              <div className="font-mono text-xs uppercase text-ink/70">{key === "," ? "," : key === ";" ? ";" : key}</div>
               <div className="text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), serif" }}>{ch}</div>
-              <div className="text-[0.65rem] font-semibold text-ink/55">{isAr ? letter?.arName : letter?.enName}</div>
+              <div className="text-[0.65rem] font-semibold text-ink/70">{isAr ? letter?.arName : letter?.enName}</div>
             </div>
           );
         })}

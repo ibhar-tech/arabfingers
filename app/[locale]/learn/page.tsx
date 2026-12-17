@@ -2,6 +2,8 @@ import { letterGuide } from "@/lib/letterGuide";
 import { vocabCount, vocabTopics } from "@/lib/vocabTopics";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CardArt } from "@/components/CardArt";
+import { spotArt } from "@/lib/cardArt";
 import { PageLayout } from "@/components/PageLayout";
 import { isLocale } from "@/lib/locales";
 import {
@@ -9,7 +11,6 @@ import {
   NumbersIcon,
   ColorsIcon,
   WordsIcon,
-  ScienceIcon,
   ParentingIcon,
 } from "@/components/illustrations/HubIcons";
 
@@ -293,7 +294,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
       <section className="mb-12">
         <h2 className="font-display text-2xl font-bold text-ink mb-2 flex items-center gap-2">
           {isAr ? "🔬 العلوم بالعربية" : "🔬 Science in Arabic"}
-          <span className="text-xs bg-accent/20 text-accent font-semibold px-2.5 py-0.5 rounded-full animate-pulse border border-accent/20">
+          <span className="text-xs bg-accent font-semibold px-2.5 py-0.5 rounded-full">
             {isAr ? "جديد" : "NEW"}
           </span>
         </h2>
@@ -314,9 +315,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
             </div>
 
             <div className="flex flex-col sm:flex-row gap-5 items-start h-full">
-              <div className="shrink-0 flex items-center justify-center w-16 h-16 rounded-2xl bg-accent/15 border border-accent/30 shadow-inner group-hover:scale-110 transition-transform duration-300">
-                <ScienceIcon className="w-9 h-9" />
-              </div>
+              <CardArt src={spotArt("states-of-matter")} className="sm:w-1/2 sm:shrink-0 sm:self-center" />
               <div className="flex-grow flex flex-col justify-between h-full">
                 <div>
                   <h3 className="font-display text-lg font-bold text-ink mb-2 group-hover:text-qalam transition-colors flex items-center gap-2">
@@ -341,7 +340,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
               href={`/${locale}/learn/water-cycle`}
               className="group card-stock card-stock-qalam p-4 flex gap-3 items-center hover:scale-[1.02] transition duration-200 cursor-pointer"
             >
-              <div className="shrink-0 text-2xl bg-accent/10 p-2 rounded-xl border border-accent/20 group-hover:scale-110 transition-transform">💧</div>
+              <CardArt src={spotArt("water-cycle")} className="w-24 shrink-0" />
               <div>
                 <h4 className="text-sm font-bold text-ink group-hover:text-qalam transition-colors">
                   {isAr ? "دورة المياه في الطبيعة 🌧️" : "The Water Cycle 🌧️"}
@@ -356,7 +355,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
               href={`/${locale}/learn/solar-system`}
               className="group card-stock card-stock-violet p-4 flex gap-3 items-center hover:scale-[1.02] transition duration-200 cursor-pointer"
             >
-              <div className="shrink-0 text-2xl bg-accent/10 p-2 rounded-xl border border-accent/20 group-hover:scale-110 transition-transform">🚀</div>
+              <CardArt src={spotArt("solar-system")} className="w-24 shrink-0" />
               <div>
                 <h4 className="text-sm font-bold text-ink group-hover:text-qalam transition-colors">
                   {isAr ? "نظامنا الشمسي الرائع 🪐" : "Our Spectacular Solar System 🪐"}
@@ -371,7 +370,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
               href={`/${locale}/learn/gravity`}
               className="group card-stock card-stock-rose p-4 flex gap-3 items-center hover:scale-[1.02] transition duration-200 cursor-pointer"
             >
-              <div className="shrink-0 text-2xl bg-accent/10 p-2 rounded-xl border border-accent/20 group-hover:scale-110 transition-transform">🍎</div>
+              <CardArt src={spotArt("gravity")} className="w-24 shrink-0" />
               <div>
                 <h4 className="text-sm font-bold text-ink group-hover:text-qalam transition-colors">
                   {isAr ? "كيف تعمل الجاذبية؟ 🧲" : "How Gravity Works 🧲"}
@@ -395,7 +394,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
           <Link
             key={article.slug}
             href={`/${locale}/learn/${article.slug}`}
-            className="group rounded-xl border border-ink/10 bg-card p-5 transition hover:bg-card hover:border-ink/15"
+            className="group card-stock p-5 transition hover:-translate-y-0.5"
           >
             <article.Icon className="w-10 h-10 mb-3" />
             <h3 className="text-base font-semibold text-ink mb-1.5 group-hover:text-accent transition-colors">

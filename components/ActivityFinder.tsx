@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Bookmark, Check, Search } from "lucide-react";
+import { CardArt } from "@/components/CardArt";
 import type { ActivityKind, LearningActivity } from "@/lib/activityCatalog";
 
 const STORAGE_KEY = "arabfingers:saved-activities:v1";
@@ -94,10 +95,10 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
 function ActivityCard({ activity, locale, saved, storageReady, onSave }: { activity: LearningActivity; locale: string; saved: boolean; storageReady: boolean; onSave: () => void }) {
   const ar = locale === "ar";
   return (
-    <article className={`discovery-card activity-${activity.kind}`}>
+    <article className={`discovery-card taped activity-${activity.kind}`}>
       <div className="activity-art">
         <Link href={`/${locale}${activity.href}`} tabIndex={-1} aria-hidden="true" className="activity-art-link">
-          {activity.preview ? <Image src={activity.preview} alt="" width={349} height={494} unoptimized className="worksheet-preview" /> : <span className="activity-symbol">{activity.artwork}</span>}
+          {activity.kind === "worksheets" ? <Image src={activity.image} alt="" width={349} height={494} unoptimized className="worksheet-preview" /> : <CardArt src={activity.image} />}
         </Link>
         <span className="activity-kind">{(ar ? labels.ar : labels.en)[activity.kind]}</span>
         <button className="save-activity" disabled={!storageReady} aria-label={`${saved ? (ar ? "إزالة من المحفوظات" : "Unsave") : (ar ? "حفظ" : "Save")} ${activity.title}`} aria-pressed={saved} onClick={onSave}>{saved ? <Check size={19} /> : <Bookmark size={19} />}</button>

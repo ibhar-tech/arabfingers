@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic, Noto_Naskh_Arabic, Baloo_2, Baloo_Bhaijaan_2, Nunito } from "next/font/google";
+import { Amiri, IBM_Plex_Sans_Arabic, Noto_Naskh_Arabic, Baloo_2, Baloo_Bhaijaan_2 } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -32,11 +33,14 @@ import { setRequestLocale } from "next-intl/server";
 const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"] });
 // Rounded, bubbly Arabic display face for kids — the Arabic match to Baloo 2.
 const balooArabic = Baloo_Bhaijaan_2({ variable: "--font-baloo-arabic", subsets: ["arabic", "latin"], preload: false });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], preload: false });
+// Handwritten headings, English pages only: the CSS asks for it under [dir="ltr"],
+// so Arabic pages never download it. Cut to Latin letters and the one weight the
+// headings use, 23 KB against the 197 KB Google serves (SIL OFL 1.1, licence beside it).
+const playpen = localFont({ src: "../fonts/playpen-sans-700-latin.woff2", weight: "400 800", variable: "--font-playpen", preload: false });
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex-arabic",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
   preload: false,
 });
 // The face used for the letterforms a child is actually learning. Amiri is a proper
@@ -89,7 +93,10 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   return localeMetadata[locale];
 }
 
-const fontVars = `${baloo.variable} ${balooArabic.variable} ${nunito.variable} ${ibmPlexArabic.variable} ${notoNaskhArabic.variable} ${amiri.variable}`;
+// On <html>, not <body>: the --font-* theme variables in globals.css are set on :root
+// and can only see variables set there. On <body> they came out empty, and Arabic
+// pages showed the phone's own font instead of these.
+const fontVars = `${baloo.variable} ${balooArabic.variable} ${playpen.variable} ${ibmPlexArabic.variable} ${notoNaskhArabic.variable} ${amiri.variable}`;
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
@@ -103,7 +110,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const messages = allMessages[locale];
 
   return (
-    <html suppressHydrationWarning lang={locale} dir={dir}>
+    <html suppressHydrationWarning lang={locale} dir={dir} className={fontVars}>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <script
@@ -112,7 +119,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           }}
         />
       </head>
-      <body dir={dir} className={`${fontVars} antialiased`}>
+      <body dir={dir} className="antialiased">
         <StructuredData />
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}

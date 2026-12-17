@@ -33,7 +33,7 @@ export function WorksheetCrossLink({
           {isAr ? textAr : textEn}
         </p>
       </div>
-      <div className="flex shrink-0 flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3">
         <Link href={`/${locale}/printables${packId ? `/${packId}` : ""}`} className="btn-chunky text-sm">
           📄 {isAr ? "أوراق العمل" : "Get the worksheets"}
         </Link>

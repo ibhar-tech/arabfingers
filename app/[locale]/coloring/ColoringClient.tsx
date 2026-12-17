@@ -489,7 +489,7 @@ export default function ColoringClient() {
 
         <div className="grid items-start gap-4 lg:grid-cols-[210px_minmax(0,1fr)]">
           <aside className="min-w-0 rounded-3xl border border-ink/10 bg-white p-3">
-            <div className="mb-3 flex items-center justify-between px-1"><h2 className="font-display font-extrabold text-ink">{isAr ? topic.ar : topic.en}</h2><span className="text-xs font-bold text-ink/60">{pictureCount}</span></div>
+            <div className="mb-3 flex items-center justify-between px-1"><h2 className="font-display font-extrabold text-ink">{isAr ? topic.ar : topic.en}</h2><span className="text-xs font-bold text-ink/70">{pictureCount}</span></div>
             <div className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:max-h-[650px] lg:grid-cols-2 lg:overflow-y-auto lg:overflow-x-hidden">
               {(isLetter ? arabicLetters.map(entry => ({ id: entry.ar, en: entry.enName, ar: entry.arName, shape: "" })) : topic.pictures).map((entry, pictureIndex) => (
                 <button key={entry.id} type="button" onClick={() => setIndex(pictureIndex)} aria-pressed={index === pictureIndex} aria-label={isAr ? entry.ar : entry.en} className={`flex w-20 shrink-0 flex-col items-center justify-center rounded-2xl border-2 p-2 transition lg:w-full ${index === pictureIndex ? "border-qalam bg-[#e8f6f2]" : "border-transparent bg-[#f7f8fa] hover:border-qalam/40"}`}>
@@ -504,7 +504,7 @@ export default function ColoringClient() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 px-4 py-3">
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-xl font-extrabold text-ink">{pictureName}</h2>
-                {picture && <span lang={isAr ? "en" : "ar"} className="text-sm text-ink/65">{isAr ? picture.en : picture.ar}</span>}
+                {picture && <span lang={isAr ? "en" : "ar"} className="text-sm text-ink/70">{isAr ? picture.en : picture.ar}</span>}
                 {isLetter && <button type="button" onClick={() => { if (soundEnabled()) playLetterSound(letter.soundId); }} aria-label={isAr ? "استمع للحرف" : "Hear the letter"} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8f6f2] text-[#08796f] hover:bg-qalam/15"><Volume2 className="h-5 w-5" /></button>}
               </div>
               <div className="flex items-center gap-1 text-ink">
@@ -533,7 +533,7 @@ export default function ColoringClient() {
                 {tools.map(({ id, icon: Icon, label }) => <button key={id} type="button" onClick={() => setTool(id)} aria-pressed={tool === id} className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold sm:flex-row sm:gap-2 ${tool === id ? "bg-[#08796f] text-white" : "text-ink/75 hover:bg-qalam/10"}`}><Icon className="h-4 w-4" />{label}</button>)}
               </div>
               {tool === "sticker" ? <div className="mt-3 flex flex-wrap justify-center gap-2">{STICKERS.map(stamp => <button key={stamp} type="button" onClick={() => setSticker(stamp)} aria-label={stamp} aria-pressed={sticker === stamp} className={`h-11 w-11 rounded-xl text-2xl ${sticker === stamp ? "bg-saffron-soft ring-2 ring-saffron" : "bg-white"}`}>{stamp}</button>)}</div> : <label className="mt-2 flex items-center justify-center gap-3 text-xs font-bold text-ink/70">{isAr ? "حجم الفرشاة" : "Brush size"}<input type="range" min="8" max="70" value={brushSize} onChange={event => setBrushSize(Number(event.target.value))} aria-label={isAr ? "حجم الفرشاة" : "Brush size"} className="h-11 min-w-0 flex-1 accent-qalam sm:max-w-64" /><span className="w-6 text-end">{brushSize}</span></label>}
-              <p className="mt-1 text-center text-xs leading-relaxed text-ink/65">{tool === "fill" ? (isAr ? "المس داخل الشكل لتعبئته باللون." : "Tap inside a shape to fill it with colour.") : (isAr ? "ارسم بإصبعك أو بالفأرة. احفظ الرسم قبل اختيار رسمة جديدة." : "Draw with a finger or mouse. Save your artwork before choosing another page.")}</p>
+              <p className="mt-1 text-center text-xs leading-relaxed text-ink/70">{tool === "fill" ? (isAr ? "المس داخل الشكل لتعبئته باللون." : "Tap inside a shape to fill it with colour.") : (isAr ? "ارسم بإصبعك أو بالفأرة. احفظ الرسم قبل اختيار رسمة جديدة." : "Draw with a finger or mouse. Save your artwork before choosing another page.")}</p>
               {isLetter && <div role="progressbar" aria-label={isAr ? "تقدم التلوين" : "Colouring progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100, progress / DONE_AT * 100))} className="mx-auto mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-ink/10"><div className="h-full bg-qalam transition-[width]" style={{ width: `${Math.min(100, progress / DONE_AT * 100)}%` }} /></div>}
             </div>
           </div>

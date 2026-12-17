@@ -146,7 +146,7 @@ export function ContactForm({ locale }: { locale: string }) {
         <span>{isAr ? "إرسال الرسالة عبر البريد" : "Send via Email"}</span>
       </button>
 
-      <p className="text-xs text-ink/50 flex items-center gap-1.5 pt-1">
+      <p className="text-xs text-ink/70 flex items-center gap-1.5 pt-1">
         <HelpCircle className="h-3.5 w-3.5 shrink-0" />
         <span>
           {isAr

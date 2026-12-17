@@ -158,24 +158,24 @@ function LetterCard({ l, isAr }: { l: LetterGuideEntry; isAr: boolean }) {
         <span className="text-4xl text-ink leading-none" style={{ fontFamily: "var(--font-noto-naskh), serif" }}>{l.ar}</span>
         <div>
           <h3 className="font-semibold text-ink">{isAr ? l.arName : l.enName}</h3>
-          <p className="text-xs text-ink/50 font-mono">{l.translit}</p>
+          <p className="text-xs text-ink/70 font-mono">{l.translit}</p>
         </div>
       </div>
       <dl className="space-y-2 text-ink/80">
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-ink/45">{isAr ? "المخرج" : "How to make it"}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">{isAr ? "المخرج" : "How to make it"}</dt>
           <dd className="mt-0.5">{isAr ? l.soundHowToAr : l.soundHowToEn}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-ink/45">{isAr ? "تمييزه" : "Nearest English sound"}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">{isAr ? "تمييزه" : "Nearest English sound"}</dt>
           <dd className="mt-0.5">{isAr ? l.comparisonAr : l.comparisonEn}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-ink/45">{isAr ? "الخطأ الشائع" : "The common mistake"}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">{isAr ? "الخطأ الشائع" : "The common mistake"}</dt>
           <dd className="mt-0.5">{isAr ? l.mistakeAr : l.mistakeEn}</dd>
         </div>
         <div>
-          <dt className="text-xs font-bold uppercase tracking-wide text-ink/45">{isAr ? "نصيحة للوالدين" : "What to do about it"}</dt>
+          <dt className="text-xs font-bold uppercase tracking-wide text-ink/70">{isAr ? "نصيحة للوالدين" : "What to do about it"}</dt>
           <dd className="mt-0.5">{isAr ? l.parentTipAr : l.parentTipEn}</dd>
         </div>
       </dl>

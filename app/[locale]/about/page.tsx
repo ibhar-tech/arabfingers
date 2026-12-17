@@ -38,7 +38,7 @@ function AboutEn() {
   return (
     <>
       <h1 className="text-3xl font-semibold text-ink font-display">About ArabFingers</h1>
-      <p className="mt-1 text-sm text-ink/50">The fun way for kids to discover the Arabic alphabet</p>
+      <p className="mt-1 text-sm text-ink/70">The fun way for kids to discover the Arabic alphabet</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
@@ -197,7 +197,7 @@ function AboutAr() {
   return (
     <>
       <h1 className="text-3xl font-semibold text-ink font-display">عن عرب فنجرز</h1>
-      <p className="mt-1 text-sm text-ink/50">الطريقة الممتعة للأطفال لاكتشاف الأبجدية العربية</p>
+      <p className="mt-1 text-sm text-ink/70">الطريقة الممتعة للأطفال لاكتشاف الأبجدية العربية</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

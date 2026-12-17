@@ -1,6 +1,6 @@
 .footer {
-  background: #edf2e8;
-  border-top: 1px solid #d7e0cf;
+  background: var(--grain) #f3ead2;
+  border-top: 1px solid #e4d6b4;
   color: #34533e;
 }
 
@@ -36,7 +36,6 @@
   border: 1px solid #cad9bd;
   border-radius: 13px 13px 7px 13px;
   background: #fffdf4;
-  font-family: var(--font-arabic), sans-serif;
   font-size: 30px;
   line-height: 1;
 }
@@ -87,7 +86,7 @@
   justify-content: space-between;
   gap: 8px 24px;
   padding-top: 10px;
-  border-top: 1px solid #ccd9c3;
+  border-top: 1px solid #dccda8;
   font-size: 12px;
 }
 

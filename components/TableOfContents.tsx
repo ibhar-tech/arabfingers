@@ -27,7 +27,7 @@ export function TableOfContents({ locale, items }: TableOfContentsProps) {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="font-semibold text-ink/65 hover:text-qalam transition-colors hover:underline"
+                className="font-semibold text-ink/70 hover:text-qalam transition-colors hover:underline"
               >
                 {isAr ? "• " : "• "}{item.text}
               </a>

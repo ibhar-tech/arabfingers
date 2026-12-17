@@ -181,7 +181,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
       <article className="max-w-3xl">
         <h1 className="font-display text-3xl font-extrabold text-ink">{t.title}</h1>
-        <p className="mt-1 text-sm text-ink/45">{t.updated}</p>
+        <p className="mt-1 text-sm text-ink/70">{t.updated}</p>
         <p className="mt-5 text-[15px] leading-relaxed text-ink/80">{t.intro}</p>
 
         <div className="mt-10 space-y-9">

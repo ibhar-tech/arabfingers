@@ -181,7 +181,7 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
           </div>
 
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-sky-400 mb-1">
+            <h3 className="font-bold text-sky-700 mb-1">
               {isAr ? "2. التكاثف" : "2. Condensation Stage"}
             </h3>
             <p className="text-ink/80">
@@ -342,7 +342,7 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-sky-400 mb-1">{isAr ? "التكاثف" : "Condensation"}</h3>
+            <h3 className="font-bold text-sky-700 mb-1">{isAr ? "التكاثف" : "Condensation"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "حين يبرد بخار الماء ويتحول إلى قطرات صغيرة، تماماً كما تتكوّن قطرات الماء على مرآة الحمّام بعد الاستحمام الدافئ."
@@ -358,7 +358,7 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-cyan-300 mb-1">{isAr ? "بخار الماء" : "Water Vapor"}</h3>
+            <h3 className="font-bold text-cyan-700 mb-1">{isAr ? "بخار الماء" : "Water Vapor"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "الماء في حالته الغازية الخفيفة غير المرئية التي يصعد بها إلى السماء، وهو ما نراه أحياناً كضباب أبيض فوق الماء الساخن."
@@ -381,7 +381,7 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
         <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
           {isAr ? "📝 نص الدرس الكامل" : "📝 Full Lesson Transcript"}
         </h2>
-        <p className="text-xs text-ink/40 mb-4">
+        <p className="text-xs text-ink/70 mb-4">
           {isAr
             ? "النص الكامل للحوار التعليمي بين الدكتور حكيم وأنس حول دورة المياه."
             : "The complete educational dialogue between Dr. Hakim and Anas about the water cycle."}
@@ -405,17 +405,17 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
           <Link href={`/${locale}/learn/states-of-matter`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🧪</span>
             <span className="font-semibold text-ink">{isAr ? "حالات المادة" : "States of Matter"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "استكشف الحالات الأربع للمادة" : "Explore solid, liquid, gas, and plasma"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "استكشف الحالات الأربع للمادة" : "Explore solid, liquid, gas, and plasma"}</p>
           </Link>
           <Link href={`/${locale}/learn/solar-system`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🚀</span>
             <span className="font-semibold text-ink">{isAr ? "النظام الشمسي" : "Solar System"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
           </Link>
           <Link href={`/${locale}/learn/gravity`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🍎</span>
             <span className="font-semibold text-ink">{isAr ? "الجاذبية" : "Gravity"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "القوة الخفية للكون" : "The invisible force of the cosmos"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "القوة الخفية للكون" : "The invisible force of the cosmos"}</p>
           </Link>
         </div>
       </section>

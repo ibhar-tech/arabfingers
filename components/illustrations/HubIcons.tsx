@@ -84,30 +84,6 @@ export function WordsIcon({ className }: IconProps) {
   );
 }
 
-// Science — round-bottom flask with 2 bubbles, cyan accent.
-export function ScienceIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" role="img" aria-label="Science lesson" className={className}>
-      {/* flask outline: neck + round bottom */}
-      <path
-        d="M20 7 v11 L11 35 a7 7 0 0 0 6 11 h14 a7 7 0 0 0 6 -11 L28 18 V7"
-        fill={`${CYAN}26`}
-        stroke={CYAN}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      {/* mouth */}
-      <line x1="17" y1="7" x2="31" y2="7" stroke={CYAN} strokeWidth="2.5" strokeLinecap="round" />
-      {/* liquid line */}
-      <path d="M14.5 31 h19" stroke={CYAN} strokeWidth="2" strokeLinecap="round" />
-      {/* bubbles */}
-      <circle cx="22" cy="38" r="2.6" fill="#ffffff" />
-      <circle cx="29" cy="40" r="1.8" fill="#ffffff" />
-    </svg>
-  );
-}
-
 // Parenting — large heart with a small heart nested inside, rose accent.
 export function ParentingIcon({ className }: IconProps) {
   return (

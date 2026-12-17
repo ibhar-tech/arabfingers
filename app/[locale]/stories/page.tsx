@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale, locales } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { stories } from "@/lib/stories";
+import { storyCover } from "@/lib/cardArt";
+import { CardArt } from "@/components/CardArt";
 
 /* Original illustrated Arabic mini-stories for beginning readers.
    Every sentence is fully vocalised (tashkeel) and translated, because the
@@ -56,11 +58,11 @@ export default async function StoriesPage({ params }: Props) {
   const otherStories = stories.filter((s) => !s.letter);
 
   const storyCard = (s: (typeof stories)[number]) => (
-    <article key={s.slug} className="card-stock flex flex-col p-5">
-      <div className="flex items-start justify-between gap-3">
-        <span aria-hidden className="text-5xl leading-none">{s.emoji}</span>
+    <article key={s.slug} className="card-stock taped flex flex-col p-5">
+      <div className="relative -mx-2 -mt-2">
+        <CardArt src={storyCover(s.slug)} />
         {s.letter && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-saffron-soft font-arabic-display text-xl font-bold text-ink">
+          <span className="absolute bottom-2 end-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-ink bg-saffron-soft font-arabic-display text-xl font-bold text-ink">
             {s.letter}
           </span>
         )}
@@ -137,7 +139,7 @@ export default async function StoriesPage({ params }: Props) {
               "اكتشفوا هذه القصص التي تركّز كلّ منها على حرف، وتضمّ كلمات تبدأ به. اقرأوا معاً ثم لوّنوا الحرف في كتاب تلوين الحروف.",
             )}
           </p>
-          <div className="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-7 grid gap-x-6 gap-y-9 md:grid-cols-2 xl:grid-cols-3">
             {letterTales.map(storyCard)}
           </div>
         </section>
@@ -150,7 +152,7 @@ export default async function StoriesPage({ params }: Props) {
               {tt("More mini-stories", "المزيد من القصص القصيرة")}
             </h2>
           )}
-          <div className={`grid gap-6 md:grid-cols-2 xl:grid-cols-3 ${letterTales.length > 0 ? "mt-4" : "mt-10"}`}>
+          <div className={`grid gap-x-6 gap-y-9 md:grid-cols-2 xl:grid-cols-3 ${letterTales.length > 0 ? "mt-7" : "mt-10"}`}>
             {otherStories.map(storyCard)}
           </div>
         </section>

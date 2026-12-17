@@ -32,7 +32,7 @@ export default function RootNotFound() {
     <div dir={isAr ? "rtl" : "ltr"} className="theme-warm flex min-h-dvh flex-col items-center justify-center px-5 py-16 text-center">
       <span className="breathe font-arabic-display text-8xl text-ink/15" aria-hidden>ا</span>
       <h1 className="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">{copy.title}</h1>
-      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/65">{copy.body}</p>
+      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/70">{copy.body}</p>
       <nav aria-label={copy.navLabel} className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link href={`/${isAr ? "ar" : "en"}`} className="btn-chunky text-sm">{copy.home}</Link>
         {/* Always offer the other language explicitly — visitors can also land

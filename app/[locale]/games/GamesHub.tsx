@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { arabicLetters } from "@/lib/arabicMap";
+import { spotArt } from "@/lib/cardArt";
+import { CardArt } from "@/components/CardArt";
 import { getProgress, coloredCount, totalStars } from "@/lib/progress";
 
 /**
@@ -15,7 +17,6 @@ const TOTAL = arabicLetters.length;
 
 type Activity = {
   href: string;
-  emoji: string;
   titleEn: string;
   titleAr: string;
   descEn: string;
@@ -26,21 +27,21 @@ type Activity = {
 
 const activities: Activity[] = [
   {
-    href: "/games/count", emoji: "🍎",
+    href: "/games/count",
     titleEn: "Count & discover", titleAr: "عُدّ واكتشف",
     descEn: "Count apples, match numbers 1–10 and hear their Arabic names.",
     descAr: "عُدّ التفّاح وطابق الأرقام 1–10 واستمع إلى أسمائها.",
     count: () => null,
   },
   {
-    href: "/games/dots", emoji: "🔍",
+    href: "/games/dots",
     titleEn: "How many dots?", titleAr: "كم نقطة؟",
     descEn: "Read the dots and tap the right letter: ب, ت or ث?",
     descAr: "اقرأ النقاط وانقر الحرف الصحيح: ب أم ت أم ث؟",
     count: () => null,
   },
   {
-    href: "/games/memory", emoji: "🃏",
+    href: "/games/memory",
     titleEn: "Memory match", titleAr: "لعبة الذاكرة",
     descEn: "Turn the cards and pair each letter with its word.",
     descAr: "اقلب البطاقات وطابق كلّ حرف مع كلمته.",
@@ -48,7 +49,6 @@ const activities: Activity[] = [
   },
   {
     href: "/games/trace",
-    emoji: "✏️",
     titleEn: "Trace the letters",
     titleAr: "تتبّع الحروف",
     descEn: "Follow the dotted shape with your finger and earn a star.",
@@ -57,7 +57,6 @@ const activities: Activity[] = [
   },
   {
     href: "/games/tap",
-    emoji: "👂",
     titleEn: "Tap the letter",
     titleAr: "انقر الحرف",
     descEn: "Hear a letter and tap the shape that matches.",
@@ -66,7 +65,6 @@ const activities: Activity[] = [
   },
   {
     href: "/coloring",
-    emoji: "🎨",
     titleEn: "Colour the letters",
     titleAr: "لوّن الحروف",
     descEn: "Paint each letter with colours and stickers.",
@@ -75,7 +73,6 @@ const activities: Activity[] = [
   },
   {
     href: "/play",
-    emoji: "⌨️",
     // The only unscored activity, so it is named for that rather than for the
     // keyboard — there is no keyboard on a phone, which is where most kids are.
     titleEn: "Free play",
@@ -123,20 +120,18 @@ export function GamesHub({ locale }: { locale: string }) {
         </div>
       </div>
 
-      <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-9 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2">
         {activities.map((a) => {
           const badge = mounted ? a.count({ traced: stats.traced, tapped: stats.tapped, colored: stats.colored }) : null;
           return (
             <Link
               key={a.href}
               href={`/${locale}${a.href}`}
-              className="card-stock group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:border-qalam"
+              className="card-stock taped group flex items-center gap-4 p-4 transition hover:-translate-y-0.5"
             >
-              <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-saffron-soft text-4xl transition group-hover:scale-110">
-                {a.emoji}
-              </div>
+              <CardArt src={spotArt(a.href)} className="w-28 shrink-0 sm:w-36" />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                   <h2 className="font-display text-lg font-extrabold text-ink">{isAr ? a.titleAr : a.titleEn}</h2>
                   {badge ? (
                     <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-xs font-extrabold text-card">

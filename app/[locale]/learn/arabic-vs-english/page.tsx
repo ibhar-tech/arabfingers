@@ -62,7 +62,7 @@ function ContentEn() {
   return (
     <>
       <h1 className="font-display text-3xl font-semibold text-ink mb-2">Arabic vs English Alphabet: Key Differences</h1>
-      <p className="text-sm text-ink/55 mb-8">A parent-friendly comparison to help you understand both writing systems</p>
+      <p className="text-sm text-ink/70 mb-8">A parent-friendly comparison to help you understand both writing systems</p>
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
@@ -186,7 +186,7 @@ function ContentAr() {
   return (
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">الفرق بين الأبجدية العربية والإنجليزية</h1>
-      <p className="text-sm text-ink/55 mb-8">مقارنة مبسّطة تعينك على فهم نظامَي الكتابة ودعم طفلك</p>
+      <p className="text-sm text-ink/70 mb-8">مقارنة مبسّطة تعينك على فهم نظامَي الكتابة ودعم طفلك</p>
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

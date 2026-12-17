@@ -173,7 +173,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-cyan-400 mb-1">
+            <h3 className="font-bold text-cyan-700 mb-1">
               {isAr ? "1. المادة الصلبة" : "1. Solid Matter"}
             </h3>
             <p className="text-ink/80">
@@ -195,7 +195,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
           </div>
 
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-rose mb-1">
+            <h3 className="font-bold text-rose-700 mb-1">
               {isAr ? "3. المادة الغازية" : "3. Gaseous Matter"}
             </h3>
             <p className="text-ink/80">
@@ -333,7 +333,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base text-ink/80 leading-relaxed">
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-cyan-400 mb-1">{isAr ? "الصلب" : "Solid"}</h3>
+            <h3 className="font-bold text-cyan-700 mb-1">{isAr ? "الصلب" : "Solid"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "حالة المادة التي يكون فيها الجسم قاسياً وثابت الشكل، مثل مكعب الثلج أو الحجر أو قطعة الخشب."
@@ -349,7 +349,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-rose mb-1">{isAr ? "الغاز" : "Gas"}</h3>
+            <h3 className="font-bold text-rose-700 mb-1">{isAr ? "الغاز" : "Gas"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "حالة المادة التي تنتشر وتملأ كل الفراغ حولها، مثل البخار والهواء الذي نتنفسه."
@@ -365,7 +365,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-sky-400 mb-1">{isAr ? "التجمد" : "Freezing"}</h3>
+            <h3 className="font-bold text-sky-700 mb-1">{isAr ? "التجمد" : "Freezing"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "تحوّل المادة من الحالة السائلة إلى الصلبة بفعل البرد، مثلما يتجمد الماء ويصبح ثلجاً."
@@ -380,7 +380,7 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
         <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
           {isAr ? "📝 نص الدرس الكامل" : "📝 Full Lesson Transcript"}
         </h2>
-        <p className="text-xs text-ink/40 mb-4">
+        <p className="text-xs text-ink/70 mb-4">
           {isAr
             ? "النص الكامل للحوار التعليمي بين الدكتور حكيم وأنس حول حالات المادة."
             : "The complete educational dialogue between Dr. Hakim and Anas about the states of matter."}
@@ -404,17 +404,17 @@ export default async function StatesOfMatterPage({ params }: { params: Promise<{
           <Link href={`/${locale}/learn/water-cycle`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">💧</span>
             <span className="font-semibold text-ink">{isAr ? "دورة المياه" : "Water Cycle"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "رحلة قطرة الماء في الطبيعة" : "Follow a water drop's journey"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "رحلة قطرة الماء في الطبيعة" : "Follow a water drop's journey"}</p>
           </Link>
           <Link href={`/${locale}/learn/solar-system`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🚀</span>
             <span className="font-semibold text-ink">{isAr ? "النظام الشمسي" : "Solar System"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
           </Link>
           <Link href={`/${locale}/learn/gravity`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🍎</span>
             <span className="font-semibold text-ink">{isAr ? "الجاذبية" : "Gravity"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "القوة الخفية للكون" : "The invisible force of the cosmos"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "القوة الخفية للكون" : "The invisible force of the cosmos"}</p>
           </Link>
         </div>
       </section>

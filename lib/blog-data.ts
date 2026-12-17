@@ -8,13 +8,11 @@ export type BlogPost = {
   dateModified: string;
   readingTimeEn: string;
   readingTimeAr: string;
-  icon: string;
 };
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-we-built-arabfingers",
-    icon: "🛠️",
     titleEn: "How We Built ArabFingers: The Story Behind the App",
     titleAr: "كيف بنينا عرب فنجرز: القصة وراء التطبيق",
     descEn: "The personal story of why and how ArabFingers was built — from one parent's frustration finding Arabic tools for toddlers to a free, ad-light bilingual app. Written for parents and educators curious about the thinking behind a child-safe learning app.",
@@ -26,7 +24,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "screen-time-guidelines-arabic-learning",
-    icon: "📱",
     titleEn: "Screen Time & Arabic Learning: An Evidence-Based Guide for Parents",
     titleAr: "وقت الشاشة وتعلم العربية: دليل مبني على الأدلة للوالدين",
     descEn: "How to balance screen time with meaningful Arabic learning, with research-backed AAP and WHO guidelines by age and the difference between active and passive screen use. For parents of toddlers and preschoolers who want digital tools to help rather than harm.",
@@ -38,7 +35,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "arabic-alphabet-vs-latin-deep-dive",
-    icon: "🔬",
     titleEn: "Arabic vs Latin Alphabet: 28 Letters, Right to Left, No Capitals",
     titleAr: "الأبجدية العربية مقابل اللاتينية: 28 حرفاً من اليمين إلى اليسار",
     descEn: "A deep dive into how Arabic and Latin writing systems really differ — letter connectivity, the four positional forms, diacritics, and sounds that exist in only one language. For parents and curious learners raising bilingual children across two very different scripts.",
@@ -50,7 +46,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "arabic-calligraphy-for-kids",
-    icon: "🖊️",
     titleEn: "Arabic Calligraphy for Kids: A Beginner's Introduction",
     titleAr: "الخط العربي للأطفال: مقدمة للمبتدئين",
     descEn: "An introduction to Arabic calligraphy as art, covering the Naskh, Thuluth, Diwani, and Kufi styles plus why it builds fine motor skills and cultural pride. For parents who want simple, mess-friendly activities to try with young children at home.",
@@ -62,7 +57,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ramadan-activities-arabic-learning",
-    icon: "🌙",
     titleEn: "Ramadan & Arabic Learning: Activities That Connect Language to Culture",
     titleAr: "رمضان وتعلم العربية: أنشطة تربط اللغة بالثقافة",
     descEn: "Use the spirit of Ramadan to inspire Arabic learning, with essential vocabulary and age-by-age activities that tie words to real experiences like iftar, the crescent moon, and Eid. For families who want low-pressure, screen-light ways to grow Arabic during the holy month.",

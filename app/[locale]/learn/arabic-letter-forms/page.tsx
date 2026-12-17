@@ -229,7 +229,7 @@ export default async function ArabicLetterFormsPage({ params }: { params: Promis
         {sampleLetters.map((l) => (
           <p key={l.name} className="text-sm text-ink/75 leading-relaxed">
             <span className="text-accent" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.wordAr}</span>
-            <span className="text-ink/65"> ({l.wordEn})</span> — {isAr ? l.noteAr : l.noteEn}
+            <span className="text-ink/70"> ({l.wordEn})</span> — {isAr ? l.noteAr : l.noteEn}
           </p>
         ))}
       </div>
@@ -242,11 +242,11 @@ export default async function ArabicLetterFormsPage({ params }: { params: Promis
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-ink/10">
-              <th className="py-2 px-3 text-left text-ink/60 font-medium">{isAr ? "الاسم" : "Name"}</th>
-              <th className="py-2 px-3 text-center text-ink/60 font-medium">{isAr ? "منفصل" : "Isolated"}</th>
-              <th className="py-2 px-3 text-center text-ink/60 font-medium">{isAr ? "بداية" : "Initial"}</th>
-              <th className="py-2 px-3 text-center text-ink/60 font-medium">{isAr ? "وسط" : "Medial"}</th>
-              <th className="py-2 px-3 text-center text-ink/60 font-medium">{isAr ? "نهاية" : "Final"}</th>
+              <th className="py-2 px-3 text-left text-ink/70 font-medium">{isAr ? "الاسم" : "Name"}</th>
+              <th className="py-2 px-3 text-center text-ink/70 font-medium">{isAr ? "منفصل" : "Isolated"}</th>
+              <th className="py-2 px-3 text-center text-ink/70 font-medium">{isAr ? "بداية" : "Initial"}</th>
+              <th className="py-2 px-3 text-center text-ink/70 font-medium">{isAr ? "وسط" : "Medial"}</th>
+              <th className="py-2 px-3 text-center text-ink/70 font-medium">{isAr ? "نهاية" : "Final"}</th>
             </tr>
           </thead>
           <tbody>

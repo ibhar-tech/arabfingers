@@ -180,7 +180,7 @@ export default async function TeachingArabicPage({ params }: { params: Promise<{
             </ul>
           </div>
           <div className="rounded-xl border border-ink/15 bg-rose-soft p-4">
-            <h3 className="font-semibold text-rose mb-2">{isAr ? "✕ تجنّب" : "✕ Don't"}</h3>
+            <h3 className="font-semibold text-rose-700 mb-2">{isAr ? "✕ تجنّب" : "✕ Don't"}</h3>
             <ul className="list-disc list-inside space-y-1.5 text-ink/80">
               {donts.map((d, i) => <li key={i}>{isAr ? d.ar : d.en}</li>)}
             </ul>

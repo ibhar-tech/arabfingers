@@ -328,7 +328,7 @@ export default function TraceClient() {
               if (soundEnabled()) playLetterSound(letter.soundId);
             }}
             aria-label={isAr ? "استمع للحرف" : "Hear the letter"}
-            className="ms-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/60 transition hover:bg-saffron-soft hover:text-ink"
+            className="ms-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink/70 transition hover:bg-saffron-soft hover:text-ink"
           >
             <Volume2 className="h-5 w-5" />
           </button>
@@ -394,7 +394,7 @@ export default function TraceClient() {
           >
             {isAr ? "→" : "←"}
           </button>
-          <p className="text-center text-xs font-extrabold text-ink/55">
+          <p className="text-center text-xs font-extrabold text-ink/70">
             {isAr ? "تتبّع الحرف بإصبعك" : "Trace the letter with your finger"}
           </p>
           <button
@@ -443,7 +443,7 @@ export default function TraceClient() {
             </div>
             <Link
               href={`/${locale}/games`}
-              className="mt-4 inline-block text-xs font-bold text-ink/55 underline hover:text-ink"
+              className="mt-4 inline-block text-xs font-bold text-ink/70 underline hover:text-ink"
             >
               {isAr ? "كل الألعاب" : "All games"}
             </Link>

@@ -134,7 +134,7 @@ export default function TapClient() {
       {/* Prompt */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-4">
         <div className="flex flex-col items-center gap-3">
-          <p className="text-sm font-extrabold text-ink/55">
+          <p className="text-sm font-extrabold text-ink/70">
             {isAr ? "أين هذا الحرف؟" : "Where is this letter?"}
           </p>
           <button
@@ -181,10 +181,10 @@ export default function TapClient() {
 
       {/* Footer hint */}
       <div className="relative z-10 flex items-center justify-center gap-4 pb-5">
-        <p className="text-xs font-extrabold text-ink/45">
+        <p className="text-xs font-extrabold text-ink/70">
           {isAr ? "اسمع الصوت ثم انقر الحرف الصحيح" : "Listen, then tap the right letter"}
         </p>
-        <Link href={`/${locale}/games`} className="text-xs font-bold text-ink/50 underline hover:text-ink">
+        <Link href={`/${locale}/games`} className="text-xs font-bold text-ink/70 underline hover:text-ink">
           {isAr ? "كل الألعاب" : "All games"}
         </Link>
       </div>

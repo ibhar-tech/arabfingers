@@ -63,8 +63,8 @@ export default async function RamadanPage({ params }: { params: Promise<{ locale
 
 function AuthorBlock({ isAr }: { isAr?: boolean }) {
   return (
-    <div className="flex items-center gap-3 mt-2 mb-8 text-xs text-ink/40">
-      <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent text-sm font-bold">IT</div>
+    <div className="flex items-center gap-3 mt-2 mb-8 text-xs text-ink/70">
+      <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent text-sm font-bold">IT</div>
       <div>
         <Link href={`/${isAr ? "ar" : "en"}/author`} className="text-ink/70 font-medium hover:text-accent transition">IBHAR TECH LEARNING</Link>
         <span className="mx-2">·</span>
@@ -130,9 +130,9 @@ function ContentEn() {
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-lg text-accent font-semibold" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{word.ar}</span>
                   <span className="text-ink/30">—</span>
-                  <span className="text-xs text-ink/60">{word.en}</span>
+                  <span className="text-xs text-ink/70">{word.en}</span>
                 </div>
-                <p className="text-[11px] text-ink/40"><em>{word.pron}</em> · {word.desc}</p>
+                <p className="text-[11px] text-ink/70"><em>{word.pron}</em> · {word.desc}</p>
               </div>
             ))}
           </div>
@@ -266,9 +266,9 @@ function ContentAr() {
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-lg text-accent font-semibold" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{word.ar}</span>
                   <span className="text-ink/30">—</span>
-                  <span className="text-xs text-ink/60">{word.en}</span>
+                  <span className="text-xs text-ink/70">{word.en}</span>
                 </div>
-                <p className="text-[11px] text-ink/40">{word.desc}</p>
+                <p className="text-[11px] text-ink/70">{word.desc}</p>
               </div>
             ))}
           </div>

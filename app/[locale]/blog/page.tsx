@@ -4,6 +4,8 @@ import { PageLayout } from "@/components/PageLayout";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale } from "@/lib/locales";
 import { blogPosts } from "@/lib/blog-data";
+import { spotArt } from "@/lib/cardArt";
+import { CardArt } from "@/components/CardArt";
 import { generatePageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 
@@ -35,7 +37,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
       <h1 className="font-display text-3xl font-semibold text-ink mb-2">
         {isAr ? "مدونة عرب فنجرز" : "ArabFingers Blog"}
       </h1>
-      <p className="text-sm text-ink/50 mb-4">
+      <p className="text-sm text-ink/70 mb-4">
         {isAr
           ? "مقالات ونصائح حول تعليم العربية للأطفال، التربية ثنائية اللغة، والمزيد"
           : "Articles and tips on teaching Arabic to kids, bilingual parenting, and more"}
@@ -53,8 +55,8 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
             href={`/${locale}/blog/${post.slug}`}
             className={`group block card-stock ${["card-stock-saffron", "card-stock-qalam", "card-stock-rose", "card-stock-violet"][i % 4]} p-5 transition hover:-translate-y-0.5`}
           >
-            <div className="flex items-start gap-4">
-              <span className="text-2xl shrink-0 mt-0.5">{post.icon}</span>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <CardArt src={spotArt(post.slug)} className="w-full shrink-0 sm:w-44" />
               <div className="flex-1 min-w-0">
                 <h2 className="font-display text-base font-semibold text-ink mb-1 group-hover:text-accent transition-colors">
                   {isAr ? post.titleAr : post.titleEn}
@@ -62,7 +64,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                 <p className="text-sm text-ink/75 leading-relaxed mb-2">
                   {isAr ? post.descAr : post.descEn}
                 </p>
-                <div className="flex items-center gap-3 text-[11px] text-ink/40">
+                <div className="flex items-center gap-3 text-[11px] text-ink/70">
                   <span>{isAr ? post.readingTimeAr : post.readingTimeEn}</span>
                   <span>·</span>
                   <time dateTime={post.datePublished}>

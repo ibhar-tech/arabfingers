@@ -31,7 +31,7 @@ export default function LocaleError({
       <h1 className="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
         {isAr ? "حدث خطأ ما" : "Something went wrong"}
       </h1>
-      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/65">
+      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/70">
         {isAr
           ? "ليست مشكلة من عندك. أعد المحاولة، وإن استمرّ الخطأ فجرّب تحديث الصفحة."
           : "This is not your fault. Try again, or reload the page if it keeps happening."}

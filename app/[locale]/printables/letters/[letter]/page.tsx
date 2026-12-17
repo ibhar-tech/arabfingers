@@ -210,7 +210,7 @@ export default async function Page({ params }: Props) {
                 {isAr ? f.ar : f.en}
               </div>
               {!f.joins && (
-                <div className="mt-1 text-[11px] font-semibold text-ink/40">
+                <div className="mt-1 text-[11px] font-semibold text-ink/70">
                   {tt("does not join after", "لا يتصل بما بعده")}
                 </div>
               )}

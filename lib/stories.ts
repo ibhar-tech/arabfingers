@@ -215,9 +215,9 @@ export const stories: Story[] = [
     introAr:
       "\u062D\u0643\u0627\u064A\u0629 \u062D\u0631\u0641 \u0627\u0644\u0628\u0627\u0621: \u064A\u0642\u0636\u064A \u0628\u0627\u0631\u0643 \u0627\u0644\u064A\u0648\u0645 \u0645\u0639 \u0628\u0627\u0628\u0627\u0647 \u0639\u0646\u062F \u0627\u0644\u0628\u062D\u0631 - \u0648\u0623\u0643\u062B\u0631 \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u064A\u0648\u0645 \u062A\u0628\u062F\u0623 \u0628\u062D\u0631\u0641 \u0627\u0644\u0628\u0627\u0621. \u0627\u0642\u0631\u0623\u0648\u0647\u0627 \u0628\u0639\u062F \u0635\u0641\u062D\u0629 \u062D\u0631\u0641 \u0627\u0644\u0628\u0627\u0621 \u0641\u064A \u0643\u062A\u0627\u0628 \u062A\u0644\u0648\u064A\u0646 \u0627\u0644\u062D\u0631\u0648\u0641.",
     agesEn: "Ages 3-6",
-    agesAr: "\u0645\u0646 \u0663 \u0625\u0644\u0649 \u0666 \u0633\u0646\u0648\u0627\u062A",
+    agesAr: "\u0645\u0646 3 \u0625\u0644\u0649 6 \u0633\u0646\u0648\u0627\u062A",
     minutesEn: "3 min",
-    minutesAr: "\u0663 \u062F\u0642\u0627\u0626\u0642",
+    minutesAr: "3 \u062F\u0642\u0627\u0626\u0642",
     scenes: [
       { emoji: "🧺", ar: "ذَهَبَ بَابَا وَبَارَكُ إِلَى الْبَحْرِ.", translit: "dhahaba baabaa wa baaraku ila-l-baHr.", en: "Baba and Barak went to the sea." },
       { emoji: "🍊", ar: "فِي الْحَقِيبَةِ بُرْتُقَالٌ وَبَيْضٌ.", translit: "fi-l-Haqiibati burtuqaalun wa bayD.", en: "In the bag there are oranges and eggs." },

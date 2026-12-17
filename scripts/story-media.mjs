@@ -10,6 +10,10 @@
  *        timings.json (Whisper word starts) and .media-work/<slug>/qa.md (transcript vs text)
  *   node scripts/story-media.mjs frame
  *        fleet frame outputs → public/images/storybook/{frame,page}.webp
+ *   node scripts/story-media.mjs spots
+ *        writes the hub-card art job (scripts/assets/spot-art.json) to .media-work/_spots.json and turns
+ *        whatever the fleet has already made into public/images/spots/<name>.webp; also cuts each
+ *        story's card cover from the scene number listed under "covers"
  *
  * Paths must match lib/storyMedia.ts. Fleet output folders must sit under one of the
  * bridge's allowed roots, hence gc_pro_plus/arabfingers. Arabic never goes in a picture.
@@ -169,9 +173,32 @@ async function frame() {
   console.log(`frame written to ${out}`);
 }
 
-const run = { jobs, finish, frame }[cmd];
-if (!run || (cmd !== "frame" && !slug)) {
-  console.error("usage: story-media.mjs jobs|finish <slug> | frame");
+async function spots() {
+  const { spots: art, covers } = JSON.parse(readFileSync(join(ROOT, "scripts/assets/spot-art.json"), "utf8"));
+  const dir = join(FLEET_OUT, "_spots"), out = join(ROOT, "public/images/spots");
+  mkdirSync(out, { recursive: true });
+  write(join(WORK, "_spots.json"), {
+    name: "arabfingers_spots",
+    title: "ArabFingers hub card art",
+    kind: "aistudio_image",
+    output_dir: dir,
+    config: { accounts: [1, 3, 4, 6], aspect_ratio: "4:3", resolution: "2K", background: "Opaque" },
+    items: Object.entries(art).map(([name, scene]) => ({ name, prompt: `${scene} ${STYLE} ${NO_TEXT}` })),
+  });
+  for (const name of Object.keys(art)) {
+    const src = find(dir, name, ["png", "jpg", "jpeg", "webp"]);
+    if (src) await toWebp(src, join(out, `${name}.webp`), 640, 66);
+    else console.warn(`no fleet output for ${name} yet`);
+  }
+  for (const [story, scene] of Object.entries(covers)) {
+    const img = join(ROOT, "public/images/stories", story);
+    await toWebp(join(img, `${pad2(scene - 1)}.webp`), join(img, "cover.webp"), 560, 60);
+  }
+}
+
+const run = { jobs, finish, frame, spots }[cmd];
+if (!run || (!["frame", "spots"].includes(cmd) && !slug)) {
+  console.error("usage: story-media.mjs jobs|finish <slug> | frame | spots");
   process.exit(1);
 }
 await run();

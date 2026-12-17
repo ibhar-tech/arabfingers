@@ -30,7 +30,7 @@ export default function NotFound() {
       <h1 className="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
         {isAr ? "هذه الصفحة غير موجودة" : "This page doesn't exist"}
       </h1>
-      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/65">
+      <p className="mt-3 max-w-md text-[15px] font-semibold leading-relaxed text-ink/70">
         {isAr
           ? "ربما تغيّر الرابط أو حُذفت الصفحة. جرّب أحد هذه الطرق للرجوع:"
           : "The link may have changed or the page was removed. Try one of these instead:"}

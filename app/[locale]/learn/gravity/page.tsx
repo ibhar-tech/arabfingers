@@ -192,7 +192,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
           </div>
 
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-sky-400 mb-1">
+            <h3 className="font-bold text-sky-700 mb-1">
               {isAr ? "3. الجاذبية في الفضاء" : "3. Floating in Space"}
             </h3>
             <p className="text-ink/80">
@@ -345,7 +345,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-sky-400 mb-1">{isAr ? "الوزن" : "Weight"}</h3>
+            <h3 className="font-bold text-sky-700 mb-1">{isAr ? "الوزن" : "Weight"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "مقدار قوة الجاذبية التي تسحب جسمك للأسفل، ولهذا يكون وزنك على القمر أخف منه على الأرض."
@@ -361,7 +361,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
             </p>
           </div>
           <div className="p-4 rounded-xl border border-ink/5 bg-card">
-            <h3 className="font-bold text-pink-400 mb-1">{isAr ? "المدار" : "Orbit"}</h3>
+            <h3 className="font-bold text-pink-700 mb-1">{isAr ? "المدار" : "Orbit"}</h3>
             <p className="text-ink/80">
               {isAr
                 ? "المسار الدائري الذي يدور فيه جسم حول جسم آخر، مثل دوران القمر حول الأرض دون توقف."
@@ -376,7 +376,7 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
         <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-ibm-plex-arabic), sans-serif" }}>
           {isAr ? "📝 نص الدرس الكامل" : "📝 Full Lesson Transcript"}
         </h2>
-        <p className="text-xs text-ink/40 mb-4">
+        <p className="text-xs text-ink/70 mb-4">
           {isAr
             ? "النص الكامل للحوار التعليمي بين الدكتور حكيم وأنس حول الجاذبية وسقوط الأجسام."
             : "The complete educational dialogue between Dr. Hakim and Anas about gravity and falling objects."}
@@ -400,17 +400,17 @@ export default async function GravityPage({ params }: { params: Promise<{ locale
           <Link href={`/${locale}/learn/states-of-matter`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🧪</span>
             <span className="font-semibold text-ink">{isAr ? "حالات المادة" : "States of Matter"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "استكشف الحالات الأربع للمادة" : "Explore solid, liquid, gas, and plasma"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "استكشف الحالات الأربع للمادة" : "Explore solid, liquid, gas, and plasma"}</p>
           </Link>
           <Link href={`/${locale}/learn/water-cycle`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">💧</span>
             <span className="font-semibold text-ink">{isAr ? "دورة المياه" : "Water Cycle"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "رحلة قطرة الماء في الطبيعة" : "Follow a water drop's journey"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "رحلة قطرة الماء في الطبيعة" : "Follow a water drop's journey"}</p>
           </Link>
           <Link href={`/${locale}/learn/solar-system`} className="rounded-xl border border-ink/8 bg-card p-4 text-sm hover:bg-card hover:text-accent transition">
             <span className="text-2xl block mb-1">🚀</span>
             <span className="font-semibold text-ink">{isAr ? "النظام الشمسي" : "Solar System"}</span>
-            <p className="text-xs text-ink/50 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
+            <p className="text-xs text-ink/70 mt-1">{isAr ? "استكشف الكواكب والمدارات" : "Explore planets and orbits"}</p>
           </Link>
         </div>
       </section>

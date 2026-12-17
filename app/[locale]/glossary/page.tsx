@@ -84,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             className="rounded-xl border-2 border-ink/15 bg-card px-3 py-1.5 text-sm font-bold text-ink transition hover:border-qalam"
           >
             {isAr ? c.titleAr : c.titleEn}{" "}
-            <span className="text-ink/45">({c.entries.length})</span>
+            <span className="text-ink/70">({c.entries.length})</span>
           </a>
         ))}
       </nav>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { CardArt } from "@/components/CardArt";
+import { storyCover } from "@/lib/cardArt";
 import { PageLayout } from "@/components/PageLayout";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale, locales } from "@/lib/locales";
@@ -182,14 +184,14 @@ export default async function StoryPage({ params }: Props) {
         <h2 className="font-display text-xl font-extrabold text-ink">
           {tt("More stories", "المزيد من القصص")}
         </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-x-4 gap-y-7 sm:grid-cols-2">
           {others.map((s) => (
             <Link
               key={s.slug}
               href={`/${locale}/stories/${s.slug}`}
-              className="card-stock flex items-start gap-3 p-4 transition hover:border-qalam"
+              className="card-stock taped flex items-center gap-4 p-4 transition"
             >
-              <span aria-hidden className="text-3xl leading-none">{s.emoji}</span>
+              <CardArt src={storyCover(s.slug)} className="w-24 shrink-0" />
               <div className="min-w-0">
                 <h3 className="font-display text-sm font-extrabold leading-snug text-ink">
                   {isAr ? s.titleAr : s.titleEn}
