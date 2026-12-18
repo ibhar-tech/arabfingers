@@ -261,6 +261,17 @@ for (const width of [390, 1280]) {
   });
 }
 
+test("a phone on its side sees the whole painting at once", async ({ page }) => {
+  await page.setViewportSize({ width: 873, height: 340 });
+  await page.goto("/ar/vegetables/pepper");
+  for (const i of [0, 3]) {
+    await openTab(page, i, "ar");
+    await settled(page);
+    const box = await page.locator(`${book} [data-leaf="picture"]`).boundingBox();
+    expect(box!.height, `page ${i + 1} picture`).toBeLessThanOrEqual(340);
+  }
+});
+
 for (const width of [360, 820, 1023, 1024, 1440]) {
   test(`${width} px: text, tag and tabs keep clear of each other`, async ({ page }) => {
     test.setTimeout(240_000);

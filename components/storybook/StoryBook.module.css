@@ -384,3 +384,12 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* A phone on its side: narrow the stacked book until a painting (4:3, plus the
+   page's padding) fits the screen's height, so picture and text are not
+   scrolled apart. */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
+  .book {
+    max-width: min(48rem, calc((100svh - 2.5rem) * 4 / 3 + 2rem));
+  }
+}

@@ -144,7 +144,7 @@ function storyHtml(story) {
 const VEG_CSS = `
   @page { size: A4; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Nunito", "Segoe UI", Arial, sans-serif; color: #26262b; background: #fdf8ef; }
+  body { font-family: "Nunito", "Segoe UI", Arial, sans-serif; color: #26262b; }
   .ar { font-family: "Noto Naskh Arabic", serif; }
   .sheet { page-break-after: always; width: 210mm; height: 297mm; padding: 14mm 16mm 16mm;
     display: flex; flex-direction: column; position: relative; }
@@ -173,14 +173,15 @@ const VEG_CSS = `
 `;
 
 // Chrome stores a WebP in a PDF uncompressed (about 6 MB a book), but passes a
-// JPEG through as is. The cut-out's transparency goes onto the page colour.
+// JPEG through as is. Chrome prints no page background, so the cut-out's
+// transparency goes onto white, or it would sit in a cream box.
 async function vegetableJpegs(tmp, v) {
   const paths = [];
   for (let i = 0; i < v.pages.length; i++) {
     const n = String(i + 1).padStart(2, "0");
     const out = join(tmp, `${v.slug}-${n}.jpg`);
     await sharp(join(ROOT, "public", "images", "vegetables", v.slug, `${n}.webp`))
-      .flatten({ background: "#fdf8ef" })
+      .flatten({ background: "#ffffff" })
       .jpeg({ quality: 80, mozjpeg: true })
       .toFile(out);
     paths.push(`file://${out}`);
