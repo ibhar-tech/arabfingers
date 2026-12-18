@@ -45,6 +45,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
   const [lang, setLang] = useState<Lang>("ar");
   const [playing, setPlaying] = useState(false);
   const [word, setWord] = useState(-1);
+  const [failed, setFailed] = useState(false);
   const [compact, setCompact] = useState(false);
   const timings = useRef<StoryTimings | null | undefined>(undefined);
   const raf = useRef(0);
@@ -63,6 +64,7 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
     audio.current = null;
     setPlaying(false);
     setWord(-1);
+    setFailed(false);
   }, []);
 
   useEffect(() => silence, [silence]);
@@ -109,6 +111,8 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el?.closest("input, textarea, select, [contenteditable]")) return;
+      // Alt+Left is the browser's Back, Ctrl+arrows jump words: those keys are not ours.
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key === "ArrowRight") turn(rtl ? -1 : 1);
       if (e.key === "ArrowLeft") turn(rtl ? 1 : -1);
     };
@@ -149,7 +153,9 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
       return {
         play: () =>
           void el.play().catch(() => {
-            if (audio.current === el) silence();
+            if (audio.current !== el) return;
+            silence();
+            setFailed(true);
           }),
         stop: () => el.pause(),
         unload: () => {
@@ -312,9 +318,9 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
           </AnimatePresence>
 
           <div className={styles.controls}>
-            <button type="button" className={styles.listen} onClick={listen} aria-pressed={playing}>
+            <button type="button" className={styles.listen} onClick={listen}>
               {playing ? <Pause aria-hidden /> : <Volume2 aria-hidden />}
-              {playing ? t("Stop", "إيقاف") : t("Listen", "استمع")}
+              {playing ? t("Stop", "إيقاف") : failed ? t("Try again", "حاول مرة أخرى") : t("Listen", "استمع")}
             </button>
             <div className={styles.langs} role="group" aria-label={t("Narration language", "لغة القراءة")}>
               {(["ar", "en"] as const).map((l) => (
@@ -324,6 +330,9 @@ export function StoryBook({ slug, locale, scenes, titleAr, titleEn, set = "stori
               ))}
             </div>
           </div>
+          <p role="status" className="sr-only">
+            {failed && t("Sorry, we couldn't play the sound. Try again.", "عذراً، لم نستطع تشغيل الصوت. جرّب مرة أخرى.")}
+          </p>
         </div>
       </div>
 

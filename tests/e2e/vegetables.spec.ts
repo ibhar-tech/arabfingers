@@ -74,6 +74,36 @@ test("a tab stops the clip that is playing", async ({ page }) => {
   expect(await live(page)).toBeNull();
 });
 
+test("a clip that cannot play says so, and the next turn clears it", async ({ page }) => {
+  await page.route("**/audio/vegetables/carrot/01_ar.mp3*", (route) => route.fulfill({ status: 404, body: "" }));
+  await page.goto("/en/vegetables/carrot");
+  await page.getByRole("button", { name: "Listen" }).click();
+  await expect(page.getByRole("status")).toHaveText(/couldn.t play/i);
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await openTab(page, 1);
+  await expect(page.getByRole("button", { name: "Listen" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("");
+});
+
+test("the Listen button names its action instead of being pressed", async ({ page }) => {
+  await stubAudio(page);
+  await page.goto("/en/vegetables/carrot");
+  const listen = page.getByRole("button", { name: "Listen" });
+  await expect(listen).not.toHaveAttribute("aria-pressed");
+  await listen.click();
+  await expect(page.getByRole("button", { name: "Stop" })).not.toHaveAttribute("aria-pressed");
+});
+
+test("arrow keys with Ctrl, Alt or Shift do not turn the page", async ({ page }) => {
+  await page.goto("/en/vegetables/carrot");
+  await openTab(page, 1);
+  for (const key of ["Control+ArrowRight", "Shift+ArrowRight", "Control+ArrowLeft"]) await page.keyboard.press(key);
+  await page.waitForTimeout(300);
+  await expect(counter(page)).toHaveText("2 / 6");
+  await page.keyboard.press("ArrowRight");
+  await expect(counter(page)).toHaveText("3 / 6");
+});
+
 test("tapping the character makes it speak", async ({ page }) => {
   await stubAudio(page);
   await page.goto("/en/vegetables/carrot");
@@ -246,7 +276,7 @@ for (const width of [360, 820, 1023, 1024, 1440]) {
             text: Math.max(...box('[data-leaf="text"] > *').map((b) => b.bottom)),
             top: Math.min(...box('[data-leaf="text"] > *').map((b) => b.top)),
             page: box('[role="tabpanel"]')[0].top,
-            controls: box('[aria-pressed]')[0].top,
+            controls: box('[role="tabpanel"] button')[0].top,
             tabs: box('[role="tab"]').map((b) => [b.width, b.height]).flat(),
             right: Math.max(...[...el.querySelectorAll("*")].map((x) => x.getBoundingClientRect().right)),
             left: Math.min(...[...el.querySelectorAll("*")].map((x) => x.getBoundingClientRect().left)),
