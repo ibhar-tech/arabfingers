@@ -1,3 +1,5 @@
+import { existsSync, statSync } from "node:fs";
+import sitemap from "@/app/sitemap";
 import { describe, expect, it } from "vitest";
 import { CONTENT_LAST_UPDATED } from "@/lib/contentDates";
 import { storyAudio, storyImage, storyTimingsUrl } from "@/lib/storyMedia";
@@ -40,5 +42,11 @@ describe("vegetables book", () => {
 
   it.each(vegetables)("$slug has its own date for the sitemap", (v) => {
     expect(CONTENT_LAST_UPDATED).toHaveProperty([`/vegetables/${v.slug}`]);
+  });
+
+  it.each(vegetables)("$slug has a printable PDF, listed in the sitemap", (v) => {
+    const file = `public/vegetables/${v.slug}.pdf`;
+    expect(existsSync(file) && statSync(file).size).toBeGreaterThan(50_000);
+    expect(sitemap().map((e) => e.url)).toContain(`https://www.arabfingers.site/vegetables/${v.slug}.pdf`);
   });
 });

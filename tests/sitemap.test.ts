@@ -18,7 +18,7 @@ describe("sitemap", () => {
     for (const e of pages) {
       expect(e.url.startsWith(`${SITE}/en`) || e.url.startsWith(`${SITE}/ar`)).toBe(true);
     }
-    expect(pdfs).toHaveLength(worksheetSets.length + letterWorksheetPages.length + stories.length);
+    expect(pdfs).toHaveLength(worksheetSets.length + letterWorksheetPages.length + stories.length + vegetables.length);
   });
 
   it("never lists the bare root (it 308-redirects to /en)", () => {

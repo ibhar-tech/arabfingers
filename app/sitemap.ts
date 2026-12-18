@@ -131,6 +131,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
 
+    // The printable vegetable books, same reasoning.
+    ...vegetables.map((v) => ({
+      url: `${siteUrl}/vegetables/${v.slug}.pdf`,
+      lastModified: d(lastUpdatedFor(`/vegetables/${v.slug}`, DEFAULT_LASTMOD)),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
+
     // Info pages
     ...localizedUrls("/about", 0.7),
     ...localizedUrls("/author", 0.6),

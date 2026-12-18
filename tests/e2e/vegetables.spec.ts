@@ -305,3 +305,11 @@ test("the popunder stays off the cover and the books; the banners stay", async (
   }
   await expect(page.locator(`${book} .reading-ad-slot`)).toHaveCount(0);
 });
+
+test("each book links its printable PDF, served as a PDF", async ({ page, request }) => {
+  await page.goto("/ar/vegetables/onion");
+  await expect(page.locator('a[href="/vegetables/onion.pdf"][download]')).toBeVisible();
+  const res = await request.get("/vegetables/onion.pdf");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("application/pdf");
+});

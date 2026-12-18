@@ -96,6 +96,9 @@ export default async function VegetablePage({ params }: Props) {
 
       <section className="mx-auto mt-12 max-w-3xl">
         <h2 className="font-display text-xl font-extrabold text-ink">{tt("Read the whole book", "اقرأ الكتاب كاملاً")}</h2>
+        <a href={`/vegetables/${v.slug}.pdf`} download className="btn-chunky mt-4 inline-flex text-sm">
+          ⬇ {tt("Print the book: free PDF", "اطبع الكتاب: ملف PDF مجاني")}
+        </a>
         <ol className="mt-5 space-y-5">
           {v.pages.map((p, i) => (
             <li key={i} className="card-stock p-5 sm:p-6">
