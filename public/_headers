@@ -7,7 +7,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Pages, in both languages. Keep the four blocks identical (tested): "/en/*" does
-# not match "/en" itself. PDFs and pictures are left out on purpose, so teachers
+# not match "/en" itself. The type is spelled out because Cloudflare sends a bare
+# "text/html", which simple bots read as Latin-1 and turn Arabic into garbage. PDFs and pictures are left out on purpose, so teachers
 # can still embed them.
 #
 # The ad network (Adsterra) serves banners and native campaigns from rotating
@@ -16,32 +17,47 @@
 # frame-ancestors 'none': an embedded copy of a tap-anywhere toy would invite
 # mistimed taps from the child playing it.
 /en
+  Content-Type: text/html; charset=utf-8
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /en/*
+  Content-Type: text/html; charset=utf-8
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /ar
+  Content-Type: text/html; charset=utf-8
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /ar/*
+  Content-Type: text/html; charset=utf-8
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 # The data files Next's links load (/en/games.txt, /en/games/__next._tree.txt).
-# They repeat the page as plain text and must not become search results.
+# They repeat the page as plain text and must not become search results. "/en/*"
+# matches the deeper ones too, so "!" takes its page type off first.
 /en.txt
+  Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
 /en/*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
 /ar.txt
+  Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
 /ar/*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
+
+# The guide for AI assistants. It holds Arabic, and Cloudflare names no encoding.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
 
 # Content-hashed build output — safe to cache forever.
 /_next/static/*

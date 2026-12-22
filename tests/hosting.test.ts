@@ -45,6 +45,15 @@ describe("public/_headers", () => {
     for (const page of pages) expect(page).toEqual(pages[0]);
   });
 
+  it("names the text encoding, or simple bots read the Arabic as garbage", () => {
+    // Cloudflare sends a bare "text/html"; `wrangler dev` adds the charset by itself,
+    // so only this test notices when it goes missing.
+    for (const path of ["/en", "/en/*", "/ar", "/ar/*"]) expect(rules.get(path), path).toContain("Content-Type: text/html; charset=utf-8");
+    for (const path of ["/en.txt", "/ar.txt", "/llms.txt"]) expect(rules.get(path), path).toContain("Content-Type: text/plain; charset=utf-8");
+    // These also match "/en/*", so the page type has to come off first.
+    for (const path of ["/en/*.txt", "/ar/*.txt"]) expect(rules.get(path)?.slice(0, 2), path).toEqual(["! Content-Type", "Content-Type: text/plain; charset=utf-8"]);
+  });
+
   it("sets no header twice on one file, which would join the values with a comma", () => {
     const all = rules.get("/*")!.map((h) => h.split(":")[0]);
     for (const [path, headers] of rules) {

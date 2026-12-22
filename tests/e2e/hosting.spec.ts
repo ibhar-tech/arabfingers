@@ -21,6 +21,18 @@ test.describe("addresses", () => {
     });
   }
 
+  test("pictures from the old resizer's addresses lead to the picture itself", async ({ request }) => {
+    const old = (url: string) => get(request, `/_next/image?url=${encodeURIComponent(url)}&w=3840&q=75`);
+    const res = await old("/images/learn/learn_colors.jpg");
+    expect(res.status()).toBe(308);
+    expect(new URL(res.headers()["location"], "http://127.0.0.1:3777").pathname).toBe("/images/learn/learn_colors.jpg");
+    // Never a way to send visitors to someone else's site (Cloudflare refuses some of
+    // these with a 403 before they reach the Worker).
+    for (const url of ["https://example.com/x.png", "//example.com/x.png", "/\\example.com/x.png", ""]) {
+      expect((await old(url)).status(), url).toBeGreaterThanOrEqual(400);
+    }
+  });
+
   test("a PDF next to a page keeps its own address and can be embedded", async ({ request }) => {
     for (const pdf of ["/printables/arabic-alphabet-tracing.pdf", "/stories/al-arnab-al-saeed.pdf", "/vegetables/carrot.pdf"]) {
       const res = await get(request, pdf);
@@ -53,6 +65,12 @@ test.describe("headers", () => {
       expect(h["content-security-policy"], path).toContain("frame-ancestors 'none'");
       expect(h["x-content-type-options"], path).toBe("nosniff");
       expect(h["strict-transport-security"], path).toContain("max-age=63072000");
+    }
+  });
+
+  test("every text file names its encoding exactly once", async ({ request }) => {
+    for (const [path, type] of [["/en", "html"], ["/ar/printables", "html"], ["/ar/gone", "html"], ["/gone", "html"], ["/en.txt", "plain"], ["/ar/games/__next._tree.txt", "plain"], ["/llms.txt", "plain"]]) {
+      expect((await get(request, path)).headers()["content-type"], path).toBe(`text/${type}; charset=utf-8`);
     }
   });
 
