@@ -262,7 +262,8 @@ Everything below is live on www.arabfingers.site and on `main`.
 **Track I — The December upgrade (22 Dec)** · four parts, chosen by the owner: hosting, phone screens, AI bots and Bing, Ramadan and search
 - [x] I1. Every page is a plain file on Cloudflare; OpenNext and `middleware.ts` are gone (design in `docs/superpowers/specs/2026-12-22-static-hosting-design.md`). Before: every page view ran a Worker at 8–11 ms of CPU against a 10 ms limit, 2,696 of about 161,000 requests since 15 Dec were killed, and four times the traffic would have stopped the site until midnight UTC. All 256 pages have the same text, links, titles and structured data as before. Ten article pictures went from 7.3 MB to 0.8 MB.
 - [ ] I1b. On 29 Dec compare real visitors with 24 Nov – 22 Dec: wait for the server 527 ms typical, 728 ms slower quarter; LCP slower quarter 1,080 ms desktop, 1,727 ms mobile.
-- [ ] I2. Phone screens: tracing game, keyboard wording on `/play`, the length of the printables page, small links, the phone menu.
+- [x] I2. Phone screens. Tracing: each letter fills the sheet, a green dot shows where the pen starts, and the first letter no longer comes out in the phone's own font. `/play` speaks of taps. The menu reaches every section. Nothing to tap is under 24 px on any page (tested on the whole sitemap). Link data takes one trip instead of two (43 redirects in a four-page visit, now none). The letter ه alone was printed as هـ on its letter page, its picture and five PDFs; it is now round everywhere.
+- [ ] I2b. The printables page on a phone is 17.8 screens long; a 12.5-screen version is built and waits for the owner's choice.
 - [ ] I3. AI bots and Bing: Markdown copies, `/llms-full.txt`, `/mcp`, IndexNow, Bing Webmaster Tools (owner's account).
 - [ ] I4. Ramadan links on the home page in early January, Search Console access (owner), long descriptions, a canonical `Link` header for the vegetable PDFs.
 

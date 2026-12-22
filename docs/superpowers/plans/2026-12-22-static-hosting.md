@@ -10,4 +10,4 @@ Rules: same addresses, look, text and ads. Tests first. One commit per task on t
 - [x] 4. `sw.js` leaves `_rsc` requests alone; new cache name.
 - [x] 5. `tests/e2e/hosting.spec.ts`: redirects, trailing slashes, 404 in both languages, headers, PDFs untouched, `noindex` on data files.
 - [x] 6. Notes: `CLAUDE.md`, `README.md`, progress log.
-- [ ] 7. Full checks, Cloudflare preview, comparison with the live site for all sitemap addresses, one fresh review, `main`, live check.
+- [x] 7. Full checks, Cloudflare preview, comparison with the live site for all sitemap addresses, one fresh review, `main`, live check.
