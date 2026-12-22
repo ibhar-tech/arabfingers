@@ -49,7 +49,7 @@ export function GradeLanding({ locale, grade }: { locale: string; grade: GradePa
   };
 
   return (
-    <PageLayout locale={locale} topAd={false}>
+    <PageLayout locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumbs
         locale={locale}

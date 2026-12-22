@@ -64,7 +64,7 @@ export default async function VegetablePage({ params }: Props) {
   };
 
   return (
-    <PageLayout locale={locale} topAd={false}>
+    <PageLayout locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumbs locale={locale} crumbs={[{ label: tt("Vegetable friends", "تعرّف على الخضار"), href: `/${locale}/vegetables` }, { label: name }]} />
 
@@ -77,6 +77,7 @@ export default async function VegetablePage({ params }: Props) {
       </header>
 
       <ReadingAds placement="top" />
+
       <div className="mt-8">
         <StoryBook
           // A new book starts closed at its first page.

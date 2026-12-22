@@ -4,6 +4,7 @@ import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import Image from "next/image";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { SpeakButton } from "@/components/SpeakButton";
 import { FaqSection } from "@/components/FaqSection";
@@ -158,6 +159,8 @@ export default async function ArabicColorsPage({ params }: { params: Promise<{ l
           ? `${colors.length} لوناً أساسياً أولاً، ثم ${shades.length} درجة أخرى — ${totalColors} لوناً مع النطق والأمثلة من الطبيعة`
           : `${colors.length} essential colors first, then ${shades.length} more shades — ${totalColors} in all, with pronunciation and examples from nature`}
       </p>
+
+      <ReadingAds placement="top" />
 
       <nav aria-label={isAr ? "ابدأ التعلّم" : "Start learning"} className="mb-8 flex flex-wrap gap-3">
         <a href="#color-reference" className="btn-chunky text-sm">{isAr ? "أسماء الألوان والنطق" : "Color names & audio"}</a>

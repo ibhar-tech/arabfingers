@@ -132,7 +132,7 @@ for (const path of ["games/trace", "coloring"]) {
 }
 
 // In four parts, side by side: one walk through every page outlasts the time limit on GitHub.
-for (const part of [0, 1, 2, 3]) test(`nothing to tap is under 24 px high, on any page (${part + 1}/4)`, async ({ page, request, browserName }) => {
+for (const part of [0, 1, 2, 3]) test(`nothing to tap is under 24 px high and no ad stands above the title, on any page (${part + 1}/4)`, async ({ page, request, browserName }) => {
   test.skip(browserName === "webkit", "the same layout; one engine is enough for 250 pages");
   test.slow();
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -141,6 +141,7 @@ for (const part of [0, 1, 2, 3]) test(`nothing to tap is under 24 px high, on an
   // Only the layout matters here, so leave out what does not change it.
   await page.route("**/*", (route) => (["document", "stylesheet", "font"].includes(route.request().resourceType()) ? route.continue() : route.abort()));
   const small: Record<string, string[]> = {};
+  const ads: Record<string, string> = {};
   for (const path of pages.filter((_, i) => i % 4 === part)) {
     await page.goto(path); // to "load": before the stylesheet arrives every link is small
     const found = await page.evaluate(() =>
@@ -155,6 +156,12 @@ for (const part of [0, 1, 2, 3]) test(`nothing to tap is under 24 px high, on an
         .map((el) => `${Math.round(el.getBoundingClientRect().height)}px ${el.textContent?.trim().slice(0, 40)}`),
     );
     if (found.length) small[path] = found;
+    // Each reading page has one ad after its title and one at its end, the home page only the
+    // first, and games, colouring and the pages about the site none.
+    const order = await page.evaluate(() => [...document.querySelectorAll("h1, .reading-ad-slot")].map((el) => (el.matches("h1") ? "title" : el.matches(".reading-ad-top") ? "top ad" : "end ad")).join(", "));
+    const right = /^\/(en|ar)$/.test(path) ? ["title, top ad"] : ["title", "title, top ad, end ad"];
+    if (!right.includes(order)) ads[path] = order;
   }
   expect(small).toEqual({});
+  expect(ads).toEqual({});
 });

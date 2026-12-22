@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
 import { VegetableBooksLink } from "@/components/VegetableBooksLink";
@@ -73,6 +74,8 @@ export default async function VocabPage({ params }: { params: Promise<{ locale: 
       <div className="mb-6 max-w-3xl space-y-3 text-base leading-relaxed text-ink/80">
         {(isAr ? topic.introAr : topic.introEn).map((p) => <p key={p}>{p}</p>)}
       </div>
+
+      <ReadingAds placement="top" />
 
       <nav aria-label={tt("On this page", "في هذه الصفحة")} className="mb-8 flex flex-wrap gap-2">
         {topic.groups.map((g) => (

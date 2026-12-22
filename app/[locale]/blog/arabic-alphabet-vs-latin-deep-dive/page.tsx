@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleStructuredData } from "@/components/ArticleStructuredData";
 import { isLocale } from "@/lib/locales";
@@ -121,6 +122,9 @@ function ContentEn() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">Arabic vs Latin Alphabet: How the Two Scripts Differ</h1>
       <p className="text-base text-ink/75">Understanding what makes Arabic unique — and why it matters for learning</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock />
       <AtAGlance isAr={false} />
 
@@ -276,6 +280,9 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">الأبجدية العربية مقابل اللاتينية: كيف يختلف الخطّان</h1>
       <p className="text-base text-ink/75">فهم ما يجعل العربية فريدة — ولماذا يهم ذلك للتعلم</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock isAr />
       <AtAGlance isAr />
 

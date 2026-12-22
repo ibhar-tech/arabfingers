@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -136,6 +137,8 @@ function ContentEn() {
       <h1 className="text-3xl font-semibold text-ink mb-2">What&apos;s the Best Age to Start Teaching Arabic?</h1>
       <p className="text-base text-ink/75 mb-8">A stage-by-stage guide for parents and educators</p>
 
+      <ReadingAds placement="top" />
+
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">The Short Answer: As Early as Possible</h2>
@@ -201,6 +204,8 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">ما أفضل عمر لبدء تعليم العربية؟</h1>
       <p className="text-base text-ink/75 mb-8">دليل مرحلة بمرحلة للوالدين والمعلّمين</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

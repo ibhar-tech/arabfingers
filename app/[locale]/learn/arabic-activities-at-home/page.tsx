@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -187,6 +188,8 @@ export default async function ArabicActivitiesPage({ params }: { params: Promise
       <p className="text-base text-ink/75 mb-8">
         {isAr ? "وصفاتٌ صغيرة بموادّها وخطواتها وعمرها المناسب" : "Mini-recipes with materials, steps, and age ranges"}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-3 text-sm leading-relaxed text-ink/80 mb-10">
         <p>

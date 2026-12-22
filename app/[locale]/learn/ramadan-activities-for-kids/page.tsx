@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
@@ -149,6 +150,8 @@ export default async function RamadanActivitiesPage({ params }: { params: Promis
       <p className="text-base text-ink/75 mb-6">
         {tt("For home, the classroom and the mosque school — with free printables", "للبيت والصفّ ومدرسة المسجد — مع مطبوعات مجانية")}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-3 text-sm leading-relaxed text-ink/80 mb-6 max-w-3xl">
         <p>

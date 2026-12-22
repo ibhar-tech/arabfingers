@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
 import { RelatedArticles } from "@/components/RelatedArticles";
@@ -93,6 +94,8 @@ export default async function TeachingArabicNonSpeakers({ params }: { params: Pr
           "خطة واقعية في ستة أسابيع للوالدين الذين يبدأون من الصفر — مبنية على الصوت المسجّل لا على نطقك أنت.",
         )}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="text-base leading-relaxed text-ink/80 mb-8 space-y-4">
         <p>

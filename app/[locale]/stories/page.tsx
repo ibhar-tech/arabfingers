@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale, locales } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -128,6 +129,8 @@ export default async function StoriesPage({ params }: Props) {
           )}
         </p>
       </section>
+
+      <ReadingAds placement="top" />
 
       {letterTales.length > 0 && (
         <section className="mt-10">

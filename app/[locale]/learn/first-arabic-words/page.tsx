@@ -4,6 +4,7 @@ import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import Image from "next/image";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
@@ -145,6 +146,8 @@ export default async function FirstArabicWordsPage({ params }: { params: Promise
       <p className="text-base text-ink/75 mb-8">
         {isAr ? "25 كلمة أساسية حسب الموضوع، مع إرشاد عن أيّها يُعلَّم أولاً" : "25 essential words by theme, with guidance on which to teach first"}
       </p>
+
+      <ReadingAds placement="top" />
 
       <nav aria-label={isAr ? "ابدأ التعلّم" : "Start learning"} className="mb-8 flex flex-wrap gap-3">
         <a href="#word-list" className="btn-chunky text-sm">{isAr ? "تصفّح الكلمات الـ25" : "Explore all 25 words"}</a>

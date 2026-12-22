@@ -4,6 +4,7 @@ import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { isLocale, locales } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { storyImage } from "@/lib/storyMedia";
@@ -61,6 +62,8 @@ export default async function VegetablesPage({ params }: Props) {
           )}
         </p>
       </section>
+
+      <ReadingAds placement="top" />
 
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
         {vegetables.map((v) => (

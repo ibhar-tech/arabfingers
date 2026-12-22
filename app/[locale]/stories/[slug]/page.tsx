@@ -72,7 +72,7 @@ export default async function StoryPage({ params }: Props) {
   };
 
   return (
-    <PageLayout locale={locale} topAd={!hasBook}>
+    <PageLayout locale={locale}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -123,9 +123,10 @@ export default async function StoryPage({ params }: Props) {
         </p>
       </header>
 
+      <ReadingAds placement="top" />
+
       {hasBook && (
         <>
-          <ReadingAds placement="top" />
           <div className="mt-8">
             <StoryBook
               slug={story.slug}

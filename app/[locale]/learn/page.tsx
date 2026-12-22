@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CardArt } from "@/components/CardArt";
 import { spotArt } from "@/lib/cardArt";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { isLocale } from "@/lib/locales";
 import {
   AlphabetIcon,
@@ -229,6 +230,8 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
           ? "موارد مجانية لتعلم العربية للأطفال والوالدين. أدلة الأبجدية، نصائح النطق، الأرقام، الألوان، والكلمات الأولى."
           : "Free Arabic learning resources for kids and parents. Alphabet guides, pronunciation tips, numbers, colors, first words, and teaching strategies."}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-6 text-base leading-relaxed text-ink/80 mb-10">
         <p>

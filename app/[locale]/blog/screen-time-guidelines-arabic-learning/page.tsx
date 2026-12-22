@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleStructuredData } from "@/components/ArticleStructuredData";
 import { isLocale } from "@/lib/locales";
@@ -81,6 +82,9 @@ function ContentEn() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">Screen Time &amp; Arabic Learning: An Evidence-Based Guide for Parents</h1>
       <p className="text-base text-ink/75">How to balance digital tools with healthy development</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
@@ -206,6 +210,9 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">وقت الشاشة وتعلم العربية: دليل مبني على الأدلة للوالدين</h1>
       <p className="text-base text-ink/75">كيف توازن بين الأدوات الرقمية والنمو الصحي</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock isAr />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">

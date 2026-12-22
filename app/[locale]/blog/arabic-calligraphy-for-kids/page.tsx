@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleStructuredData } from "@/components/ArticleStructuredData";
 import { isLocale } from "@/lib/locales";
@@ -81,6 +82,9 @@ function ContentEn() {
     <>
       <h1 className="font-display text-3xl font-semibold text-ink mb-1">Arabic Calligraphy for Kids: A Beginner&apos;s Introduction</h1>
       <p className="text-base text-ink/75">Where language meets art — making Arabic beautiful for young learners</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
@@ -213,6 +217,9 @@ function ContentAr() {
     <>
       <h1 className="font-display text-3xl font-semibold text-ink mb-1">الخط العربي للأطفال: مقدمة للمبتدئين</h1>
       <p className="text-base text-ink/75">حيث تلتقي اللغة بالفن — جعل العربية جميلة للمتعلمين الصغار</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock isAr />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">

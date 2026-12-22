@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
@@ -218,6 +219,8 @@ function ContentEn() {
       <h1 className="font-display text-3xl font-semibold text-ink mb-2">Teaching Arabic to Kids: A Parent&apos;s Guide</h1>
       <p className="text-base text-ink/75 mb-8">Practical, step-by-step ways to introduce Arabic to toddlers and pre-schoolers</p>
 
+      <ReadingAds placement="top" />
+
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
           <h2 className="font-display text-xl font-semibold text-ink mb-3">Why Start Early?</h2>
@@ -289,6 +292,8 @@ function ContentAr() {
     <>
       <h1 className="font-display text-3xl font-semibold text-ink mb-2">تعليم العربية للأطفال: دليل الوالدين</h1>
       <p className="text-base text-ink/75 mb-8">طرائق عملية خطوةً خطوة لتعريف الصغار بالعربية</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

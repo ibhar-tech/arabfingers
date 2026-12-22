@@ -103,7 +103,7 @@ export default async function Page({ params }: Props) {
   };
 
   return (
-    <PageLayout locale={locale} topAd={false}>
+    <PageLayout locale={locale}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

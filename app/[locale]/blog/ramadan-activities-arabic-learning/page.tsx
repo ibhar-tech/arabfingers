@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleStructuredData } from "@/components/ArticleStructuredData";
 import { isLocale } from "@/lib/locales";
@@ -81,6 +82,9 @@ function ContentEn() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">Ramadan &amp; Arabic Learning: Activities That Connect Language to Culture</h1>
       <p className="text-base text-ink/75">Using the holiest month as a springboard for Arabic vocabulary and letter recognition</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
@@ -217,6 +221,9 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">رمضان وتعلم العربية: أنشطة تربط اللغة بالثقافة</h1>
       <p className="text-base text-ink/75">استخدام الشهر الكريم كنقطة انطلاق لتعلم المفردات والحروف العربية</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock isAr />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">

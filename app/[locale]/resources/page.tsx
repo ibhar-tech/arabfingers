@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalPrintables } from "@/components/ExternalPrintables";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -90,6 +91,8 @@ function ResourcesEn() {
       <p className="mt-1 text-sm text-ink/70">
         Hand-picked, high-quality websites to support your child&apos;s learning journey in Arabic, English, and computer play.
       </p>
+
+      <ReadingAds placement="top" />
 
       {/* Arabic Learning Resources */}
       <ExternalPrintables locale="en" />
@@ -215,6 +218,8 @@ function ResourcesAr() {
       <p className="mt-1 text-sm text-ink/70">
         مجموعة مختارة بعناية من منصات وألعاب الويب عالية الجودة لدعم مسيرة طفلك التعليمية في اللغتين العربية والإنجليزية.
       </p>
+
+      <ReadingAds placement="top" />
 
       {/* Arabic Learning Resources */}
       <ExternalPrintables locale="ar" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -104,6 +105,8 @@ function ContentEn() {
       <h1 className="text-3xl font-semibold text-ink mb-2">Benefits of Raising Bilingual Arabic-English Children</h1>
       <p className="text-base text-ink/75 mb-8">Why giving your child both languages is one of the best gifts you can offer</p>
 
+      <ReadingAds placement="top" />
+
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">Two Languages, One Stronger Mind</h2>
@@ -179,6 +182,8 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">فوائد تربية الطفل على العربية والإنجليزية معاً</h1>
       <p className="text-base text-ink/75 mb-8">لماذا يُعدّ منح طفلك اللغتين من أحسن ما تهديه إيّاه</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

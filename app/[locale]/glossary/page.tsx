@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -60,6 +61,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           `${glossaryCount} كلمة بالخطّ العربيّ، مع طريقة نطقها ومعناها`,
         )}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-4 text-sm leading-relaxed text-ink/80 mb-10">
         <p>

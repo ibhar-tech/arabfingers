@@ -4,6 +4,7 @@ import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import Image from "next/image";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
@@ -129,6 +130,8 @@ export default async function ArabicLetterFormsPage({ params }: { params: Promis
       <p className="text-base text-ink/75 mb-8">
         {isAr ? "دليل بصري لأشكال الحروف في بداية ووسط ونهاية الكلمة" : "A visual guide to letter forms at the beginning, middle, and end of words"}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="mb-10 overflow-hidden rounded-3xl border-[2.5px] border-ink bg-card shadow-[4px_4px_0_0_var(--ink)]">
         <Image

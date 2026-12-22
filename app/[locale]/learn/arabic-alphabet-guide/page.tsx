@@ -4,6 +4,7 @@ import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import Image from "next/image";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { InteractiveAlphabet } from "@/components/InteractiveAlphabet";
 import { FaqSection } from "@/components/FaqSection";
@@ -92,6 +93,8 @@ export default async function ArabicAlphabetGuide({ params }: { params: Promise<
       <p className="text-base text-ink/75 mb-6">
         {isAr ? "تعلم جميع الحروف العربية الـ 28 مع النطق والأمثلة" : "Every Arabic letter for kids, with its sound, example words and a free printable"}
       </p>
+
+      <ReadingAds placement="top" />
 
       {/* This page collected 3,298 search impressions in three months and returned
           nine clicks — people arriving from search wanted something printable and

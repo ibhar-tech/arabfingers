@@ -3,6 +3,7 @@ import { RelatedArticles } from "@/components/RelatedArticles";
 import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleStructuredData } from "@/components/ArticleStructuredData";
 import { isLocale } from "@/lib/locales";
@@ -91,6 +92,9 @@ function ContentEn() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">How We Built ArabFingers: The Story Behind the App</h1>
       <p className="text-base text-ink/75">From a parent&apos;s frustration to a free tool for families worldwide</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">
@@ -231,6 +235,9 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-1">كيف بنينا عرب فنجرز: القصة وراء التطبيق</h1>
       <p className="text-base text-ink/75">من إحباط أحد الوالدين إلى أداة مجانية للعائلات حول العالم</p>
+
+      <ReadingAds placement="top" />
+
       <AuthorBlock isAr />
 
       <div className="relative w-full h-[300px] sm:h-[400px] mb-8 rounded-2xl overflow-hidden border-2 border-ink shadow-[4px_4px_0_0_var(--ink)]">

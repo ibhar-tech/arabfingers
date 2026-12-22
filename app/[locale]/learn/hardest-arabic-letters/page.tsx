@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -210,6 +211,8 @@ function ContentEn() {
       <h1 className="text-3xl font-semibold text-ink mb-2">The 10 Hardest Arabic Letters to Pronounce for English Speakers</h1>
       <p className="text-base text-ink/75 mb-8">Where each sound lives, and what actually helps</p>
 
+      <ReadingAds placement="top" />
+
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">Ten of twenty-eight</h2>
@@ -248,6 +251,8 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">أصعب عشرة حروف عربية نطقاً على الناطقين بالإنجليزية</h1>
       <p className="text-base text-ink/75 mb-8">أين مخرج كلّ صوت، وما الذي ينفع فعلاً</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

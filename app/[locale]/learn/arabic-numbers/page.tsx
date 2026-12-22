@@ -4,6 +4,7 @@ import { getRelatedArticles } from "@/lib/related";
 import Link from "next/link";
 import Image from "next/image";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -118,6 +119,8 @@ export default async function ArabicNumbersPage({ params }: { params: Promise<{ 
       <p className="text-base text-ink/75 mb-8">
         {isAr ? "تعلّم الأعداد من 0 إلى 10، واستمع إلى أسمائها، والعب ألعاب العدّ" : "Learn number names from 0 to 10, hear the pronunciation, and play counting games"}
       </p>
+
+      <ReadingAds placement="top" />
 
       <nav aria-label={isAr ? "ابدأ التعلّم" : "Start learning"} className="mb-8 flex flex-wrap gap-3">
         <Link href={`/${locale}/games/count`} className="btn-chunky text-sm">{isAr ? "العب لعبة العدّ 1–10" : "Play the 1–10 counting game"}</Link>

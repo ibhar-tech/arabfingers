@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -190,6 +191,8 @@ function ContentEn() {
       <h1 className="text-3xl font-semibold text-ink mb-2">Which Arabic Keyboard Layout Should a Child Use?</h1>
       <p className="text-base text-ink/75 mb-8">What we found building a letter game that listens to every key</p>
 
+      <ReadingAds placement="top" />
+
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
           <h2 className="text-xl font-semibold text-ink mb-3">The problem nobody warns you about</h2>
@@ -258,6 +261,8 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">أيّ تخطيط لوحة مفاتيح عربية يناسب الطفل؟</h1>
       <p className="text-base text-ink/75 mb-8">ما تبيّن لنا ونحن نبني لعبة حروف تُصغي إلى كلّ مفتاح</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>

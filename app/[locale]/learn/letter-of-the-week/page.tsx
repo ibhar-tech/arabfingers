@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { FaqSection } from "@/components/FaqSection";
 import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
@@ -119,6 +120,8 @@ export default async function LetterOfTheWeekPage({ params }: { params: Promise<
           "لمعلّمات الروضة والوالدين: عشر دقائق يومياً، حرف كل أسبوع، وورقة مجانية لكل حرف",
         )}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-3 text-sm leading-relaxed text-ink/80 mb-6 max-w-3xl">
         <p>

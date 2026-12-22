@@ -235,7 +235,7 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
   };
 
   return (
-    <PageLayout locale={locale} topAd={false}>
+    <PageLayout locale={locale}>
       <Breadcrumbs locale={locale} crumbs={[{ label: t.crumb }]} />
 
       {/* ---------- Hero ---------- */}

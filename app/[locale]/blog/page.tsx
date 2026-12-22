@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale } from "@/lib/locales";
 import { blogPosts } from "@/lib/blog-data";
@@ -47,6 +48,8 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
           ? "مرحباً بك في مدونة عرب فنجرز. هنا نشارك رؤى مبنية على الأبحاث حول تعليم الأطفال الصغار اللغة العربية، وفوائد ثنائية اللغة، وأنشطة عملية يمكنك تجربتها في المنزل. نؤمن بأن كل طفل يستحق فرصة التواصل مع اللغة العربية — وهذه المقالات هنا لمساعدتك في تحقيق ذلك."
           : "Welcome to the ArabFingers blog. Here we share research-backed insights on teaching young children Arabic, the benefits of bilingualism, and practical activities you can try at home. We believe every child deserves the chance to connect with the Arabic language — and these articles are here to help you make that happen."}
       </p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-4 mb-10">
         {blogPosts.map((post, i) => (

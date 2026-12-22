@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageLayout } from "@/components/PageLayout";
+import { ReadingAds } from "@/components/ReadingAds";
 import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -63,6 +64,8 @@ function ContentEn() {
     <>
       <h1 className="font-display text-3xl font-semibold text-ink mb-2">Arabic vs English Alphabet: Key Differences</h1>
       <p className="text-sm text-ink/70 mb-8">A parent-friendly comparison to help you understand both writing systems</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
@@ -187,6 +190,8 @@ function ContentAr() {
     <>
       <h1 className="text-3xl font-semibold text-ink mb-2">الفرق بين الأبجدية العربية والإنجليزية</h1>
       <p className="text-sm text-ink/70 mb-8">مقارنة مبسّطة تعينك على فهم نظامَي الكتابة ودعم طفلك</p>
+
+      <ReadingAds placement="top" />
 
       <div className="space-y-8 text-sm leading-relaxed text-ink/80">
         <section>
