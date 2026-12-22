@@ -27,7 +27,10 @@ export default defineConfig({
     // audience — the site is touch-first, so Safari behaviour matters as much
     // as Chrome's.
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    // The pages play sounds. Headless Chromium is mute; WebKit has no such switch, so it
+    // finds no sound service: it would play on your speakers, and freeze when the
+    // service hangs (22 Dec 2026).
+    { name: "webkit", use: { ...devices["Desktop Safari"], launchOptions: { env: { ...process.env, PULSE_SERVER: "none", PIPEWIRE_REMOTE: "none", ALSA_CONFIG_PATH: "/dev/null" } } } },
   ],
   webServer: {
     // The same file server Cloudflare runs, so redirects, headers and 404s are tested too.
