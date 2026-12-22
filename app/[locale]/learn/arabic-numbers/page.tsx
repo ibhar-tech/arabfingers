@@ -151,7 +151,7 @@ export default async function ArabicNumbersPage({ params }: { params: Promise<{ 
 
       <div className="mb-10 overflow-hidden rounded-3xl border-[2.5px] border-ink bg-card shadow-[4px_4px_0_0_var(--ink)]">
         <Image
-          src="/images/learn/learn_numbers.jpg"
+          src="/images/learn/learn_numbers.webp"
           alt={isAr ? "دليل الأرقام العربية" : "Arabic numbers guide"}
           width={1200}
           height={630}

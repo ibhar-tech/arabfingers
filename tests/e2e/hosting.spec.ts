@@ -1,0 +1,70 @@
+import { expect, test } from "./fixtures";
+
+/** What Cloudflare's file server must do, now that no code runs per request. */
+const get = (request: import("@playwright/test").APIRequestContext, path: string) => request.get(path, { maxRedirects: 0 });
+
+test.describe("addresses", () => {
+  for (const [from, to] of [
+    ["/", "/en"],
+    ["/games", "/en/games"],
+    ["/stories", "/en/stories"],
+    ["/printables/arabic-alphabet-tracing", "/en/printables/arabic-alphabet-tracing"],
+    ["/en/", "/en"],
+    ["/ar/games/count/", "/ar/games/count"],
+    ["/?utm_source=pin", "/en?utm_source=pin"],
+  ]) {
+    test(`${from} moves permanently to ${to}`, async ({ request }) => {
+      const res = await get(request, from);
+      expect(res.status()).toBe(308);
+      const { pathname, search } = new URL(res.headers()["location"], "http://127.0.0.1:3777");
+      expect(pathname + search).toBe(to);
+    });
+  }
+
+  test("a PDF next to a page keeps its own address and can be embedded", async ({ request }) => {
+    for (const pdf of ["/printables/arabic-alphabet-tracing.pdf", "/stories/al-arnab-al-saeed.pdf", "/vegetables/carrot.pdf"]) {
+      const res = await get(request, pdf);
+      expect(res.status(), pdf).toBe(200);
+      expect(res.headers()["content-type"]).toBe("application/pdf");
+      expect(res.headers()["x-frame-options"]).toBeUndefined();
+      expect(res.headers()["content-security-policy"]).toBeUndefined();
+    }
+  });
+});
+
+test.describe("headers", () => {
+  test("pages and their error pages carry the security headers once", async ({ request }) => {
+    for (const path of ["/en", "/ar/printables", "/ar/no-such-page"]) {
+      const h = (await get(request, path)).headers();
+      expect(h["content-security-policy"], path).toContain("frame-ancestors 'none'");
+      expect(h["x-content-type-options"], path).toBe("nosniff");
+      expect(h["strict-transport-security"], path).toContain("max-age=63072000");
+    }
+  });
+
+  test("Next's data files stay out of search results, the AI guide does not", async ({ request }) => {
+    for (const path of ["/en.txt", "/en/printables.txt", "/ar/games/__next._tree.txt"]) {
+      const res = await get(request, path);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+    }
+    for (const path of ["/llms.txt", "/robots.txt", "/en/printables"]) {
+      expect((await get(request, path)).headers()["x-robots-tag"], path).toBeUndefined();
+    }
+  });
+});
+
+test("no page asks for the picture resizer, and article headers stay light", async ({ page }) => {
+  const resized: string[] = [];
+  const heavy: string[] = [];
+  page.on("response", async (res) => {
+    const { pathname } = new URL(res.url());
+    if (pathname.startsWith("/_next/image")) resized.push(pathname);
+    if (res.request().resourceType() === "image" && Number(res.headers()["content-length"]) > 220_000) heavy.push(pathname);
+  });
+  for (const path of ["/en", "/en/learn/arabic-colors", "/ar/learn/arabic-alphabet-guide", "/en/blog/how-we-built-arabfingers"]) {
+    await page.goto(path, { waitUntil: "load" });
+  }
+  expect(resized).toEqual([]);
+  expect(heavy).toEqual([]);
+});

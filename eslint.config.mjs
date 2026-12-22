@@ -26,7 +26,6 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Cloudflare adapter build output. Generated, gitignored, and the source of
     // every one of the 727 "errors" that used to drown out real findings.
-    ".open-next/**",
     ".wrangler/**",
     // Node CLI helpers (voiceover + worksheet generation) — not app code
     "scripts/**",

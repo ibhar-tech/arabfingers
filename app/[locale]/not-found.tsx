@@ -2,24 +2,19 @@
 
 import Link from "next/link";
 import { useLocale } from "next-intl";
-import { usePathname } from "next/navigation";
 import { Home, Gamepad2, Printer } from "lucide-react";
 
 /**
- * 404 for known-locale routes. Client component because Next gives not-found
- * no params — the locale comes from the next-intl provider in [locale]/layout.
+ * 404 for known-locale routes, exported as /en/404.html and /ar/404.html by
+ * 404/page.tsx. It is one file for every unknown address, so it must not read the
+ * path. The locale comes from the next-intl provider in [locale]/layout.
  */
 export default function NotFound() {
   const locale = useLocale();
   const isAr = locale === "ar";
-  const pathname = usePathname();
-
-  // A missing worksheet pack is the most likely way a visitor lands here
-  // (renamed slugs, stale pins) — offer printables first, then home.
-  const cameFromPrintables = pathname?.includes("/printables") ?? false;
 
   const links = [
-    { href: `/${locale}${cameFromPrintables ? "/printables" : ""}`, label: isAr ? "أوراق العمل" : "Worksheets", icon: Printer },
+    { href: `/${locale}/printables`, label: isAr ? "أوراق العمل" : "Worksheets", icon: Printer },
     { href: `/${locale}/games`, label: isAr ? "الألعاب" : "Games", icon: Gamepad2 },
     { href: `/${locale}`, label: isAr ? "الرئيسية" : "Home", icon: Home },
   ];

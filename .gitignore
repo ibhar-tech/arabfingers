@@ -44,7 +44,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# wrangler & opennext
+# wrangler (and the OpenNext folder older builds leave behind)
 .open-next
 .wrangler
 .dev.vars

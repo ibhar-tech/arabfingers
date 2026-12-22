@@ -43,6 +43,8 @@ function localizedUrls(
   }));
 }
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // The bare root is deliberately absent: it 308s to /en, and listing a

@@ -4,9 +4,13 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Every page is a plain file in out/. Cloudflare serves the files with no code
+  // in front (wrangler.jsonc), so there is no CPU limit, no daily request limit
+  // and nothing to wake up. Redirects: scripts/finish-export.mjs. Headers:
+  // public/_headers.
+  output: "export",
+  // No server means no picture resizer: ship every picture at its display size.
+  images: { unoptimized: true },
 };
 
 export default withNextIntl(nextConfig);
-
-import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());

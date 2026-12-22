@@ -1,5 +1,47 @@
 # https://developers.cloudflare.com/workers/static-assets/headers
-# https://opennext.js.org/cloudflare/caching#static-assets-caching
+
+# Every file. HSTS stops browsers from ever trying plain HTTP again.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Pages, in both languages. Keep the four blocks identical (tested): "/en/*" does
+# not match "/en" itself. PDFs and pictures are left out on purpose, so teachers
+# can still embed them.
+#
+# The ad network (Adsterra) serves banners and native campaigns from rotating
+# random domains, so frame-src, connect-src and img-src accept any HTTPS origin.
+# Scripts are the sensitive channel and stay limited to its fixed hosts.
+# frame-ancestors 'none': an embedded copy of a tap-anywhere toy would invite
+# mistimed taps from the child playing it.
+/en
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+/en/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+/ar
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+/ar/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fortunateambiguous.com https://bauval.org https://abscloud.org https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The data files Next's links load (/en/games.txt, /en/games/__next._tree.txt).
+# They repeat the page as plain text and must not become search results.
+/en.txt
+  X-Robots-Tag: noindex
+/en/*.txt
+  X-Robots-Tag: noindex
+/ar.txt
+  X-Robots-Tag: noindex
+/ar/*.txt
+  X-Robots-Tag: noindex
 
 # Content-hashed build output — safe to cache forever.
 /_next/static/*
@@ -34,7 +76,6 @@
 # so cache a week at the edge and let stale copies serve while revalidating.
 /printables/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-  X-Content-Type-Options: nosniff
 
 # Point each PDF at the page that offers it, so Google ranks the page (with its
 # download button and links to the rest of the site) instead of the bare file.

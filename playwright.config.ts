@@ -30,7 +30,9 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
   webServer: {
-    command: "npx next start -p 3777",
+    // The same file server Cloudflare runs, so redirects, headers and 404s are tested too.
+    command: "npx wrangler dev --port 3777 --ip 127.0.0.1 --show-interactive-dev-session=false",
+    env: { WRANGLER_SEND_METRICS: "false" },
     url: "http://127.0.0.1:3777/en",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

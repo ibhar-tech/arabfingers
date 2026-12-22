@@ -49,7 +49,7 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
 
       - name: Build production bundle
-        run: npx next build
+        run: npm run build
 
       - name: Browser smoke tests
         run: npm run test:e2e

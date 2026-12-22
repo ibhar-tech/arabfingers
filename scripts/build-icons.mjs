@@ -53,3 +53,8 @@ const maskable = await sharp({
   .toBuffer();
 await writeFile(join(pub, "icon-maskable-512.png"), maskable);
 console.log(`${"icon-maskable-512.png".padEnd(24)} ${MASK}x${MASK}  ${(maskable.length / 1024).toFixed(1)} kB`);
+
+// The logo in the site header: 46 px on the page, so 138 px covers 3x phone screens.
+const mark = await render(138).webp({ quality: 90 }).toBuffer();
+await writeFile(join(pub, "images/brand-mark.webp"), mark);
+console.log(`${"images/brand-mark.webp".padEnd(24)} 138x138  ${(mark.length / 1024).toFixed(1)} kB`);
