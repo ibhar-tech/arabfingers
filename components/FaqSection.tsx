@@ -35,7 +35,7 @@ export function FaqSection({
           >
             <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden flex items-center justify-between gap-3">
               <span>{it.q}</span>
-              <span className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
+              <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
             </summary>
             <p className="text-sm text-ink/75 leading-relaxed mt-2">{it.a}</p>
           </details>

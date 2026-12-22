@@ -61,3 +61,34 @@ jobs:
           name: playwright-traces
           path: test-results/
           retention-days: 7
+
+  # Which pages changed since the last notice. Cloudflare put this version live minutes
+  # ago, while the browser tests ran; a page that comes later goes with the next push.
+  tell-bing:
+    if: github.event_name == 'push'
+    needs: e2e
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # Only from a finished run on main, and into a folder of its own: anyone can open
+      # a pull request whose run stores files under the same name.
+      - name: Get the list sent last time
+        run: |
+          run=$(gh run list --workflow ci.yml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run" --name told-bing --dir last || echo "No list kept, so every page is sent."
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Send the pages that changed
+        run: node scripts/tell-bing.mjs
+
+      - name: Keep the list for next time
+        uses: actions/upload-artifact@v4
+        with:
+          name: told-bing
+          path: told-bing.json
+          retention-days: 90

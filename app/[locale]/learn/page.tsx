@@ -293,7 +293,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale: 
       {/* Interactive Cartoon Lessons Dashboard */}
       <section className="mb-12">
         <h2 className="font-display text-2xl font-bold text-ink mb-2 flex items-center gap-2">
-          {isAr ? "🔬 العلوم بالعربية" : "🔬 Science in Arabic"}
+          {isAr ? "🔬 العلوم بالعربية" : "🔬 Science in Arabic"}{" "}
           <span className="text-xs bg-accent font-semibold px-2.5 py-0.5 rounded-full">
             {isAr ? "جديد" : "NEW"}
           </span>

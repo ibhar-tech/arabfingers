@@ -1,7 +1,9 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import { dataRules, redirectRules } from "@/scripts/finish-export.mjs";
+import { changedPages } from "@/scripts/tell-bing.mjs";
+import worker from "@/worker/index.mjs";
 
 describe("redirects for addresses without a language", () => {
   it("sends the root, bare sections and trailing slashes to one address each", () => {
@@ -51,12 +53,41 @@ describe("public/_headers", () => {
     for (const path of ["/en/*.txt", "/ar/*.txt"]) expect(rules.get(path)?.slice(0, 2), path).toEqual(["! Content-Type", "Content-Type: text/plain; charset=utf-8"]);
   });
 
+  it("keeps the text copies of the pages out of search results", () => {
+    for (const path of ["/en.md", "/ar.md"]) expect(rules.get(path), path).toEqual(["Content-Type: text/markdown; charset=utf-8", "X-Robots-Tag: noindex"]);
+    for (const path of ["/en/*.md", "/ar/*.md"]) expect(rules.get(path), path).toEqual(["! Content-Type", "Content-Type: text/markdown; charset=utf-8", "X-Robots-Tag: noindex"]);
+  });
+
   it("sets no header twice on one file, which would join the values with a comma", () => {
     const all = rules.get("/*")!.map((h) => h.split(":")[0]);
     for (const [path, headers] of rules) {
       if (path === "/*") continue;
       expect(headers.map((h) => h.split(":")[0]).filter((h) => all.includes(h)), path).toEqual([]);
     }
+  });
+});
+
+describe("search for assistants", () => {
+  it("reads the index once, and tries again after a failed read", async () => {
+    const page = { path: "/play", pdf: false, en: ["Letter game", "Tap a letter."], ar: ["لعبة", "المس حرفاً."], title: "letter gam", text: "" };
+    const ask = (fetch: () => Promise<Response>) => worker.fetch(new Request("https://www.arabfingers.site/.well-known/search?q=game"), { ASSETS: { fetch } });
+    const broken = () => Promise.reject(new Error("no file"));
+    await expect(ask(broken)).rejects.toThrow("no file");
+    expect(await (await ask(() => Promise.resolve(Response.json([page])))).text()).toContain("https://www.arabfingers.site/en/play");
+    expect((await ask(broken)).status).toBe(200);
+  });
+});
+
+describe("notices to Bing", () => {
+  it("names pages that are new, changed or gone, and no others", () => {
+    expect(changedPages({ "/en": "a", "/en/play": "b", "/en/old": "c" }, { "/en": "a", "/en/play": "x", "/en/new": "d" })).toEqual(["/en/new", "/en/old", "/en/play"]);
+    expect(changedPages({}, { "/en": "a" })).toEqual(["/en"]);
+  });
+
+  it("finds one key file, which holds its own name", () => {
+    const keys = readdirSync("public").filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+    expect(keys).toHaveLength(1);
+    expect(readFileSync(`public/${keys[0]}`, "utf8")).toBe(keys[0].slice(0, 32));
   });
 });
 

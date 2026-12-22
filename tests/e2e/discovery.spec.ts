@@ -12,6 +12,17 @@ test("Arabic search ignores vowel marks and combines with age filters", async ({
   await expect(page.locator(".activity-grid article")).toHaveCount(6);
 });
 
+test("a search typed before the page's script arrives still counts", async ({ page }) => {
+  // On a slow line the box is there seconds before the script that reads it.
+  await page.route("**/_next/static/**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 1500)); await route.continue(); });
+  await page.goto("/en", { waitUntil: "commit" });
+  await page.getByRole("searchbox", { name: "Search activities" }).fill("rabbit");
+  await page.getByRole("combobox", { name: "Child's age" }).selectOption("4");
+  await expect(page.locator(".activity-grid article")).toHaveCount(1);
+  await page.getByRole("combobox", { name: "Child's age" }).selectOption("8");
+  await expect(page.locator(".activity-grid article")).toHaveCount(0);
+});
+
 test("saved activities survive reload and remain saved across worksheet browsing", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("button", { name: "Save Count & discover", exact: true }).click();

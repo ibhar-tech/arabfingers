@@ -49,6 +49,8 @@ export function generatePageMetadata(
         ar: `${siteUrl}/ar${path || ""}`,
         "x-default": `${siteUrl}/en${path || ""}`,
       },
+      // The page as plain text for AI assistants (scripts/finish-export.mjs).
+      types: { "text/markdown": `${canonicalUrl}.md` },
     },
     openGraph: {
       type: options.ogType ?? "website",

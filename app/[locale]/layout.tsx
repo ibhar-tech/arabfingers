@@ -114,6 +114,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html suppressHydrationWarning lang={locale} dir={dir} className={fontVars}>
       <head>
         <link rel="manifest" href="/manifest.json" />
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
         <script
           dangerouslySetInnerHTML={{
             __html: `if(typeof window.__pwaPrompt==="undefined"){window.__pwaPrompt=null;}window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e});if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js")}`,

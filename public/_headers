@@ -55,6 +55,23 @@
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
 
+# The text copy of each page for AI assistants (/en/play.md). Search results should
+# show the page itself, never its copy.
+/en.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/en/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/ar.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/ar/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
 # The guide for AI assistants. It holds Arabic, and Cloudflare names no encoding.
 /llms.txt
   Content-Type: text/plain; charset=utf-8

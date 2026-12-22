@@ -86,16 +86,11 @@ export const CONTENT_LAST_UPDATED: Record<string, string> = {
   // The numeral sheets and collected workbook were regenerated with 0–9 digits.
   "/printables/arabic-numbers-tracing": "2026-09-29",
   "/printables/arabic-numbers-11-20": "2026-09-29",
-  "/printables/arabic-complete-workbook": "2026-10-29",
 
   // Arabic Language Day (18 December) pack and guide
   "/printables/arabic-language-day": "2026-10-29",
   "/printables/arabic-ramadan-calendar": "2026-11-01",
-  "/printables/arabic-letters-harakat": "2026-10-29",
   "/printables/arabic-tanween": "2026-10-29",
-  "/printables/arabic-alphabet-flashcards": "2026-10-29",
-  "/printables/arabic-4-line-copybook": "2026-10-29",
-  "/printables/arabic-handwriting-beginners": "2026-10-29",
   "/printables/preschool": "2026-10-29",
   "/printables/kindergarten": "2026-10-29",
   "/printables/grade-1": "2026-10-29",
@@ -118,6 +113,17 @@ export const CONTENT_LAST_UPDATED: Record<string, string> = {
       "qaf", "kaf", "lam", "meem", "noon", "ha", "waw", "ya",
     ].map((slug) => [`/printables/letters/${slug}`, "2026-08-22"]),
   ),
+
+  // The letter ه on its own is drawn round, on the page and in the PDFs
+  ...Object.fromEntries(
+    [
+      "letters/ha", "arabic-4-line-copybook", "arabic-alphabet-flashcards",
+      "arabic-letters-harakat", "arabic-handwriting-beginners", "arabic-complete-workbook",
+    ].map((id) => [`/printables/${id}`, "2026-12-22"]),
+  ),
+  // Rebuilt for phones: letters fill the sheet, a green dot shows where to start
+  "/games/trace": "2026-12-22",
+  "/play": "2026-12-22",
 };
 
 /** Date for a path, falling back to the given default when unlisted. */

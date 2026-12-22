@@ -23,14 +23,22 @@ test.describe("addresses", () => {
 
   test("pictures from the old resizer's addresses lead to the picture itself", async ({ request }) => {
     const old = (url: string) => get(request, `/_next/image?url=${encodeURIComponent(url)}&w=3840&q=75`);
-    const res = await old("/images/learn/learn_colors.jpg");
-    expect(res.status()).toBe(308);
-    expect(new URL(res.headers()["location"], "http://127.0.0.1:3777").pathname).toBe("/images/learn/learn_colors.jpg");
+    for (const url of ["/images/learn/learn_colors.jpg", "/icon-192.png", "/printables/previews/letters/ba.png"]) {
+      const res = await old(url);
+      expect(res.status(), url).toBe(308);
+      expect(new URL(res.headers()["location"], "http://127.0.0.1:3777").pathname).toBe(url);
+    }
     // Never a way to send visitors to someone else's site (Cloudflare refuses some of
     // these with a 403 before they reach the Worker).
     for (const url of ["https://example.com/x.png", "//example.com/x.png", "/\\example.com/x.png", ""]) {
       expect((await old(url)).status(), url).toBeGreaterThanOrEqual(400);
     }
+  });
+
+  test("bots and old browsers that ask for /favicon.ico get the icon", async ({ request }) => {
+    const res = await get(request, "/favicon.ico");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
   });
 
   test("a PDF next to a page keeps its own address and can be embedded", async ({ request }) => {
@@ -48,7 +56,7 @@ test.describe("missing files", () => {
   // A stored "not found" outlives the update that adds the file: it cost this
   // site a broken install icon for a week, and it would last a year under
   // /_next/static and /images.
-  for (const path of ["/_next/static/chunks/gone.js", "/images/gone.webp", "/printables/gone.pdf", "/gone", "/en/gone", "/ar/games/gone"]) {
+  for (const path of ["/_next/static/chunks/gone.js", "/images/gone.webp", "/printables/gone.pdf", "/gone", "/en/gone", "/en/gone.md", "/ar/games/gone"]) {
     test(`${path} is a 404 that nobody stores`, async ({ request }) => {
       const res = await get(request, path);
       expect(res.status()).toBe(404);
@@ -92,6 +100,54 @@ test.describe("headers", () => {
     for (const path of ["/llms.txt", "/robots.txt", "/en/printables"]) {
       expect((await get(request, path)).headers()["x-robots-tag"], path).toBeUndefined();
     }
+  });
+});
+
+test.describe("for AI assistants", () => {
+  test("a page names its text copy, and the copy names the page", async ({ page, request }) => {
+    for (const path of ["/en", "/ar/printables/letters/ba", "/en/vegetables/carrot"]) {
+      await page.goto(path);
+      const copy = await page.locator('link[rel="alternate"][type="text/markdown"]').getAttribute("href");
+      expect(copy).toBe(`https://www.arabfingers.site${path}.md`);
+      const res = await get(request, new URL(copy!).pathname);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["content-type"], path).toBe("text/markdown; charset=utf-8");
+      expect(res.headers()["x-robots-tag"], path).toBe("noindex");
+      const text = await res.text();
+      expect(text, path).toContain(`url: https://www.arabfingers.site${path}\n`);
+      expect(text, path).toContain(`# ${(await page.locator("h1").innerText()).replace(/\s+/g, " ")}`);
+    }
+  });
+
+  const ask = (request: import("@playwright/test").APIRequestContext, q: string) => get(request, `/.well-known/search?q=${encodeURIComponent(q)}`);
+
+  test("a page says how to search, and the search leads to the right page and PDF", async ({ page, request }) => {
+    await page.goto("/ar/games");
+    expect(await page.locator('meta[name="agent:endpoint"]').getAttribute("content")).toBe("https://www.arabfingers.site/.well-known/search?q={query}");
+    for (const [q, first] of [
+      ["letter jeem worksheet", "/en/printables/letters/jeem"],
+      ["كتابة حرف الراء pdf", "/ar/printables/letters/ra"],
+      ["how do I teach my child Arabic if I don't speak it?", "/en/learn/teaching-arabic-non-speakers"],
+      ["جزر", "/ar/vegetables/carrot"],
+    ]) {
+      const res = await ask(request, q);
+      expect(res.status(), q).toBe(200);
+      expect(res.headers()["content-type"], q).toBe("text/markdown; charset=utf-8");
+      expect(res.headers()["x-robots-tag"], q).toBe("noindex");
+      expect(/\]\(https:\/\/www\.arabfingers\.site([^)]+)\)/.exec(await res.text())?.[1], q).toBe(first);
+    }
+    expect(await (await ask(request, "letter jeem worksheet")).text()).toContain("PDF: https://www.arabfingers.site/printables/letters/jeem.pdf");
+  });
+
+  test("a search that finds nothing explains itself, and no answer repeats what was asked", async ({ request }) => {
+    for (const q of ["", "{query}", "zzzz"]) {
+      const res = await ask(request, q);
+      expect(res.status(), q).toBe(200);
+      expect(await res.text(), q).toContain("https://www.arabfingers.site/.well-known/search?q=letter+ba");
+    }
+    const answer = await (await ask(request, `jeem <script>alert(1)</script> ${"zzzz ".repeat(1000)}`)).text();
+    expect(answer).toContain("/en/printables/letters/jeem");
+    expect(answer).not.toMatch(/<script>|zzzz/);
   });
 });
 

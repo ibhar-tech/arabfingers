@@ -95,6 +95,12 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "apple-mobile-web-app-title": "Arab Fingers",
+    // How AI assistants search the site (worker/index.mjs), in the form Cloudflare proposed:
+    // https://blog.cloudflare.com/search-for-agents
+    "agent:instructions": "Search this site's free Arabic worksheets, games, stories and guides in English or Arabic. Results are Markdown.",
+    "agent:endpoint": "https://www.arabfingers.site/.well-known/search?q={query}",
+    "agent:method": "GET",
+    "agent:documentation": "https://www.arabfingers.site/llms.txt",
   },
 };
 

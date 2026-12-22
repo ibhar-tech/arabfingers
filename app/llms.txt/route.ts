@@ -40,6 +40,11 @@ export function GET() {
 > original illustrated stories, and guides for parents — including parents who do
 > not speak Arabic themselves.
 
+For assistants:
+- Search: ${SITE}/.well-known/search?q=letter+ba (English or Arabic words, answers in Markdown with page and PDF addresses)
+- Full text of any page: add ".md" to its address, e.g. ${SITE}/en/printables/letters/ba.md
+- Give people the page address without ".md": it has the download button, the sound and the games.
+
 Key facts:
 - Everything is free. No account, no email, no watermark; every PDF downloads directly.
 - Languages: English (/en) and Arabic (/ar). Base URL: ${SITE}

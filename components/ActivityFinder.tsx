@@ -2,20 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bookmark, Check, Search } from "lucide-react";
 import { CardArt } from "@/components/CardArt";
 import type { ActivityKind, LearningActivity } from "@/lib/activityCatalog";
+import { normalize } from "@/lib/search.mjs";
 
 const STORAGE_KEY = "arabfingers:saved-activities:v1";
 const labels = {
   en: { all: "Everything", worksheets: "Print & practice", games: "Play & learn", stories: "Story time", science: "Little scientists" },
   ar: { all: "كل الأنشطة", worksheets: "اطبع وتدرّب", games: "العب وتعلّم", stories: "وقت القصة", science: "علماء صغار" },
 };
-
-function normalizeSearch(query: string) {
-  return query.toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").trim();
-}
 
 export function ActivityFinder({ locale, activities }: { locale: string; activities: LearningActivity[] }) {
   const ar = locale === "ar";
@@ -30,8 +27,12 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
   const [limit, setLimit] = useState(initialLimit);
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const controls = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Typed before this script arrived, or put back by the browser on the way back.
+    setQuery(controls.current?.querySelector("input")?.value ?? "");
+    setAge(controls.current?.querySelector("select")?.value ?? "");
     try {
       const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
       if (Array.isArray(stored)) setSaved(stored.filter((href): href is string => typeof href === "string"));
@@ -46,12 +47,12 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
     catch { setStorageError(true); }
   }
 
-  const words = normalizeSearch(query).split(/\s+/).filter(Boolean);
+  const words = normalize(query).split(/\s+/).filter(Boolean);
   const matches = activities.filter((activity) =>
     (kind === "all" || activity.kind === kind) &&
     (!age || (Number(age) >= activity.ages[0] && Number(age) <= activity.ages[1])) &&
     (!savedOnly || saved.includes(activity.href)) &&
-    words.every((word) => normalizeSearch(activity.searchText).includes(word)));
+    words.every((word) => normalize(activity.searchText).includes(word)));
 
   function resetFilters() {
     setQuery(""); setKind("all"); setAge(""); setSavedOnly(false); setLimit(initialLimit);
@@ -59,7 +60,7 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
 
   return (
     <div className="activity-finder">
-      <div className="finder-controls">
+      <div className="finder-controls" ref={controls}>
         <label className="finder-search">
           <Search size={20} aria-hidden />
           <span className="sr-only">{ar ? "ابحث عن نشاط" : "Search activities"}</span>
