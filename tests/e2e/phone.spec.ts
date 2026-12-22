@@ -93,7 +93,8 @@ for (const path of ["games/trace", "coloring"]) {
   });
 }
 
-test("nothing to tap is under 24 px high, on any page", async ({ page, request, browserName }) => {
+// In four parts, side by side: one walk through every page outlasts the time limit on GitHub.
+for (const part of [0, 1, 2, 3]) test(`nothing to tap is under 24 px high, on any page (${part + 1}/4)`, async ({ page, request, browserName }) => {
   test.skip(browserName === "webkit", "the same layout; one engine is enough for 250 pages");
   test.slow();
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -102,7 +103,7 @@ test("nothing to tap is under 24 px high, on any page", async ({ page, request, 
   // Only the layout matters here, so leave out what does not change it.
   await page.route("**/*", (route) => (["document", "stylesheet", "font"].includes(route.request().resourceType()) ? route.continue() : route.abort()));
   const small: Record<string, string[]> = {};
-  for (const path of pages) {
+  for (const path of pages.filter((_, i) => i % 4 === part)) {
     await page.goto(path); // to "load": before the stylesheet arrives every link is small
     const found = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("a[href], button, summary, select, input")]

@@ -33,6 +33,8 @@ for (const locale of ["en", "ar"]) {
         // PageLayout clips its overflow, so measure the boxes themselves.
         const wide = [...document.querySelectorAll("main .card-stock, main .discovery-card, main h1, main h2, main button, main .btn-chunky")].filter((el) => {
           const b = el.getBoundingClientRect();
+          // The colouring page's pictures are a row to swipe through, once its script has run.
+          if (el.closest(".overflow-x-auto")) return false;
           return b.width > 0 && (b.left < -1 || b.right > innerWidth + 1);
         });
         return [...wide.map((el) => el.className || el.tagName), ...(document.documentElement.scrollWidth > innerWidth ? ["page"] : [])];
