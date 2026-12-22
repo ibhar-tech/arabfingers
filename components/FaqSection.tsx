@@ -1,3 +1,5 @@
+import { Fold } from "@/components/Fold";
+
 type FaqItem = { q: string; a: string };
 
 /**
@@ -29,16 +31,7 @@ export function FaqSection({
       <h2 className="text-xl font-semibold text-ink mb-4">{title}</h2>
       <div className="space-y-2">
         {items.map((it) => (
-          <details
-            key={it.q}
-            className="card-stock rounded-xl border border-ink/10 bg-white/5 px-4 py-3 group"
-          >
-            <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden flex items-center justify-between gap-3">
-              <span>{it.q}</span>
-              <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-45 shrink-0">+</span>
-            </summary>
-            <p className="text-sm text-ink/75 leading-relaxed mt-2">{it.a}</p>
-          </details>
+          <Fold key={it.q} title={<span>{it.q}</span>}>{it.a}</Fold>
         ))}
       </div>
       <script

@@ -23,7 +23,8 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
   const [age, setAge] = useState("");
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
-  const initialLimit = activities.every((activity) => activity.kind === "worksheets") ? activities.length : 6;
+  const packsOnly = activities.every((activity) => activity.kind === "worksheets");
+  const initialLimit = packsOnly ? activities.length : 6;
   const [limit, setLimit] = useState(initialLimit);
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -83,7 +84,7 @@ export function ActivityFinder({ locale, activities }: { locale: string; activit
         {(query || age || savedOnly || kind !== "all") && <button onClick={resetFilters}>{ar ? "مسح الفلاتر" : "Clear filters"}</button>}
       </div>
       {storageError && <p className="storage-notice" role="status">{ar ? "المحفوظات متاحة لهذه الزيارة فقط؛ تعذّر الوصول إلى تخزين المتصفّح." : "Saved activities are available for this visit only; browser storage is unavailable."}</p>}
-      <div className="activity-grid">
+      <div className={`activity-grid${packsOnly ? " pack-list" : ""}`}>
         {matches.slice(0, limit).map((activity) => <ActivityCard key={activity.href} activity={activity} locale={locale} saved={saved.includes(activity.href)} storageReady={storageReady} onSave={() => toggleSaved(activity.href)} />)}
       </div>
       {matches.length === 0 && <div className="finder-empty"><Search size={32} aria-hidden /><h3>{ar ? "لنبحث عن شيء آخر" : "Let's try another discovery"}</h3><p>{savedOnly ? (ar ? "احفظ نشاطاً بعلامة المرجع ليظهر هنا." : "Use the bookmark on an activity to keep it here.") : (ar ? "جرّب كلمة أقصر أو اختر كل الأعمار." : "Try a shorter search or choose all ages.")}</p><button className="discovery-button secondary" onClick={resetFilters}>{ar ? "استكشف كل الأنشطة" : "Explore all activities"}</button></div>}
@@ -106,9 +107,9 @@ function ActivityCard({ activity, locale, saved, storageReady, onSave }: { activ
       </div>
       <div className="activity-copy">
         <p className="activity-detail">{activity.detail} <span>·</span> {ar ? `عمر ${activity.ages[0].toLocaleString("ar-u-nu-latn")}–${activity.ages[1].toLocaleString("ar-u-nu-latn")}` : `Ages ${activity.ages[0]}–${activity.ages[1]}`}</p>
-        <h3><Link href={`/${locale}${activity.href}`}>{activity.title}<ArrowUpRight size={20} aria-hidden /></Link></h3>
+        <h3><Link href={`/${locale}${activity.href}`}>{activity.title.split(/(\d+[-–]\d+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}<ArrowUpRight size={20} aria-hidden /></Link></h3>
         <p className="activity-description">{activity.description}</p>
-        {activity.kind === "worksheets" && <a className="activity-download" href={`${activity.href}.pdf`} download>{ar ? "تحميل PDF" : "Download PDF"}<span aria-hidden>↓</span></a>}
+        {activity.kind === "worksheets" && <a className="activity-download" href={`${activity.href}.pdf`} download><span><span className="download-word">{ar ? "تحميل" : "Download"} </span>PDF</span><span aria-hidden>↓</span></a>}
       </div>
     </article>
   );

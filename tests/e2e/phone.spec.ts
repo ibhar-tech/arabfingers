@@ -1,3 +1,4 @@
+import { worksheetSets } from "../../lib/worksheets";
 import { expect, test } from "./fixtures";
 
 /** What a parent and child meet on a phone, where most visits happen. */
@@ -67,6 +68,43 @@ test("the menu leads to every part of the site and fits a small phone", async ({
       await expect(menu.locator(`a[href="/${locale}${path}"]`), path).toBeInViewport({ ratio: 1 });
     }
   }
+});
+
+for (const locale of ["en", "ar"]) {
+  test(`the ${locale} printables page is quick to scan: letters, then every pack`, async ({ page }) => {
+    await page.goto(`/${locale}/printables`);
+    const letters = await page.locator('a[href*="/printables/letters/"]').evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((b) => ({ top: b.top, bottom: b.bottom, right: b.right, left: b.left })));
+    const packs = page.locator(".pack-list article");
+    expect(letters).toHaveLength(28);
+    await expect(packs).toHaveCount(worksheetSets.length);
+    expect(Math.max(...letters.map((b) => b.bottom))).toBeLessThan((await packs.first().boundingBox())!.y);
+    expect(letters.every((b) => b.left >= 0 && b.right <= 390)).toBe(true);
+    for (const pack of await packs.all()) await expect(pack.locator("a[download]")).toBeVisible();
+    // "11-20" stays on one line: split, it reads as two numbers.
+    expect(await packs.locator("h3").evaluateAll((titles) => titles.filter((title) => {
+      const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+        const found = /\d+[-–]\d+/.exec(node.textContent ?? "");
+        if (!found) continue;
+        const range = document.createRange();
+        range.setStart(node, found.index); range.setEnd(node, found.index + found[0].length);
+        if (new Set([...range.getClientRects()].map((box) => Math.round(box.top))).size > 1) return true;
+      }
+      return false;
+    }).map((title) => title.textContent))).toEqual([]);
+    // It was 17.8 screens before the packs became rows and the tips folded.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)).toBeLessThan(13.5);
+  });
+}
+
+test("a printing tip opens from the link at the top of the printables page", async ({ page }) => {
+  await page.goto("/en/printables");
+  await page.locator('nav a[href="#printing-tips"]').click();
+  const tip = page.locator('section[aria-labelledby="printing-tips"] details').first();
+  await expect(tip).toBeInViewport();
+  await expect(tip.locator("p")).toBeHidden();
+  await tip.locator("summary").click();
+  await expect(tip.locator("p")).toBeVisible();
 });
 
 for (const path of ["games/trace", "coloring"]) {

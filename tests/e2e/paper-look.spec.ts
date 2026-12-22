@@ -7,6 +7,7 @@ const MATERIALS = ["/stories/al-arnab-al-saeed", "/vegetables/carrot", "/learn/a
 for (const locale of ["en", "ar"]) {
   for (const path of [...HUBS, ...MATERIALS]) {
     test(`paper look ${locale}${path || "/"}: card pictures load and the text keeps its contrast`, async ({ page }) => {
+      test.slow(); // one look at a long page takes WebKit 8 seconds on GitHub
       await page.goto(`/${locale}${path}`);
       const art = page.locator("main .card-art");
       if (HUBS.includes(path) && !["/printables", "/vegetables"].includes(path)) expect(await art.count()).toBeGreaterThan(0);
@@ -21,7 +22,7 @@ for (const locale of ["en", "ar"]) {
       await expect(async () => {
         const { violations } = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         expect(violations.flatMap((v) => v.nodes.map((n) => `${n.target} ${n.any[0]?.message}`))).toEqual([]);
-      }).toPass({ timeout: 8_000 });
+      }).toPass({ timeout: 30_000 });
     });
   }
 

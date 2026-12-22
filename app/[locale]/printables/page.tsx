@@ -7,6 +7,7 @@ import { getActivityCatalog } from "@/lib/activityCatalog";
 import { ReadingAds } from "@/components/ReadingAds";
 import { PageLayout } from "@/components/PageLayout";
 import { FaqSection } from "@/components/FaqSection";
+import { Fold } from "@/components/Fold";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
@@ -259,7 +260,7 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
           <a href="#printing-tips" className="inline-flex min-h-11 items-center underline underline-offset-4">{t.printTitle}</a>
         </nav>
 
-        <dl className="mt-6 flex flex-wrap gap-3">
+        <dl className="mt-6 hidden flex-wrap gap-3 sm:flex">
           {[
             { n: String(worksheetSets.length), l: t.statPacks },
             { n: String(totalPages), l: t.statPages },
@@ -275,16 +276,6 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
 
       <ReadingAds placement="top" />
 
-      {/* ---------- Download library ---------- */}
-      <section className="mb-12" aria-labelledby="downloads">
-        <h2 id="downloads" className="scroll-mt-24 font-display text-xl font-extrabold text-ink">{t.libraryTitle}</h2>
-        <p className="mt-1 mb-5 text-sm text-ink/75">{t.librarySub}</p>
-
-        <ActivityFinder locale={locale} activities={getActivityCatalog(locale).filter((activity) => activity.kind === "worksheets")} />
-      </section>
-
-      <ExternalPrintables locale={locale} />
-
       {/* ---------- One letter at a time ---------- */}
       <section className="mb-12" aria-labelledby="letters">
         <h2 id="letters" className="scroll-mt-24 font-display text-xl font-extrabold text-ink">
@@ -295,14 +286,14 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
             ? "لكل حرف من الحروف الـ28 صفحته الخاصة: ورقة PDF مستقلة، ونطق الحرف بضغطة زر، وكيفية نطقه للوالدين غير الناطقين بالعربية، والأشكال الأربعة، والكلمات. ابدأ من حيث وصل طفلك."
             : "Every letter has its own page: a standalone PDF sheet, the letter pronounced at the click of a button, how to say it for non-Arabic-speaking parents, its four shapes, and example words. Start wherever your child is."}
         </p>
-        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 md:grid-cols-10">
+        <ul className="grid grid-cols-7 gap-1.5 sm:gap-2 md:grid-cols-10">
           {letterWorksheetPages.map((p) => {
             const entry = letterGuide[p.index];
             return (
               <li key={p.slug}>
                 <Link
                   href={`/${locale}/printables/letters/${p.slug}`}
-                  className="card-stock flex flex-col items-center gap-1 px-2 py-3 transition hover:border-qalam"
+                  className="card-stock flex flex-col items-center gap-1 px-0.5 py-2 transition hover:border-qalam sm:px-2 sm:py-3"
                 >
                   <span
                     className="font-arabic-display text-3xl leading-none text-ink"
@@ -311,7 +302,7 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
                   >
                     {entry.ar}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-ink/70">
+                  <span className="text-[10px] font-bold uppercase text-ink/70 sm:tracking-wide">
                     {entry.enName}
                   </span>
                 </Link>
@@ -321,21 +312,32 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
         </ul>
       </section>
 
+      {/* ---------- Download library ---------- */}
+      <section className="mb-12" aria-labelledby="downloads">
+        <h2 id="downloads" className="scroll-mt-24 font-display text-xl font-extrabold text-ink">{t.libraryTitle}</h2>
+        <p className="mt-1 mb-5 text-sm text-ink/75">{t.librarySub}</p>
+
+        <ActivityFinder locale={locale} activities={getActivityCatalog(locale).filter((activity) => activity.kind === "worksheets")} />
+      </section>
+
       {/* ---------- How to use ---------- */}
       <section className="mb-12" aria-labelledby="how-to-use">
         <h2 id="how-to-use" className="font-display text-xl font-extrabold text-ink">{t.howTitle}</h2>
         <p className="mt-2 mb-5 max-w-3xl text-[15px] leading-relaxed text-ink/75">{t.howLead}</p>
 
-        <ol className="space-y-4">
-          {t.steps.map((s, i) => (
-            <li key={s.t} className="card-stock flex gap-4 p-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-saffron font-display text-sm font-extrabold text-ink">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="font-display text-base font-extrabold text-ink">{s.t}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink/75">{s.d}</p>
-              </div>
+        <ol className="space-y-2">
+          {t.steps.map((step, i) => (
+            <li key={step.t}>
+              <Fold
+                title={
+                  <h3 className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-saffron font-display text-sm font-extrabold">{i + 1}</span>
+                    {step.t}
+                  </h3>
+                }
+              >
+                {step.d}
+              </Fold>
             </li>
           ))}
         </ol>
@@ -345,31 +347,28 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
       <section className="mb-12" aria-labelledby="whats-inside">
         <h2 id="whats-inside" className="mb-5 font-display text-xl font-extrabold text-ink">{t.insideTitle}</h2>
         <p className="mb-5 max-w-3xl text-[15px] leading-relaxed text-ink/70">{t.lead2}</p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="card-stock grid gap-x-8 gap-y-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.inside.map((f) => (
-            <div key={f.t} className="card-stock p-5">
-              <h3 className="font-display text-sm font-extrabold text-ink">{f.t}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{f.d}</p>
-            </div>
+            <li key={f.t} className="text-sm leading-relaxed text-ink/70">
+              <h3 className="font-display font-extrabold text-ink">{f.t}</h3>
+              {f.d}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* ---------- Printing tips ---------- */}
       <section className="mb-12" aria-labelledby="printing-tips">
         <h2 id="printing-tips" className="mb-5 scroll-mt-24 font-display text-xl font-extrabold text-ink">{t.printTitle}</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {t.print.map((p) => (
-            <div key={p.t} className="card-stock p-5">
-              <h3 className="font-display text-sm font-extrabold text-ink">{p.t}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{p.d}</p>
-            </div>
-          ))}
+        <div className="space-y-2">
+          {t.print.map((tip) => <Fold key={tip.t} title={<h3>{tip.t}</h3>}>{tip.d}</Fold>)}
         </div>
       </section>
 
       {/* ---------- FAQ ---------- */}
       <FaqSection locale={locale} title={t.faqTitle} items={[...t.faq]} />
+
+      <ExternalPrintables locale={locale} />
 
       {/* ---------- Related ---------- */}
       <section className="mb-6" aria-labelledby="related">

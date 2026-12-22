@@ -11,8 +11,8 @@ export function WorkbookFeature({ locale }: { locale: string }) {
   const pageCount = workbook.pages.toLocaleString(isAr ? "ar-u-nu-latn" : "en");
 
   return (
-    <section aria-labelledby="complete-workbook" className="mt-6 grid gap-5 rounded-2xl border border-[#cbd8c5] bg-[#edf1e6] p-5 sm:grid-cols-[130px_1fr] sm:gap-7 sm:p-6">
-      <div className="order-2 w-24 justify-self-center self-center sm:order-none sm:w-full">
+    <section aria-labelledby="complete-workbook" className="mt-6 rounded-2xl border border-[#cbd8c5] bg-[#edf1e6] p-5 sm:grid sm:grid-cols-[130px_1fr] sm:gap-7 sm:p-6">
+      <div className="float-end mb-2 ms-3 w-20 self-center sm:float-none sm:m-0 sm:w-full">
         <Image
           src={`/printables/previews/${workbook.id}.png`}
           alt={isAr ? "الصفحة الأولى من الكرّاسة: لوحة الحروف العربية" : "First workbook page: the Arabic alphabet chart"}
@@ -28,7 +28,7 @@ export function WorkbookFeature({ locale }: { locale: string }) {
           {isAr ? "الكرّاسة العربية الكاملة" : "Complete Arabic Workbook"}
         </h2>
         <p className="mt-2 text-sm font-bold leading-relaxed text-[#315b41]">
-          {pageCount} {isAr ? "صفحة" : "pages"} · <bdi>PDF · {workbookSize} MB · A4</bdi> · {isAr ? workbook.ageAr : workbook.ageEn}
+          {pageCount} {isAr ? "صفحة" : "pages"} · <bdi className="whitespace-nowrap">PDF · {workbookSize} MB · A4</bdi> · {isAr ? workbook.ageAr : workbook.ageEn}
         </p>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/80">
           {isAr
