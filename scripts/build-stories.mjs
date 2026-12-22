@@ -18,6 +18,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
+import { bare } from "../lib/letterWords.ts";
 import { stories } from "../lib/stories.ts";
 import { VEGETABLE_TABS, vegetableTitleAr, vegetables } from "../lib/vegetables.ts";
 
@@ -134,7 +135,7 @@ function storyHtml(story) {
     total,
   );
 
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(`${story.titleEn} (${bare(story.titleAr)}) — Arabic Story for Kids`)}</title><style>${CSS}</style></head>
 <body>${cover}${sceneSheets.join("")}${moral}</body></html>`;
 }
 
@@ -222,7 +223,7 @@ function vegetableHtml(v, jpegs) {
       total,
     );
   });
-  return `<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><style>${VEG_CSS}</style></head>
+  return `<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><title>${esc(`Meet the ${v.nameEn.toLowerCase()} (${titleAr}) — Arabic Picture Book for Kids`)}</title><style>${VEG_CSS}</style></head>
 <body>${cover}${pages.join("")}</body></html>`;
 }
 

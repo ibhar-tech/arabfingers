@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     descriptionEn:
       "Arab Fingers is a free, open-source bilingual Arabic learning site for children aged 1–6 — parent guides, printable worksheets and a letter game. Our mission, methodology and child safety commitment.",
     descriptionAr:
-      "عرب فنجرز هو لعبة لوحة مفاتيح مجانية ومفتوحة المصدر ثنائية اللغة بالعربية والإنجليزية للأطفال من عمر سنة إلى 6 سنوات. تعرّف على مهمتنا ومنهجنا التعليمي والتزامنا بسلامة الأطفال.",
+      "عرب فنجرز موقع مجاني ومفتوح المصدر لتعليم العربية للأطفال من عمر سنة إلى 6 سنوات، بالعربية والإنجليزية: أدلّة للوالدين وأوراق عمل للطباعة ولعبة حروف. تعرّف على مهمّتنا ومنهجنا والتزامنا بسلامة الأطفال.",
   });
 }
 
@@ -217,7 +217,7 @@ function AboutAr() {
         <section>
           <h2 className="mb-2 text-xl font-semibold text-ink font-display">ما هو عرب فنجرز؟</h2>
           <p className="mb-3">
-            عرب فنجرز هو لعبة لوحة مفاتيح مجانية ثنائية اللغة (عربي وإنجليزي) مصممة خصيصاً للأطفال الصغار
+            عرب فنجرز موقع مجاني لتعليم العربية، بالعربية والإنجليزية، بُني حول لعبة حروف صُمّمت خصيصاً للأطفال الصغار
             من عمر 1 إلى 6 سنوات. عندما يضغط الأطفال على أي مفتاح أو يلمسون الشاشة، يرون حروفاً عربية
             متحركة جميلة مع نطق طبيعي وأشكال ثلاثية الأبعاد عائمة ورموز تعبيرية واحتفالات بالقصاصات الملونة.
           </p>

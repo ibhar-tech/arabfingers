@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { letterGuide } from "@/lib/letterGuide";
 import { bare, letterPositions, startsWithLetter } from "@/lib/letterWords";
-import { letterFormsOf } from "@/lib/letterWorksheets";
+import { letterFormsOf, letterWorksheetPages } from "@/lib/letterWorksheets";
 
 describe("letter picture words by position", () => {
   for (const entry of letterGuide) {
@@ -34,4 +34,14 @@ describe("letter picture words by position", () => {
 it("shows ه alone as the round letter, not the joined shape the font picks for it", () => {
   const ha = letterGuide.find((e) => e.ar === "ه")!;
   expect(letterFormsOf(ha).map((f) => f.glyph)).toEqual(["\uFEE9", "ه\u200D", "\u200Dه\u200D", "\u200Dه"]);
+});
+
+it("tells Arabic searchers about the shapes and picture words before a phone cuts the text", () => {
+  // "أشكال حرف الجيم" and "صور بحرف الجيم" are what they type (Search Console, Oct 2026).
+  for (const page of letterWorksheetPages) {
+    const entry = letterGuide[page.index];
+    const seen = page.seoDescAr.slice(0, 120);
+    const words = letterPositions(entry).start.slice(0, 3).map((x) => x.word);
+    for (const part of [`أشكال حرف ال${entry.arName}`, "بالصور", `بحرف ال${entry.arName}`, ...words]) expect(seen, page.slug).toContain(part);
+  }
 });

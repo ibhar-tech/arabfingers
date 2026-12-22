@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
+import sitemap from "@/app/sitemap";
 import { dataRules, redirectRules } from "@/scripts/finish-export.mjs";
 import { changedPages } from "@/scripts/tell-bing.mjs";
 import worker from "@/worker/index.mjs";
@@ -58,6 +59,19 @@ describe("public/_headers", () => {
     for (const path of ["/en/*.md", "/ar/*.md"]) expect(rules.get(path), path).toEqual(["! Content-Type", "Content-Type: text/markdown; charset=utf-8", "X-Robots-Tag: noindex"]);
   });
 
+  it("points every PDF to the page that offers it, so Google ranks the page", () => {
+    const urls = sitemap().map((e) => e.url);
+    const pointers = [...rules].filter(([path]) => path.endsWith(".pdf")).map(([path, headers]) => {
+      const [before, after] = path.split(/:\w+/); // Cloudflare: ":letter" is one part of the address
+      return { before, after, page: headers.join().match(/^Link: <(.+):\w+>; rel="canonical"$/)?.[1] };
+    });
+    for (const pdf of urls.filter((url) => url.endsWith(".pdf")).map((url) => new URL(url).pathname)) {
+      const pages = pointers.filter((r) => pdf.startsWith(r.before) && pdf.endsWith(r.after) && !pdf.slice(r.before.length).includes("/")).map((r) => r.page + pdf.slice(r.before.length, -r.after.length));
+      expect(pages, pdf).toHaveLength(1);
+      expect(urls, pdf).toContain(pages[0]);
+    }
+  });
+
   it("sets no header twice on one file, which would join the values with a comma", () => {
     const all = rules.get("/*")!.map((h) => h.split(":")[0]);
     for (const [path, headers] of rules) {
@@ -65,6 +79,13 @@ describe("public/_headers", () => {
       expect(headers.map((h) => h.split(":")[0]).filter((h) => all.includes(h)), path).toEqual([]);
     }
   });
+});
+
+it("gives every PDF a title of its own, which browsers and Google show, not its file name", () => {
+  const pdfs = readdirSync("public", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".pdf"));
+  expect(pdfs.length).toBeGreaterThan(70);
+  // Chrome falls back to the name of the page it printed: "carrot.html".
+  expect(pdfs.filter((file) => /\/Title \([^)]*\.html\)/.test(readFileSync(`public/${file}`, "latin1")))).toEqual([]);
 });
 
 describe("search for assistants", () => {

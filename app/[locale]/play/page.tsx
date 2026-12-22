@@ -72,7 +72,7 @@ export default async function PlayPage({
                 لعبة تعلم الحروف العربية التفاعلية
               </h1>
               <p className="text-sm leading-relaxed text-ink/80 mb-6">
-                عرب فنجرز هو لعبة لوحة مفاتيح مجانية ثنائية اللغة مصممة للأطفال الصغار من عمر سنة
+                لعبة الحروف من عرب فنجرز مجانية، بالعربية والإنجليزية، للأطفال الصغار من عمر سنة
                 إلى 6 سنوات. اضغط أي مفتاح على لوحة المفاتيح أو المس الشاشة لترى حرفاً عربياً كبيراً
                 وجميلاً يظهر مع مقابله الإنجليزي ونطقه الصوتي.
               </p>
@@ -119,7 +119,7 @@ export default async function PlayPage({
                 Interactive Arabic Letter Learning Game
               </h1>
               <p className="text-sm leading-relaxed text-ink/80 mb-6">
-                ArabFingers is a free, bilingual keyboard smash toy designed for toddlers and
+                The Arab Fingers letter game is a free, bilingual toy for toddlers and
                 pre-schoolers aged 1 to 6. Press any key or tap the screen to see a beautiful,
                 large Arabic letter appear with its English equivalent and spoken pronunciation.
               </p>

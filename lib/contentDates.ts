@@ -9,10 +9,10 @@
  * Keys are paths after the locale segment. Dates are ISO YYYY-MM-DD.
  */
 export const CONTENT_LAST_UPDATED: Record<string, string> = {
-  "": "2026-09-29",
+  "": "2026-12-22",
   "/coloring": "2026-09-29",
   "/resources": "2026-09-29",
-  "/printables": "2026-09-29",
+  "/printables": "2026-12-22",
   "/games/count": "2026-09-29",
   "/games/dots": "2026-10-29",
   "/games/memory": "2026-10-29",

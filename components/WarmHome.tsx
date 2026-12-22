@@ -16,6 +16,7 @@ export function WarmHome({ locale }: { locale: string }) {
   const ar = locale === "ar";
   const t = (en: string, arabic: string) => ar ? arabic : en;
   const pages = worksheetSets.filter((pack) => !pack.bundle).reduce((sum, pack) => sum + pack.pages, 0);
+  const ramadanPages = worksheetSets.find((pack) => pack.id === "arabic-ramadan-calendar")!.pages;
   const number = (count: number) => count.toLocaleString(ar ? "ar-u-nu-latn" : "en");
   return (
     <div className="theme-warm discovery-home" dir={ar ? "rtl" : "ltr"}>
@@ -63,7 +64,9 @@ export function WarmHome({ locale }: { locale: string }) {
           <div className="parent-links">
             {gradePages.map((g) => <Link key={g.slug} href={`/${locale}/printables/${g.slug}`}>{g.emoji} {ar ? g.h1Ar : g.h1En}<ArrowRight size={18} aria-hidden /></Link>)}
             <Link href={`/${locale}/learn/letter-of-the-week`}>🗓️ {t(`Letter of the week: a ${letterGuide.length}-week plan`, `حرف الأسبوع: خطة ${letterGuide.length} أسبوعاً`)}<ArrowRight size={18} aria-hidden /></Link>
-            <Link href={`/${locale}/learn/arabic-language-day`}>🎉 {t("Arabic Language Day, 18 December: activities + free pack", "اليوم العالمي للغة العربية، 18 ديسمبر: أنشطة وحزمة مجانية")}<ArrowRight size={18} aria-hidden /></Link>
+            {/* Until Eid, about 10 March 2027 (docs/SEO-GROWTH-PLAN-2026-10.md, E1) */}
+            <Link href={`/${locale}/learn/ramadan-activities-for-kids`}>🌙 {t("Ramadan with children: activities for home and class", "رمضان مع الأطفال: أنشطة للبيت والصفّ")}<ArrowRight size={18} aria-hidden /></Link>
+            <Link href={`/${locale}/printables/arabic-ramadan-calendar`}>🏮 {t(`Ramadan calendar and good-deeds chart: ${number(ramadanPages)} free pages`, `تقويم رمضان وجدول الأعمال الطيّبة: ${number(ramadanPages)} صفحات مجانية`)}<ArrowRight size={18} aria-hidden /></Link>
           </div>
         </section>
         <section className="discovery-container discovery-section parent-corner">

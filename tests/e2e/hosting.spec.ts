@@ -46,6 +46,7 @@ test.describe("addresses", () => {
       const res = await get(request, pdf);
       expect(res.status(), pdf).toBe(200);
       expect(res.headers()["content-type"]).toBe("application/pdf");
+      expect(res.headers()["link"], pdf).toBe(`<https://www.arabfingers.site/en${pdf.slice(0, -4)}>; rel="canonical"`);
       expect(res.headers()["x-frame-options"]).toBeUndefined();
       expect(res.headers()["content-security-policy"]).toBeUndefined();
     }

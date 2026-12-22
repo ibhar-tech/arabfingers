@@ -73,9 +73,10 @@ function letterPage(entry: LetterGuideEntry, index: number): LetterWorksheetPage
       `Free ${entry.enName} (${entry.ar}) tracing worksheet: the letter large in Naskh, ` +
       `its four joined forms, graded tracing rows and ${entry.examples.length} words to trace, plus a colour-and-find sheet. ` +
       `Pronounced "${entry.translit}". No email, no signup.`,
+    // Arabic searches ask for the shapes and picture words, and a phone shows about 120 characters.
     seoDescAr:
-      `ورقة مجانية لكتابة وتتبّع حرف ال${entry.arName} (${entry.ar}): الحرف كبيراً بخط النسخ، وأشكاله الأربعة ` +
-      `(أول ووسط وآخر ومنفرد)، وصفوف تتبّع متدرّجة، وكلمات للتتبّع، وصفحة للتلوين والبحث عن الحرف. ${dots.ar} بلا بريد إلكتروني وبلا تسجيل.`,
+      `أشكال حرف ال${entry.arName} (${entry.ar}) في أول الكلمة ووسطها وآخرها، وكلمات بالصور تبدأ بحرف ال${entry.arName}: ` +
+      `${list(words.start.slice(0, 3), (x) => x.word, "، ")}. ورقة PDF مجانية لكتابة الحرف وتتبّعه وتلوينه، بلا تسجيل. ${dots.ar}`,
     keywords: [
       `arabic letter ${entry.enName.toLowerCase()} worksheet`,
       `${entry.enName.toLowerCase()} arabic letter tracing`,
