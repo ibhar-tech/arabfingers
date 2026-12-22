@@ -42,7 +42,7 @@ test.describe("play stage mounts", () => {
     const tile = page.getByRole("button", { name: "Alef" });
     await expect(tile).toBeVisible({ timeout: 15_000 });
     await tile.click();
-    await expect(page.getByText("Keys smashed")).toBeVisible();
+    await expect(page.getByText("Taps", { exact: true }).locator("..")).toHaveText("1Taps");
   });
 });
 
