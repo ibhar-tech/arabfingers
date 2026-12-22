@@ -27,6 +27,7 @@ import QRCode from "qrcode";
 import { letterGuide } from "../lib/letterGuide.ts";
 import { aloneForm, letterPositions } from "../lib/letterWords.ts";
 import { coloringShapes as SHAPES } from "../lib/coloringShapes.ts";
+import { flag, garland, hangers, lanternDone, lanternNet } from "./decorations.mjs";
 import {
   numbersData, numbers11to20Data, colorsData, animalsData, harakatData, tanweenData,
   fruitsVegData, transportData, solarData, ramadanData, seaData,
@@ -226,6 +227,11 @@ const PACK_LINKS = {
     url: `${SITE}/en/glossary`,
     captionEn: "More words:",
     captionAr: "كلمات أكثر:",
+  },
+  "arabic-ramadan-decorations": {
+    url: `${SITE}/en/learn/ramadan-activities-for-kids`,
+    captionEn: "Ramadan activities:",
+    captionAr: "أنشطة رمضان:",
   },
   "arabic-ramadan-calendar": {
     url: `${SITE}/en/learn/ramadan-activities-for-kids`,
@@ -1513,6 +1519,51 @@ function buildRamadanCalendar(qr) {
 }
 
 // ---------------------------------------------------------------------------
+// Ramadan decorations — the drawings are in scripts/decorations.mjs. Five sheets
+// in colour, then the same five as outlines, for printers without colour and for
+// children who want to do it themselves.
+// ---------------------------------------------------------------------------
+
+function buildRamadanDecorations(qr) {
+  const flags = garland("رمضان كريم");
+  const sheets = [];
+  const add = (en, ar, howEn, howAr, art) => sheets.push((colour) => `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <span style="font-size:13pt;font-weight:800;">${esc(en)}</span><span class="ar" dir="rtl" style="font-size:14pt;font-weight:700;">${esc(ar)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:8mm;font-size:8.5pt;line-height:1.45;color:#444;">
+      <span style="flex:1;">${howEn}</span><span class="ar" dir="rtl" style="flex:1;font-size:9pt;">${howAr}</span>
+    </div>
+    <div style="flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-evenly;" dir="rtl">${art(colour)}</div>`);
+
+  for (let i = 0; i < flags.length; i += 4) {
+    add(`Ramadan Kareem garland · ${i / 4 + 1} of ${flags.length / 4}`, `حبل زينة «رمضان كريم» · ${i / 4 + 1} من ${flags.length / 4}`,
+      "Cut out the flags, fold each strip over a string and glue it. Hang them by number, from right to left.",
+      "قصّ الأعلام، واطوِ الشريط العلوي فوق خيط وألصقه. رتّبها حسب الأرقام من اليمين إلى اليسار.",
+      (colour) => flags.slice(i, i + 4).map((f) => flag(f, colour)).join(""));
+  }
+  const steps = (list) => list.map((step, i) => `<div style="display:flex;gap:2mm;margin-top:1.2mm;"><b>${i + 1}</b><span>${step}</span></div>`).join("");
+  add("Lantern to cut and fold", "فانوس للقصّ والطيّ",
+    "Card or thick paper works best.", "يُفضَّل الورق المقوّى أو السميك.",
+    (colour) => `<div style="margin:0 auto;">${lanternNet(colour)}</div>
+      <div dir="ltr" style="width:100%;display:flex;align-items:center;gap:6mm;font-size:9pt;line-height:1.4;">
+        <div style="flex:1;">${steps(["Cut along the outside line.", "Fold back along every dashed line.", "Glue the white strip inside the first wall.", "Bring the four points together and pass a string through the holes."])}
+          <div style="margin-top:2mm;">A battery tea light can go underneath, never a real candle.</div></div>
+        ${lanternDone(colour)}
+        <div class="ar" dir="rtl" style="flex:1;">${steps(["قصّ على الخطّ الخارجي.", "اطوِ إلى الخلف عند كلّ خطّ متقطّع.", "ألصق الشريط الأبيض داخل الجدار الأوّل.", "اجمع الرؤوس الأربعة ومرّر خيطاً في الثقوب."])}
+          <div style="margin-top:2mm;">يمكن وضع شمعة تعمل بالبطارية تحته، ولا تُستعمل شمعة حقيقية أبداً.</div></div>
+      </div>`);
+  add("Moons, stars and lanterns to hang", "أهلّة ونجوم وفوانيس للتعليق",
+    "Cut out a matching pair and glue it back to back, with a string through the holes.",
+    "قصّ الشكلين المتشابهين وألصقهما ظهراً لظهر، ومرّر خيطاً في الثقبين.",
+    (colour) => hangers(colour));
+
+  const total = sheets.length * 2;
+  return doc("Ramadan Decorations to Print", [true, false].flatMap((colour, half) => sheets.map((draw, i) =>
+    sheet(draw(colour) + foot(half * sheets.length + i + 1, total, qr)).replace('class="sheet"', 'class="sheet" style="padding:8mm 10mm 7mm;"'))).join(""));
+}
+
+// ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
 
@@ -1535,6 +1586,7 @@ const SETS = [
   { id: "arabic-alphabet-coloring", html: buildAlphabetColoring },
   { id: "arabic-ramadan-coloring", html: buildRamadan },
   { id: "arabic-ramadan-calendar", html: buildRamadanCalendar },
+  { id: "arabic-ramadan-decorations", html: buildRamadanDecorations },
   { id: "arabic-sea-animals-coloring", html: buildSea },
   { id: "arabic-body-parts-coloring", html: buildBodyParts },
   { id: "arabic-seasons-coloring", html: buildSeasons },

@@ -84,7 +84,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ locale:
   const profileLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    dateModified: "2026-05-31",
+    dateModified: "2026-05-31T00:00:00+00:00", // Google refuses a bare date on a profile page
     mainEntity: {
       "@type": "Organization",
       name: AUTHOR_NAME,

@@ -11,7 +11,7 @@ import { StickyDownload } from "@/components/StickyDownload";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale, locales } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
-import { worksheetSets } from "@/lib/worksheets";
+import { arabicPages, worksheetSets } from "@/lib/worksheets";
 import { worksheetPages, getWorksheetPage } from "@/lib/worksheetPages";
 import fileSizes from "@/lib/worksheet-files.json";
 import { gradePages, getGradePage } from "@/lib/gradePages";
@@ -144,7 +144,7 @@ export default async function Page({ params }: Props) {
           <p className="mt-2 text-base text-ink/75">{tt(page.taglineEn, page.taglineAr)}</p>
 
           <p className="mt-4 text-xs font-bold uppercase tracking-wide text-ink/70">
-            {set.pages} {tt(set.pages === 1 ? "page" : "pages", "صفحة")} · PDF · {mb(bytes)} ·{" "}
+            {tt(`${set.pages} ${set.pages === 1 ? "page" : "pages"}`, arabicPages(set.pages))} · PDF · {mb(bytes)} ·{" "}
             {isAr ? set.ageAr : set.ageEn}
           </p>
 
@@ -225,7 +225,7 @@ export default async function Page({ params }: Props) {
         <p className="mx-auto mt-2 max-w-md text-sm text-ink/70">
           {tt(
             `${set.pages} ${set.pages === 1 ? "page" : "pages"}, ${mb(bytes)}, free forever.`,
-            `${set.pages} صفحة، ${mb(bytes)}، مجاناً إلى الأبد.`,
+            `${arabicPages(set.pages)}، ${mb(bytes)}، مجاناً إلى الأبد.`,
           )}
         </p>
         <a href={`/printables/${set.id}.pdf`} download className="btn-chunky mt-4 inline-flex text-sm">
@@ -251,7 +251,7 @@ export default async function Page({ params }: Props) {
                   {isAr ? s.titleAr : s.titleEn}
                 </h3>
                 <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/70">
-                  {s.pages} {tt(s.pages === 1 ? "page" : "pages", "صفحة")} · {isAr ? s.ageAr : s.ageEn}
+                  {tt(`${s.pages} ${s.pages === 1 ? "page" : "pages"}`, arabicPages(s.pages))} · {isAr ? s.ageAr : s.ageEn}
                 </p>
               </div>
             </Link>

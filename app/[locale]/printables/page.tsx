@@ -10,7 +10,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
-import { totalWorksheetPages as totalPages, worksheetSets } from "@/lib/worksheets";
+import { arabicPages, totalWorksheetPages as totalPages, worksheetSets } from "@/lib/worksheets";
 import { letterGuide } from "@/lib/letterGuide";
 import { letterWorksheetPages } from "@/lib/letterWorksheets";
 import { gradePages } from "@/lib/gradePages";
@@ -132,7 +132,7 @@ const copy = {
     libraryTitle: "حمّل أوراق العمل",
     librarySub: "اختر موضوعاً أو عمر طفلك. لكل مجموعة معاينة ورابط تحميل PDF مباشر، لتطبع ما تحتاجه فقط.",
     download: "تحميل PDF",
-    pagesLabel: (n: number) => `${n} صفحة`,
+    pagesLabel: arabicPages,
 
     howTitle: "كيف تستعمل أوراق العمل",
     howLead:
@@ -253,6 +253,7 @@ export default async function PrintablesPage({ params }: { params: Promise<{ loc
           ))}
           {/* Until Eid, about 10 March 2027 */}
           <Link href={`/${locale}/printables/arabic-ramadan-calendar`} className="inline-flex min-h-11 items-center underline underline-offset-4">🏮 {isAr ? "تقويم رمضان للأطفال" : "Ramadan calendar for kids"}</Link>
+          <Link href={`/${locale}/printables/arabic-ramadan-decorations`} className="inline-flex min-h-11 items-center underline underline-offset-4">🎊 {isAr ? "زينة رمضان للطباعة" : "Ramadan decorations"}</Link>
           <Link href={`/${locale}/printables/arabic-handwriting-beginners`} className="inline-flex min-h-11 items-center underline underline-offset-4">🖋️ {isAr ? "للكبار واليافعين" : "For teens & adults"}</Link>
           <a href="#other-publishers" className="inline-flex min-h-11 items-center font-bold text-[#315b41] underline underline-offset-4">{isAr ? "مصادر من ناشرين آخرين" : "Other publishers"}</a>
           <a href="#printing-tips" className="inline-flex min-h-11 items-center underline underline-offset-4">{t.printTitle}</a>

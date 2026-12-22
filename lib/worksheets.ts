@@ -329,6 +329,19 @@ export const worksheetSets: WorksheetSet[] = [
     ageAr: "من 4 إلى 9 سنوات",
   },
   {
+    id: "arabic-ramadan-decorations",
+    emoji: "🌙",
+    titleEn: "Ramadan Decorations to Print: Garland & Paper Lantern",
+    titleAr: "زينة رمضان للطباعة: حبل «رمضان كريم» وفانوس ورقي",
+    descEn:
+      "Ten pages: a garland that spells رمضان كريم, a lantern to cut and fold, and moons, stars and lanterns to hang. Five pages in colour, and the same five as outlines to colour in.",
+    descAr:
+      "عشر صفحات: حبل زينة يكتب «رمضان كريم»، وفانوس للقصّ والطيّ، وأهلّة ونجوم وفوانيس للتعليق. خمس صفحات ملوّنة، والخمس نفسها مفرّغة للتلوين.",
+    pages: 10,
+    ageEn: "Ages 4–10",
+    ageAr: "من 4 إلى 10 سنوات",
+  },
+  {
     id: "arabic-complete-workbook",
     emoji: "📚",
     titleEn: "Complete Arabic Workbook (everything above)",
@@ -337,12 +350,15 @@ export const worksheetSets: WorksheetSet[] = [
       "Every pack in this library bound into one file, in teaching order — the alphabet chart first, then letters, harakat, numbers, colours, animals and all the colouring books. One download, one print job.",
     descAr:
       "كل المجموعات في ملف واحد مرتّبة تعليمياً — اللوحة أولاً ثم الحروف فالحركات فالأرقام فالألوان فالحيوانات ثم كتب التلوين كلّها. تنزيل واحد وطباعة واحدة.",
-    pages: 181,
+    pages: 191,
     ageEn: "Ages 3–7",
     ageAr: "من 3 إلى 7 سنوات",
     bundle: true,
   },
 ];
+
+/** Arabic counts 3 to 10 pages with the plural, and more with the singular. */
+export const arabicPages = (n: number) => (n === 1 ? "صفحة واحدة" : `${n} ${n >= 3 && n <= 10 ? "صفحات" : "صفحة"}`);
 
 /** Printable pages across every pack. The bundle is left out: it repeats them. */
 export const totalWorksheetPages = worksheetSets

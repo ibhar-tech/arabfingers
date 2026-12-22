@@ -1,4 +1,4 @@
-import { worksheetSets } from "@/lib/worksheets";
+import { arabicPages, worksheetSets } from "@/lib/worksheets";
 import { stories } from "@/lib/stories";
 import { spotArt, storyCover } from "@/lib/cardArt";
 import { vegetables } from "@/lib/vegetables";
@@ -28,7 +28,7 @@ export function getActivityCatalog(locale: string): LearningActivity[] {
     description: ar ? pack.descAr : pack.descEn,
     searchText: `${pack.titleAr} ${pack.titleEn} ${pack.descAr} ${pack.descEn}`,
     ages: ageRange(pack.ageEn),
-    detail: `${pack.pages.toLocaleString(ar ? "ar-u-nu-latn" : "en")} ${ar ? "صفحة · PDF" : "pages · PDF"}`,
+    detail: `${ar ? arabicPages(pack.pages) : `${pack.pages} ${pack.pages === 1 ? "page" : "pages"}`} · PDF`,
     image: `/printables/previews/${pack.id}.png`,
   }));
   const storyActivities: LearningActivity[] = stories.map((story) => ({

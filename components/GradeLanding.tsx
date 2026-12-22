@@ -5,7 +5,7 @@ import { ReadingAds } from "@/components/ReadingAds";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { gradePages, type GradePage } from "@/lib/gradePages";
-import { worksheetSets } from "@/lib/worksheets";
+import { arabicPages, worksheetSets } from "@/lib/worksheets";
 
 const SITE = "https://www.arabfingers.site";
 
@@ -106,7 +106,7 @@ export function GradeLanding({ locale, grade }: { locale: string; grade: GradePa
                   {i + 1}. <Link href={`/${locale}/printables/${p.id}`} className="-my-1 inline-block py-1 underline-offset-4 hover:underline">{tt(p.set.titleEn, p.set.titleAr)}</Link>
                 </h3>
                 <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/70">
-                  {p.set.pages} {tt(p.set.pages === 1 ? "page" : "pages", "صفحة")} · {tt(p.set.ageEn, p.set.ageAr)}
+                  {tt(`${p.set.pages} ${p.set.pages === 1 ? "page" : "pages"}`, arabicPages(p.set.pages))} · {tt(p.set.ageEn, p.set.ageAr)}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">{tt(p.whyEn, p.whyAr)}</p>
                 <a href={`/printables/${p.id}.pdf`} download className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4">

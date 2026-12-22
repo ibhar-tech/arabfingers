@@ -9,14 +9,14 @@ import { gradePages } from "@/lib/gradePages";
 import { StarTotal } from "@/components/StarTotal";
 import { AlphabetPreview } from "@/components/AlphabetPreview";
 import { getActivityCatalog } from "@/lib/activityCatalog";
-import { worksheetSets } from "@/lib/worksheets";
+import { arabicPages, worksheetSets } from "@/lib/worksheets";
 import { stories } from "@/lib/stories";
 
 export function WarmHome({ locale }: { locale: string }) {
   const ar = locale === "ar";
   const t = (en: string, arabic: string) => ar ? arabic : en;
   const pages = worksheetSets.filter((pack) => !pack.bundle).reduce((sum, pack) => sum + pack.pages, 0);
-  const ramadanPages = worksheetSets.find((pack) => pack.id === "arabic-ramadan-calendar")!.pages;
+  const pagesOf = (id: string) => worksheetSets.find((pack) => pack.id === id)!.pages;
   const number = (count: number) => count.toLocaleString(ar ? "ar-u-nu-latn" : "en");
   return (
     <div className="theme-warm discovery-home" dir={ar ? "rtl" : "ltr"}>
@@ -66,7 +66,8 @@ export function WarmHome({ locale }: { locale: string }) {
             <Link href={`/${locale}/learn/letter-of-the-week`}>🗓️ {t(`Letter of the week: a ${letterGuide.length}-week plan`, `حرف الأسبوع: خطة ${letterGuide.length} أسبوعاً`)}<ArrowRight size={18} aria-hidden /></Link>
             {/* Until Eid, about 10 March 2027 (docs/SEO-GROWTH-PLAN-2026-10.md, E1) */}
             <Link href={`/${locale}/learn/ramadan-activities-for-kids`}>🌙 {t("Ramadan with children: activities for home and class", "رمضان مع الأطفال: أنشطة للبيت والصفّ")}<ArrowRight size={18} aria-hidden /></Link>
-            <Link href={`/${locale}/printables/arabic-ramadan-calendar`}>🏮 {t(`Ramadan calendar and good-deeds chart: ${number(ramadanPages)} free pages`, `تقويم رمضان وجدول الأعمال الطيّبة: ${number(ramadanPages)} صفحات مجانية`)}<ArrowRight size={18} aria-hidden /></Link>
+            <Link href={`/${locale}/printables/arabic-ramadan-calendar`}>🏮 {t(`Ramadan calendar and good-deeds chart: ${pagesOf("arabic-ramadan-calendar")} free pages`, `تقويم رمضان وجدول الأعمال الطيّبة: ${arabicPages(pagesOf("arabic-ramadan-calendar"))} مجانية`)}<ArrowRight size={18} aria-hidden /></Link>
+            <Link href={`/${locale}/printables/arabic-ramadan-decorations`}>🎊 {t(`Ramadan decorations to print: ${pagesOf("arabic-ramadan-decorations")} free pages`, `زينة رمضان للطباعة: ${arabicPages(pagesOf("arabic-ramadan-decorations"))} مجانية`)}<ArrowRight size={18} aria-hidden /></Link>
           </div>
         </section>
         <section className="discovery-container discovery-section parent-corner">

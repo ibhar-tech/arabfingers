@@ -14,7 +14,10 @@
 // (scripts/build-worksheets.mjs) under Node's TS stripping, and it should stay the
 // small data contract the generator needs.
 
+import fileSizes from "./worksheet-files.json";
 import { totalWorksheetPages } from "./worksheets";
+
+const workbookMb = Math.round(fileSizes["arabic-complete-workbook"] / 1024 / 1024);
 
 export type WorksheetPage = {
   /** Matches WorksheetSet.id. */
@@ -903,11 +906,11 @@ export const worksheetPages: WorksheetPage[] = [
   {
     id: "arabic-ramadan-coloring",
     seoTitleEn: "Ramadan Coloring Pages PDF in Arabic — Lantern, Mosque, Crescent",
-    seoTitleAr: "كتاب تلوين رمضان والعيد بالعربية PDF — فانوس ومسجد وهلال",
+    seoTitleAr: "رسومات رمضان للتلوين PDF جاهزة للطباعة — فانوس ومسجد وهلال",
     seoDescEn:
       "Free printable Ramadan coloring pages in Arabic: lantern, mosque, crescent moon, dates, gift and balloon, each with its Arabic name to trace. PDF download, no email required.",
     seoDescAr:
-      "صفحات تلوين رمضان بالعربية مجاناً: الفانوس والمسجد والهلال والتمرات والهدية والبالون، مع تتبّع الاسم العربي في كلّ صفحة. تحميل PDF بلا بريد إلكتروني.",
+      "رسومات رمضان للتلوين جاهزة للطباعة مجاناً: الفانوس والمسجد والهلال والتمرات والهدية والبالون، مع تتبّع الاسم العربي في كلّ صفحة. تحميل PDF بلا بريد إلكتروني.",
     keywords: [
       "ramadan coloring pages arabic",
       "ramadan lantern coloring page free pdf",
@@ -1228,11 +1231,11 @@ export const worksheetPages: WorksheetPage[] = [
   {
     id: "arabic-ramadan-calendar",
     seoTitleEn: "Ramadan Calendar for Kids — Free Printable Good Deeds Chart (PDF)",
-    seoTitleAr: "تقويم رمضان للأطفال وجدول الأعمال الطيّبة — PDF مجاني للطباعة",
+    seoTitleAr: "جدول رمضان للأطفال PDF — تقويم الفوانيس والأعمال الطيّبة للطباعة",
     seoDescEn:
       "Free Ramadan printables for kids: a 30-day lantern calendar to colour each evening, a good-deeds star chart, Ramadan words in Arabic to trace and an Eid Mubarak card. One PDF, no signup, works every year.",
     seoDescAr:
-      "مطبوعات رمضان المجانية للأطفال: تقويم من 30 فانوساً يُلوَّن كلّ مساء، وجدول نجوم للأعمال الطيّبة، وكلمات رمضانية للتتبّع، وبطاقة «عيد مبارك». ملف PDF واحد بلا تسجيل، يصلح لكلّ عام.",
+      "جدول رمضان للأطفال جاهز للطباعة مجاناً: تقويم من 30 فانوساً يُلوَّن كلّ مساء، وجدول نجوم للأعمال الطيّبة، وكلمات رمضانية للتتبّع، وبطاقة «عيد مبارك». ملف PDF واحد بلا تسجيل، يصلح لكلّ عام.",
     keywords: [
       "ramadan calendar for kids printable",
       "ramadan good deeds chart printable",
@@ -1288,13 +1291,82 @@ export const worksheetPages: WorksheetPage[] = [
     ],
   },
   {
+    id: "arabic-ramadan-decorations",
+    seoTitleEn: "Ramadan Decorations Printable PDF — Free Bunting & Paper Lantern",
+    seoTitleAr: "زينة رمضان للطباعة PDF مجاناً — حبل «رمضان كريم» وفانوس ورقي",
+    seoDescEn:
+      "Free Ramadan decorations to print: a Ramadan Kareem garland in Arabic letters, a paper lantern to cut and fold, and moons and stars to hang, in colour or to colour in. One PDF, no signup.",
+    seoDescAr:
+      "زينة رمضان جاهزة للطباعة مجاناً: حبل «رمضان كريم»، وفانوس ورقي للقصّ والطيّ، وأهلّة ونجوم للتعليق، ملوّنة أو مفرّغة للتلوين. ملف PDF واحد بلا تسجيل.",
+    keywords: [
+      "ramadan decorations printable pdf free",
+      "ramadan bunting printable free",
+      "ramadan lantern craft template",
+      "ramadan kareem garland arabic letters",
+      "زينة رمضان للطباعة pdf",
+      "زينة رمضان جاهزة للطباعة",
+      "باترون فانوس رمضان للطباعة",
+      "زينة رمضان ورق للأطفال",
+    ],
+    taglineEn: "Print it, cut it out and hang it up before the first night.",
+    taglineAr: "اطبعوها وقصّوها وعلّقوها قبل الليلة الأولى.",
+    insideEn: [
+      "A garland of 12 flags: رمضان كريم, one letter to a flag, with a moon, a lantern and a star. Each flag is 9 cm wide and has a strip on top that folds over the string.",
+      "A lantern with four walls to cut, fold and glue, 4 cm wide and about 16 cm tall, with a picture of the finished lantern next to the steps.",
+      "Moons, stars and lanterns to hang, in matching pairs: glue two back to back and they look right from both sides.",
+      "Pages 1–5 are in colour. Pages 6–10 are the same drawings as outlines, for children who want to colour them and for printers without colour.",
+    ],
+    insideAr: [
+      "حبل زينة من 12 علماً: «رمضان كريم»، حرف في كلّ علم، مع هلال وفانوس ونجمة. عرض العلم 9 سم، وفي أعلاه شريط يُطوى فوق الخيط.",
+      "فانوس بأربعة جدران للقصّ والطيّ واللصق، عرضه 4 سم وارتفاعه نحو 16 سم، وبجانب الخطوات صورة الفانوس بعد اكتماله.",
+      "أهلّة ونجوم وفوانيس للتعليق، كلّ شكل مرّتان: ألصقوا الاثنين ظهراً لظهر فيظهر الشكل من الجهتين.",
+      "الصفحات 1–5 ملوّنة، والصفحات 6–10 هي الرسوم نفسها مفرّغة، لمن يحبّ أن يلوّنها ولمن لا يملك طابعة ملوّنة.",
+    ],
+    useEn: [
+      "Let your child lay the flags on the floor and find the order before you hang them. Each letter has the shape it takes inside the word, so the short line at its side shows which neighbour it joins.",
+      "An adult should cut the lantern for the youngest children; they can fold it and glue the strip. Hang the finished lantern in a window or over a battery tea light, never over a real candle.",
+      "In a class, print the outlines once per group: each child colours one flag, and the greeting comes together on the wall.",
+    ],
+    useAr: [
+      "دعوا الطفل يفرش الأعلام على الأرض ويبحث عن ترتيبها قبل تعليقها. كلّ حرف مرسوم بشكله داخل الكلمة، والخطّ القصير على جانبه يدلّ على الحرف الذي يتّصل به.",
+      "الأفضل أن يقصّ الكبار الفانوس للأطفال الصغار، ثمّ يطويه الطفل ويلصق الشريط. علّقوه على النافذة أو فوق شمعة تعمل بالبطارية، لا فوق شمعة حقيقية أبداً.",
+      "في الصفّ اطبعوا الصفحات المفرّغة مرّة لكلّ مجموعة: يلوّن كلّ طفل علماً، فتكتمل التهنئة على الجدار.",
+    ],
+    faq: [
+      {
+        qEn: "Which paper should I use?",
+        qAr: "ما الورق المناسب؟",
+        aEn: "Ordinary A4 printer paper is enough for the garland. The lantern keeps its shape better on card or thick paper.",
+        aAr: "ورق الطباعة العادي A4 يكفي لحبل الزينة. أمّا الفانوس فيثبت شكله أكثر على الورق المقوّى أو السميك.",
+      },
+      {
+        qEn: "In which order do the flags go?",
+        qAr: "ما ترتيب الأعلام؟",
+        aEn: "They are numbered from 1 to 12 on the strip that disappears when you fold it. Number 1 hangs on the right, because Arabic is read from right to left.",
+        aAr: "الأعلام مرقّمة من 1 إلى 12 على الشريط الذي يختفي عند الطيّ. يُعلَّق الرقم 1 في اليمين، لأنّ العربية تُقرأ من اليمين إلى اليسار.",
+      },
+      {
+        qEn: "Can I print them in black and white?",
+        qAr: "هل يمكن طباعتها بالأبيض والأسود؟",
+        aEn: "Yes. Choose pages 6–10 when you print: they are outlines made for colouring, and they use very little ink.",
+        aAr: "نعم. اختاروا الصفحات 6–10 عند الطباعة، فهي رسوم مفرّغة للتلوين ولا تستهلك إلّا القليل من الحبر.",
+      },
+      {
+        qEn: "Can I print them for my class or mosque school?",
+        qAr: "هل يمكنني طباعتها لصفّي أو لمدرسة المسجد؟",
+        aEn: "Yes — print as many copies as you need. We only ask that you do not sell the file or host it elsewhere as your own.",
+        aAr: "نعم — اطبع ما تحتاجه من النسخ. وإنّما نطلب ألّا تبيع الملف ولا تنشره في مكان آخر منسوباً إليك.",
+      },
+    ],
+  },
+  {
     id: "arabic-complete-workbook",
     seoTitleEn: `Complete Arabic Workbook PDF — ${totalWorksheetPages} Free Printable Pages`,
     seoTitleAr: `الكرّاسة العربية الكاملة PDF — ${totalWorksheetPages} صفحة مجانية للطباعة`,
     seoDescEn:
-      `Every Arabic worksheet, coloring page and story supplement on this site in one ${totalWorksheetPages}-page PDF, in teaching order: alphabet chart, all 28 letter tracing pages, harakat, numbers, colours, animals, all nine coloring books, the opposites pairs, the Arabic Language Day pack and the Ramadan calendar. Free.`,
+      `Every Arabic worksheet, coloring page and story supplement on this site in one ${totalWorksheetPages}-page PDF, in teaching order: alphabet chart, all 28 letter tracing pages, harakat, numbers, colours, animals, all nine coloring books, the opposites pairs, the Arabic Language Day pack, and the Ramadan calendar and decorations. Free.`,
     seoDescAr:
-      `كلّ أوراق العمل وصفحات التلوين في هذا الموقع في ملف PDF واحد من ${totalWorksheetPages} صفحة، بترتيب تعليميّ: لوحة الحروف، وتتبّع الحروف الـ28، والحركات، والأرقام، والألوان، والحيوانات، وكتب التلوين التسعة كلّها، وحزمة اليوم العالمي للغة العربية، وتقويم رمضان. مجاناً.`,
+      `كلّ أوراق العمل وصفحات التلوين في هذا الموقع في ملف PDF واحد من ${totalWorksheetPages} صفحة، بترتيب تعليميّ: لوحة الحروف، وتتبّع الحروف الـ28، والحركات، والأرقام، والألوان، والحيوانات، وكتب التلوين التسعة كلّها، وحزمة اليوم العالمي للغة العربية، وتقويم رمضان وزينته. مجاناً.`,
     keywords: [
       "arabic workbook pdf free",
       "complete arabic worksheets pdf",
@@ -1338,8 +1410,8 @@ export const worksheetPages: WorksheetPage[] = [
       {
         qEn: "How big is the file?",
         qAr: "ما حجم الملف؟",
-        aEn: "About 3 MB — small enough to email to a print shop or open on a phone, and it will keep working offline once this site has been opened once.",
-        aAr: "نحو 3 ميغابايت — صغير بما يكفي لإرساله إلى مركز طباعة أو فتحه على الهاتف، وسيظلّ يعمل دون اتصال متى فُتِح هذا الموقع مرّة.",
+        aEn: `About ${workbookMb} MB — small enough to email to a print shop or open on a phone, and it will keep working offline once this site has been opened once.`,
+        aAr: `نحو ${workbookMb} ميغابايت — صغير بما يكفي لإرساله إلى مركز طباعة أو فتحه على الهاتف، وسيظلّ يعمل دون اتصال متى فُتِح هذا الموقع مرّة.`,
       },
     ],
   },

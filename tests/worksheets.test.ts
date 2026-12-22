@@ -1,10 +1,21 @@
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import fileSizes from "@/lib/worksheet-files.json";
 import { describe, expect, it } from "vitest";
-import { animalsData, colorsData, numbersData, worksheetSets } from "@/lib/worksheets";
+import { animalsData, arabicPages, colorsData, numbersData, worksheetSets } from "@/lib/worksheets";
 
 it("shows the real size of every PDF", () => {
   for (const [id, bytes] of Object.entries(fileSizes)) expect(statSync(`public/printables/${id}.pdf`).size, id).toBe(bytes);
+});
+
+it("prints as many pages as the site promises", () => {
+  for (const { id, pages } of worksheetSets) {
+    const pdf = readFileSync(`public/printables/${id}.pdf`, "latin1");
+    expect(pdf.match(/\/Type\s*\/Page\b/g)?.length, id).toBe(pages);
+  }
+});
+
+it("counts pages the way Arabic does", () => {
+  expect([1, 3, 10, 11, 28, 191].map(arabicPages)).toEqual(["صفحة واحدة", "3 صفحات", "10 صفحات", "11 صفحة", "28 صفحة", "191 صفحة"]);
 });
 
 describe("worksheet pack data", () => {

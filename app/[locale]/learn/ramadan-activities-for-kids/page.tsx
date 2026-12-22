@@ -7,7 +7,7 @@ import { WorksheetCrossLink } from "@/components/WorksheetCrossLink";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ShareWhatsApp } from "@/components/ShareWhatsApp";
 import { getRelatedArticles } from "@/lib/related";
-import { worksheetSets } from "@/lib/worksheets";
+import { arabicPages, worksheetSets } from "@/lib/worksheets";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
@@ -19,7 +19,9 @@ import { setRequestLocale } from "next-intl/server";
    Arabic vocabulary for the month and is linked rather than repeated. */
 
 const PUBLISHED = "2026-11-01";
-const PACK_PAGES = worksheetSets.find((s) => s.id === "arabic-ramadan-calendar")!.pages;
+const pagesOf = (id: string) => worksheetSets.find((s) => s.id === id)!.pages;
+const PACK_PAGES = pagesOf("arabic-ramadan-calendar");
+const DECORATION_PAGES = pagesOf("arabic-ramadan-decorations");
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -93,6 +95,7 @@ const activities: Activity[] = [
     titleEn: "Decorate the house", titleAr: "زيّنوا البيت",
     en: "Paper lanterns, a string of stars, a crescent on the window. Let your child choose where each one goes; it becomes their Ramadan as much as yours.",
     ar: "فوانيس من الورق، وسلسلة نجوم، وهلال على النافذة. دع طفلك يختار مكان كلّ منها، فيصير رمضان رمضانه كما هو رمضانك.",
+    link: { href: "/printables/arabic-ramadan-decorations", en: "Garland, lantern, moons and stars to print (PDF)", ar: "حبل زينة وفانوس وأهلّة ونجوم للطباعة (PDF)" },
   },
   {
     titleEn: "Make Eid cards", titleAr: "بطاقات العيد",
@@ -106,14 +109,14 @@ const faqEn = [
   { q: "When does Ramadan start in 2027?", a: "Ramadan 1448 is expected to begin around 8 February 2027, and Eid al-Fitr around 9–10 March 2027. The exact days depend on the sighting of the new moon, so they can shift by a day." },
   { q: "How can young children take part in Ramadan if they do not fast?", a: "Through everything around the fast: an iftar job, a calendar to colour, a good-deeds chart, a sharing box, decorating the house and making Eid cards. These are how most children first experience the month." },
   { q: "What are good Ramadan activities for a classroom?", a: "The lantern calendar on the wall with one lantern coloured each day, Ramadan words to trace, a class sharing box and Eid cards in the final week. All the printables on this page can be copied for a whole class." },
-  { q: "Are the Ramadan printables free?", a: `Yes. The calendar pack (${PACK_PAGES} pages) and the Ramadan colouring book are free PDFs with no signup and no watermark.` },
+  { q: "Are the Ramadan printables free?", a: `Yes. The calendar pack (${PACK_PAGES} pages), the decorations (${DECORATION_PAGES} pages) and the Ramadan colouring book are free PDFs with no signup and no watermark.` },
 ];
 
 const faqAr = [
   { q: "متى يبدأ رمضان 1448؟", a: "يُتوقّع أن يبدأ رمضان 1448 نحو 8 فبراير 2027، وأن يكون عيد الفطر نحو 9 أو 10 مارس 2027. والأيام الدقيقة تتوقّف على رؤية الهلال، فقد تتغيّر يوماً." },
   { q: "كيف يشارك الأطفال الصغار في رمضان إن لم يصوموا؟", a: "بكلّ ما يحيط بالصيام: مهمّة في الإفطار، وتقويم يلوّنونه، وجدول للأعمال الطيّبة، وصندوق للمشاركة، وتزيين البيت، وبطاقات العيد. هكذا يعيش أكثر الأطفال الشهر أوّل مرّة." },
   { q: "ما أنشطة رمضان المناسبة للصفّ؟", a: "تقويم الفوانيس على الجدار مع فانوس يُلوَّن كلّ يوم، وكلمات رمضانية للتتبّع، وصندوق مشاركة للصفّ، وبطاقات العيد في الأسبوع الأخير. ويمكن نسخ كلّ المطبوعات في هذه الصفحة لصفّ كامل." },
-  { q: "هل مطبوعات رمضان مجانية؟", a: `نعم. حزمة التقويم (${PACK_PAGES} صفحات) وكتاب تلوين رمضان ملفّات PDF مجانية بلا تسجيل وبلا علامة مائية.` },
+  { q: "هل مطبوعات رمضان مجانية؟", a: `نعم. حزمة التقويم (${arabicPages(PACK_PAGES)}) وزينة رمضان (${arabicPages(DECORATION_PAGES)}) وكتاب تلوين رمضان ملفّات PDF مجانية بلا تسجيل وبلا علامة مائية.` },
 ];
 
 export default async function RamadanActivitiesPage({ params }: { params: Promise<{ locale: string }> }) {
