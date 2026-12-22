@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 import QRCode from "qrcode";
 
 import { letterGuide } from "../lib/letterGuide.ts";
-import { letterPositions } from "../lib/letterWords.ts";
+import { aloneForm, letterPositions } from "../lib/letterWords.ts";
 import { coloringShapes as SHAPES } from "../lib/coloringShapes.ts";
 import {
   numbersData, numbers11to20Data, colorsData, animalsData, harakatData, tanweenData,
@@ -257,9 +257,12 @@ async function qrBlock(setId) {
     <span>Scan · امسح<br/>${esc(link.captionEn)}<br/>${esc(link.captionAr)}</span>`;
 }
 
+/** ه on its own, not inside a word or a joined form. Some versions of the font draw it as هـ. */
+const LONE_HA = /(?<![\p{L}\p{M}\u200D])ه(?![\p{L}\u200D])/gu;
+
 function doc(title, body) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>${esc(title)}</title><style>${CSS}</style></head><body>${body}</body></html>`;
+<title>${esc(title)}</title><style>${CSS}</style></head><body>${body.replace(LONE_HA, aloneForm)}</body></html>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1597,6 +1600,8 @@ function renderThumb(tmp, id, html, outDir = THUMB_DIR) {
 }
 
 async function main() {
+  const unknown = process.argv.slice(2).find((a) => a.startsWith("--") && !["--only", "--letters", "--numbers-only"].includes(a));
+  if (unknown) throw new Error(`Unknown option ${unknown}. Use --only <pack>[,<pack>], --letters or --numbers-only; with no option every PDF is rebuilt.`);
   const numbersOnly = process.argv.includes("--numbers-only");
   // --letters: only the 28 standalone letter PDFs (and their previews).
   const lettersOnly = process.argv.includes("--letters");

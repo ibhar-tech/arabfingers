@@ -9,6 +9,7 @@ import { ArticleMeta } from "@/components/ArticleMeta";
 import { isLocale } from "@/lib/locales";
 import { generatePageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
+import { aloneForm } from "@/lib/letterWords";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -215,7 +216,7 @@ export default async function ArabicLetterFormsPage({ params }: { params: Promis
             {sampleLetters.map((l) => (
               <tr key={l.name} className="border-b border-ink/10 hover:bg-white/5 transition">
                 <td className="py-2.5 px-3 text-start text-sm text-ink/80">{isAr ? l.arName : l.name}</td>
-                <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.isolated}</td>
+                <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{aloneForm(l.isolated)}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.initial}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.medial}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.final}</td>
@@ -253,7 +254,7 @@ export default async function ArabicLetterFormsPage({ params }: { params: Promis
             {letterForms.map((l) => (
               <tr key={l.name} className="border-b border-ink/10 hover:bg-white/5 transition">
                 <td className="py-2.5 px-3 text-ink/80 text-sm">{isAr ? l.arName : l.name}</td>
-                <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.isolated}</td>
+                <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{aloneForm(l.isolated)}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.initial}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.medial}</td>
                 <td className="py-2.5 px-3 text-center text-2xl text-ink" style={{ fontFamily: "var(--font-noto-naskh), sans-serif" }}>{l.final}</td>

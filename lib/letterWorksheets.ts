@@ -17,7 +17,7 @@
 
 import { letterGuide, type LetterGuideEntry } from "./letterGuide";
 import { dotsPhrase, letterDots } from "./letterDots";
-import { letterPositions } from "./letterWords";
+import { aloneForm, letterPositions } from "./letterWords";
 
 /** Pages in each standalone letter PDF: the tracing sheet + the colour-and-find sheet. */
 export const LETTER_PDF_PAGES = 2;
@@ -32,7 +32,7 @@ export function letterFormsOf(entry: LetterGuideEntry) {
   // ZWJ makes Chrome/the browser shape the glyph into its contextual form.
   const ZWJ = "‍";
   return [
-    { en: "Alone", ar: "منفرد", glyph: ch, joins: true },
+    { en: "Alone", ar: "منفرد", glyph: aloneForm(ch), joins: true },
     { en: "Start", ar: "أول", glyph: only ? ch : ch + ZWJ, joins: !only },
     { en: "Middle", ar: "وسط", glyph: only ? ZWJ + ch : ZWJ + ch + ZWJ, joins: !only },
     { en: "End", ar: "آخر", glyph: ZWJ + ch, joins: true },

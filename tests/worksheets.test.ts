@@ -1,5 +1,11 @@
+import { statSync } from "node:fs";
+import fileSizes from "@/lib/worksheet-files.json";
 import { describe, expect, it } from "vitest";
 import { animalsData, colorsData, numbersData, worksheetSets } from "@/lib/worksheets";
+
+it("shows the real size of every PDF", () => {
+  for (const [id, bytes] of Object.entries(fileSizes)) expect(statSync(`public/printables/${id}.pdf`).size, id).toBe(bytes);
+});
 
 describe("worksheet pack data", () => {
   it("has unique, URL-safe ids", () => {

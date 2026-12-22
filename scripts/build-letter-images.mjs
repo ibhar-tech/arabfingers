@@ -20,7 +20,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { letterGuide } from "../lib/letterGuide.ts";
-import { letterPositions } from "../lib/letterWords.ts";
+import { aloneForm, letterPositions } from "../lib/letterWords.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = join(ROOT, "public", "images", "letters");
@@ -34,7 +34,7 @@ const RIGHT_JOINING_ONLY = new Set(["ا", "د", "ذ", "ر", "ز", "و"]);
 const forms = (ch) => {
   const only = RIGHT_JOINING_ONLY.has(ch);
   return [
-    { ar: "منفرد", glyph: ch },
+    { ar: "منفرد", glyph: aloneForm(ch) },
     { ar: "أول", glyph: only ? ch : ch + ZWJ },
     { ar: "وسط", glyph: only ? ZWJ + ch : ZWJ + ch + ZWJ },
     { ar: "آخر", glyph: ZWJ + ch },

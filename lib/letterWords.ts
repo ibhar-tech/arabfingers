@@ -64,3 +64,9 @@ export function letterPositions(entry: LetterGuideEntry): LetterPositions {
   ];
   return { start, ...POSITIONS[entry.ar] };
 }
+
+/**
+ * The letter standing alone. Noto Naskh draws a lone ه in its joined shape (هـ), so
+ * the round one has to be asked for by its own code.
+ */
+export const aloneForm = (ch: string) => (ch === "ه" ? "\uFEE9" : ch);

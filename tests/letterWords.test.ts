@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { letterGuide } from "@/lib/letterGuide";
 import { bare, letterPositions, startsWithLetter } from "@/lib/letterWords";
+import { letterFormsOf } from "@/lib/letterWorksheets";
 
 describe("letter picture words by position", () => {
   for (const entry of letterGuide) {
@@ -28,4 +29,9 @@ describe("letter picture words by position", () => {
       }
     });
   }
+});
+
+it("shows ه alone as the round letter, not the joined shape the font picks for it", () => {
+  const ha = letterGuide.find((e) => e.ar === "ه")!;
+  expect(letterFormsOf(ha).map((f) => f.glyph)).toEqual(["\uFEE9", "ه\u200D", "\u200Dه\u200D", "\u200Dه"]);
 });
