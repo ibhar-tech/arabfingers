@@ -6,6 +6,8 @@ describe("the words of a search", () => {
     expect(normalize("الحُرُوفُ")).toBe(normalize("الحروف"));
     expect(normalize("أَرْنَبٌ إلى آخره")).toBe("ارنب الي اخره");
     expect(searchWords("مدرســة ‍ب‍")).toEqual(searchWords("مدرسة ب"));
+    // Transliteration, other languages' accents, and the digits of an Arabic keyboard.
+    expect(searchWords("bāʾ, Café «گربه» ١٢ ۳")).toEqual(["ba", "caf", "گرب", "12", "3"]);
   });
 
   it("finds an Arabic word behind its article and joined prepositions", () => {

@@ -69,7 +69,7 @@ describe("public/_headers", () => {
 
 describe("search for assistants", () => {
   it("reads the index once, and tries again after a failed read", async () => {
-    const page = { path: "/play", pdf: false, en: ["Letter game", "Tap a letter."], ar: ["لعبة", "المس حرفاً."], title: "letter gam", text: "" };
+    const page = { path: "/play", pdf: false, en: ["Letter game", "Tap a letter."], ar: ["لعبة", "المس حرفاً."], focus: 4, title: " letter gam ", text: "" };
     const ask = (fetch: () => Promise<Response>) => worker.fetch(new Request("https://www.arabfingers.site/.well-known/search?q=game"), { ASSETS: { fetch } });
     const broken = () => Promise.reject(new Error("no file"));
     await expect(ask(broken)).rejects.toThrow("no file");

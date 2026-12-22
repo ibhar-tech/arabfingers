@@ -66,7 +66,9 @@ automatic notices to Bing when a page changes.
 
 - Only the search and missing addresses run the Worker (100,000 a day free). Pages, copies, pictures and
   PDFs are plain files.
-- 10 ms of CPU per run on the free plan: keep the word index small enough to parse in 1–2 ms.
+- 10 ms of CPU per run on the free plan. The first version of the search took 2.8 ms, and 9 ms at worst
+  (measured on Cloudflare). Now the index holds words ready to look up, and `lib/search.mjs` names
+  characters by number, because preparing `\p{…}` rules alone cost over a millisecond.
 - `_headers` does not reach answers the Worker writes itself: the search sets its own.
 - Google does not read IndexNow; for Google the dates in `lib/contentDates.ts` still matter.
 - GitHub keeps the list for 90 days. After a longer pause the next push sends every page again.
