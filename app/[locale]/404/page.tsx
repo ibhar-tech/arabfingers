@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import NotFound from "../not-found";
 
 /**
- * The error page Cloudflare shows for any unknown address under /en or /ar: it
- * answers with the nearest 404.html and a 404 status (wrangler.jsonc).
+ * The error page for any unknown address under /en or /ar. worker/index.mjs sends
+ * it with a 404 status.
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

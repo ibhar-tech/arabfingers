@@ -54,7 +54,7 @@ Audio generation scripts (`scripts/generate-voiceovers-*.js`, `scripts/generate-
 
 ## Architecture in one paragraph
 
-Every page is statically prerendered for both locales at build time (`generateStaticParams`); there is no server-side data layer. All interactivity lives in client components backed by committed MP3/PDF assets. `store/useAppStore.ts` holds parent settings (persisted, partialized) plus per-session play state; `lib/progress.ts` owns star progress in localStorage. `public/_headers` sets HSTS, the security headers and cache times; `scripts/finish-export.mjs` writes the redirects for old addresses. `app/sitemap.ts` and `app/feed.xml` derive article dates from `lib/contentDates.ts`. `next build` exports plain files to `out/`, which Cloudflare serves without running any code.
+Every page is statically prerendered for both locales at build time (`generateStaticParams`); there is no server-side data layer. All interactivity lives in client components backed by committed MP3/PDF assets. `store/useAppStore.ts` holds parent settings (persisted, partialized) plus per-session play state; `lib/progress.ts` owns star progress in localStorage. `public/_headers` sets HSTS, the security headers and cache times; `scripts/finish-export.mjs` writes the redirects for old addresses. `app/sitemap.ts` and `app/feed.xml` derive article dates from `lib/contentDates.ts`. `next build` exports plain files to `out/`, which Cloudflare serves without running any code (`worker/index.mjs` answers only unknown addresses).
 
 ## Deployment
 
@@ -63,7 +63,7 @@ npm run preview   # build and serve out/ locally with Cloudflare's own file serv
 npm run deploy    # build and deploy via wrangler (pushing to main does this for you)
 ```
 
-`wrangler.jsonc` points at `out/` and picks the error pages. Deploys require Cloudflare credentials (`wrangler login` or `CLOUDFLARE_API_TOKEN`).
+`wrangler.jsonc` points at `out/`; `worker/index.mjs` runs only for addresses that match no file and sends the error page. Deploys require Cloudflare credentials (`wrangler login` or `CLOUDFLARE_API_TOKEN`).
 
 ## Conventions worth knowing
 

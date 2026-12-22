@@ -40,10 +40,10 @@ Recommended: A. A throwaway copy built all pages in 14 seconds and served them c
 ## Design
 
 1. **Build.** `next.config.ts` uses `output: "export"` and unoptimized images. `npm run build` is `next build`, then `scripts/finish-export.mjs`. Cloudflare keeps running `npm run build` and `npx wrangler deploy`.
-2. **Hosting.** `wrangler.jsonc` has only `assets`: directory `out`, `html_handling: "auto-trailing-slash"`, `not_found_handling: "404-page"`. No `main`, no bindings.
+2. **Hosting.** `wrangler.jsonc` has only `assets`: directory `out`, `html_handling: "auto-trailing-slash"`, plus a 17-line Worker that runs only for addresses matching no file.
 3. **Redirects.** `finish-export.mjs` writes `out/_redirects` from the exported pages: `/` to `/en`, `/games/count` to `/en/games/count`, and each address with a trailing slash to the one without. All 308. No wildcards, so PDFs under `/printables`, `/stories` and `/vegetables` are never caught. Cloudflare already redirects `http` and the bare domain before the Worker.
 4. **Headers.** The security headers move from `middleware.ts` to `public/_headers`. The full set goes on `/en`, `/ar` and everything below them. Other files get HSTS, `nosniff` and the referrer policy only, so PDFs still open and embed as they do today. Next's `.txt` data files get `X-Robots-Tag: noindex`.
-5. **Error pages.** `/en/404.html` and `/ar/404.html` are real exported pages, and `/404.html` covers the rest.
+5. **Error pages.** `/en/404.html` and `/ar/404.html` are real exported pages, and `/404.html` covers the rest. `worker/index.mjs` sends them with `no-store`. Cloudflare's own 404 handling kept the cache time of the folder, so a browser that asked for a picture just before it was published would have remembered "missing" for a year. Found while testing the preview.
 6. **Pictures.** The ten 1024 px JPG headers (620–840 KB) and the header logo relied on the resizer. They get WebP copies (7.3 MB down to 0.8 MB in total); the JPGs stay as the originals. The worksheet previews stay PNG: they are already small (25 KB on average), and Google Images knows their addresses.
 7. **Offline worker.** `sw.js` stops storing Next's `_rsc` data. Today it can answer with data from an older version of the site and fills the 50-entry offline store.
 8. **Removed.** `middleware.ts`, `open-next.config.ts`, `@opennextjs/cloudflare`, the `[...rest]` route.

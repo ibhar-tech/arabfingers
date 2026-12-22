@@ -32,6 +32,20 @@ test.describe("addresses", () => {
   });
 });
 
+test.describe("missing files", () => {
+  // A stored "not found" outlives the update that adds the file: it cost this
+  // site a broken install icon for a week, and it would last a year under
+  // /_next/static and /images.
+  for (const path of ["/_next/static/chunks/gone.js", "/images/gone.webp", "/printables/gone.pdf", "/gone", "/en/gone", "/ar/games/gone"]) {
+    test(`${path} is a 404 that nobody stores`, async ({ request }) => {
+      const res = await get(request, path);
+      expect(res.status()).toBe(404);
+      expect(res.headers()["cache-control"]).toBe("no-store");
+      expect(await res.text()).toContain(path.startsWith("/ar") ? "هذه الصفحة غير موجودة" : path.startsWith("/en") ? "This page doesn" : "Page not found");
+    });
+  }
+});
+
 test.describe("headers", () => {
   test("pages and their error pages carry the security headers once", async ({ request }) => {
     for (const path of ["/en", "/ar/printables", "/ar/no-such-page"]) {
