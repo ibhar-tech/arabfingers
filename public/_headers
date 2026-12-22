@@ -8,8 +8,8 @@
 
 # Pages, in both languages. Keep the four blocks identical (tested): "/en/*" does
 # not match "/en" itself. The type is spelled out because Cloudflare sends a bare
-# "text/html", which simple bots read as Latin-1 and turn Arabic into garbage. PDFs and pictures are left out on purpose, so teachers
-# can still embed them.
+# "text/html", which simple bots read as Latin-1 and turn Arabic into garbage.
+# PDFs and pictures are left out on purpose, so teachers can still embed them.
 #
 # The ad network (Adsterra) serves banners and native campaigns from rotating
 # random domains, so frame-src, connect-src and img-src accept any HTTPS origin.
