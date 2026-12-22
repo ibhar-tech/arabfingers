@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   output: "export",
   // No server means no picture resizer: ship every picture at its display size.
   images: { unoptimized: true },
+  // Cloudflare keeps .next/cache between builds. Once (22 Dec 2026) a build with that
+  // cache came out with an old stylesheet and no error, so every build starts clean.
+  experimental: { turbopackFileSystemCacheForBuild: false },
 };
 
 export default withNextIntl(nextConfig);
