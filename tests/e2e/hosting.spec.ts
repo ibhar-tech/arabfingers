@@ -74,6 +74,15 @@ test.describe("headers", () => {
     }
   });
 
+  test("link data arrives in one trip", async ({ page }) => {
+    // Next spells these addresses with "$", which Cloudflare redirects to "%24".
+    const trips: number[] = [];
+    page.on("response", (res) => { if (res.url().includes("$d$locale")) trips.push(res.status()); });
+    await page.goto("/en/games", { waitUntil: "networkidle" });
+    expect(trips.length).toBeGreaterThan(3);
+    expect(trips.filter((s) => s !== 200)).toEqual([]);
+  });
+
   test("Next's data files stay out of search results, the AI guide does not", async ({ request }) => {
     for (const path of ["/en.txt", "/en/printables.txt", "/ar/games/__next._tree.txt"]) {
       const res = await get(request, path);

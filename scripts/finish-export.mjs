@@ -16,13 +16,24 @@ export function redirectRules(pages) {
   return ["/ /en 308", ...bare, ...pages.map((p) => `/${p}/ /${p} 308`)];
 }
 
+/**
+ * Next asks for link data as "__next.$d$locale….txt". Cloudflare redirects every "$"
+ * to its "%24" spelling first, a wasted trip per link; a 200 rule serves the file at once.
+ * @param {string[]} files exported files, e.g. "en/games/__next.$d$locale.txt"
+ */
+export function dataRules(files) {
+  return files.filter((f) => f.includes("$")).map((f) => `/${f} /${f.replaceAll("$", "%24")} 200`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const pages = readdirSync("out", { recursive: true })
-    .map(String)
+  const files = readdirSync("out", { recursive: true }).map(String).sort();
+  const pages = files
     .filter((f) => /^(en|ar)(\/.+)?\.html$/.test(f) && !f.endsWith("/404.html"))
-    .map((f) => f.slice(0, -".html".length))
-    .sort();
+    .map((f) => f.slice(0, -".html".length));
   if (pages.length === 0) throw new Error("out/ holds no pages: run `next build` first");
-  writeFileSync("out/_redirects", redirectRules(pages).join("\n") + "\n");
-  console.log(`out/_redirects written for ${pages.length} pages`);
+  const rules = [...redirectRules(pages), ...dataRules(files)];
+  // About four per page, so room for some 500 pages. Cloudflare skips the rest without failing.
+  if (rules.length > 2000) throw new Error(`${rules.length} rules: Cloudflare reads only 2,000 (drop dataRules first, it only saves time)`);
+  writeFileSync("out/_redirects", rules.join("\n") + "\n");
+  console.log(`out/_redirects: ${rules.length} rules for ${pages.length} pages`);
 }

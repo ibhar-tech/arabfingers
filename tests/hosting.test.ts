@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
-import sitemap from "@/app/sitemap";
-import { redirectRules } from "@/scripts/finish-export.mjs";
+import { dataRules, redirectRules } from "@/scripts/finish-export.mjs";
 
 describe("redirects for addresses without a language", () => {
   it("sends the root, bare sections and trailing slashes to one address each", () => {
@@ -17,12 +16,10 @@ describe("redirects for addresses without a language", () => {
     ]);
   });
 
-  it("stays under Cloudflare's limit of 2,000 fixed rules", () => {
-    const pages = sitemap()
-      .map((e) => new URL(e.url).pathname.slice(1))
-      .filter((p) => /^(en|ar)(\/|$)/.test(p));
-    expect(pages.length).toBeGreaterThan(200);
-    expect(redirectRules(pages).length).toBeLessThan(2000);
+  it("serves Next's link data at once, without a redirect to its other spelling", () => {
+    expect(dataRules(["en/games/__next._tree.txt", "en/games/__next.$d$locale.games.__PAGE__.txt"])).toEqual([
+      "/en/games/__next.$d$locale.games.__PAGE__.txt /en/games/__next.%24d%24locale.games.__PAGE__.txt 200",
+    ]);
   });
 });
 
