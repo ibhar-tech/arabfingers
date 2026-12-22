@@ -283,7 +283,7 @@ export default async function FirstArabicWordsPage({ params }: { params: Promise
         items={isAr ? wordsFaqAr : wordsFaqEn}
       />
 
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="mb-8 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href={`/${locale}/learn/arabic-colors`} className="text-sm text-ink underline">
           {isAr ? "← الألوان بالعربية" : "← Arabic Colors"}
         </Link>

@@ -22,12 +22,12 @@ export function TableOfContents({ locale, items }: TableOfContentsProps) {
         {isAr ? "جدول المحتويات" : "Table of Contents"}
       </h2>
       <nav aria-label="Table of contents">
-        <ul className="space-y-1.5 text-sm">
+        <ul className="text-sm">
           {items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="font-semibold text-ink/70 hover:text-qalam transition-colors hover:underline"
+                className="block py-1.5 font-semibold text-ink/70 hover:text-qalam transition-colors hover:underline"
               >
                 {isAr ? "• " : "• "}{item.text}
               </a>

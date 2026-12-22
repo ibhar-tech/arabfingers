@@ -205,7 +205,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-3 border-t-2 border-ink/10 pt-6 text-sm">
+        <div className="mt-10 flex flex-wrap gap-x-5 border-t-2 border-ink/10 pt-3 text-sm *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/privacy`} className="font-bold text-ink/70 underline hover:text-qalam">
             {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
           </Link>

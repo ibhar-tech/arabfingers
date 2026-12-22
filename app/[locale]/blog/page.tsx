@@ -104,7 +104,7 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
         </p>
         <Link
           href={`/${locale}/learn`}
-          className="text-sm text-accent underline hover:text-accent/80 transition-colors"
+          className="inline-flex min-h-11 items-center text-sm text-accent underline hover:text-accent/80 transition-colors"
         >
           {isAr ? "استكشف جميع الأدلة ←" : "Explore all guides →"}
         </Link>

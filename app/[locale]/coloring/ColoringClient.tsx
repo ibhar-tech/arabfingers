@@ -11,6 +11,8 @@ import { coloringTopics, coloringSvg } from "@/lib/coloringTopics";
 import { coloringShapes } from "@/lib/coloringShapes";
 import { fillRegion } from "@/components/coloring/fillRegion";
 import { useAppStore } from "@/store/useAppStore";
+import { drawWithLetterFont, letterFont, letterInk } from "@/lib/games/letterFont";
+import { aloneForm } from "@/lib/letterWords";
 
 /**
  * Trace-and-colour sheet. One letter at a time on a paper-coloured stage, with a
@@ -72,6 +74,7 @@ export default function ColoringClient() {
   const topic = coloringTopics.find(candidate => candidate.id === topicId)!;
   const isLetter = topicId === "letters";
   const letter = arabicLetters[isLetter ? index : 0];
+  const shape = aloneForm(letter.ar);
   const picture = isLetter ? null : topic.pictures[index];
   const pictureCount = isLetter ? arabicLetters.length : topic.pictures.length;
   const pictureName = picture ? (isAr ? picture.ar : picture.en) : (isAr ? letter.arName : letter.enName);
@@ -132,15 +135,6 @@ export default function ColoringClient() {
      this so they cannot drift apart. */
   const anchor = useRef({ x: 0, y: 0, font: 0 });
 
-  /** Same font string everywhere, so outline, fill and scoring agree on the shape. */
-  const fontFor = useCallback((px: number) => {
-    const family =
-      typeof window === "undefined"
-        ? ""
-        : getComputedStyle(document.body).getPropertyValue("--font-noto-naskh").trim();
-    return `800 ${px}px ${family || '"Noto Naskh Arabic"'}, serif`;
-  }, []);
-
   /** Sets the backing store to device pixels so strokes are not soft on a phone. */
   const fitCanvas = useCallback((canvas: HTMLCanvasElement | null, width: number, height: number) => {
     if (!canvas || width === 0) return null;
@@ -175,8 +169,8 @@ export default function ColoringClient() {
     fitCanvas(paintRef.current, size.width, size.height);
     if (!ctx) return;
 
-    let cancelled = false;
     if (picture) {
+      let cancelled = false;
       const outlineImage = new Image();
       outlineImage.onload = () => {
         if (cancelled) return;
@@ -189,31 +183,27 @@ export default function ColoringClient() {
     }
 
     const render = () => {
-      if (cancelled) return;
       ctx.clearRect(0, 0, size.width, size.height);
-      ctx.font = fontFor(glyph.font);
+      ctx.font = letterFont(glyph.font);
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
 
-      const m = ctx.measureText(letter.ar);
-      const ascent = m.actualBoundingBoxAscent || glyph.font * 0.5;
-      const descent = m.actualBoundingBoxDescent || glyph.font * 0.2;
+      const ink = letterInk(shape);
       anchor.current = {
-        x: glyph.cx,
-        y: glyph.bandCenter + (ascent - descent) / 2,
+        x: glyph.cx + (ink.left - ink.width / 2) * glyph.font,
+        y: glyph.bandCenter + (ink.top - ink.height / 2) * glyph.font,
         font: glyph.font,
       };
       const { x, y } = anchor.current;
 
       // Faint tint inside the glyph so a child can see where to aim before colouring.
       ctx.fillStyle = "rgba(16, 163, 154, 0.035)";
-      ctx.fillText(letter.ar, x, y);
+      ctx.fillText(shape, x, y);
 
       ctx.lineWidth = Math.max(2, glyph.font * 0.007);
       ctx.strokeStyle = "#344b5a";
       ctx.setLineDash([]);
       ctx.lineJoin = "round";
-      ctx.strokeText(letter.ar, x, y);
+      ctx.strokeText(shape, x, y);
       ctx.setLineDash([]);
 
       buildMask();
@@ -229,11 +219,10 @@ export default function ColoringClient() {
       const octx = off.getContext("2d", { willReadFrequently: true });
       if (!octx) return;
 
-      octx.font = fontFor(glyph.font);
+      octx.font = letterFont(glyph.font);
       octx.textAlign = "center";
-      octx.textBaseline = "middle";
       octx.fillStyle = "#000";
-      octx.fillText(letter.ar, anchor.current.x, anchor.current.y);
+      octx.fillText(shape, anchor.current.x, anchor.current.y);
 
       const data = octx.getImageData(0, 0, off.width, off.height).data;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -253,14 +242,8 @@ export default function ColoringClient() {
       maskOffsets.current = Int32Array.from(inside);
     };
 
-    // Canvas cannot resolve a CSS variable font until the webfont has actually loaded.
-    if (document.fonts?.status === "loaded") render();
-    else document.fonts?.ready.then(render).catch(render);
-
-    return () => {
-      cancelled = true;
-    };
-  }, [letter.ar, picture, size, glyph, fitCanvas, fontFor]);
+    return drawWithLetterFont(shape, render);
+  }, [shape, picture, size, glyph, fitCanvas]);
 
   useEffect(() => {
     clearPaint();
@@ -324,7 +307,6 @@ export default function ColoringClient() {
       ctx.globalCompositeOperation = "source-over";
       ctx.font = `${brushSize * 2.6}px serif`;
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
       ctx.fillText(sticker, x, y);
       ctx.restore();
       return;
@@ -356,11 +338,10 @@ export default function ColoringClient() {
     if (!ctx) return;
     ctx.save();
     ctx.globalCompositeOperation = "source-over";
-    ctx.font = fontFor(anchor.current.font);
+    ctx.font = letterFont(anchor.current.font);
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
     ctx.fillStyle = color;
-    ctx.fillText(letter.ar, anchor.current.x, anchor.current.y);
+    ctx.fillText(shape, anchor.current.x, anchor.current.y);
     ctx.restore();
     score();
   };

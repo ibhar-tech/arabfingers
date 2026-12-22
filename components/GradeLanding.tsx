@@ -103,13 +103,13 @@ export function GradeLanding({ locale, grade }: { locale: string; grade: GradePa
               />
               <div className="min-w-0">
                 <h3 className="font-display text-base font-extrabold leading-snug text-ink">
-                  {i + 1}. <Link href={`/${locale}/printables/${p.id}`} className="underline-offset-4 hover:underline">{tt(p.set.titleEn, p.set.titleAr)}</Link>
+                  {i + 1}. <Link href={`/${locale}/printables/${p.id}`} className="-my-1 inline-block py-1 underline-offset-4 hover:underline">{tt(p.set.titleEn, p.set.titleAr)}</Link>
                 </h3>
                 <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/70">
                   {p.set.pages} {tt(p.set.pages === 1 ? "page" : "pages", "صفحة")} · {tt(p.set.ageEn, p.set.ageAr)}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">{tt(p.whyEn, p.whyAr)}</p>
-                <a href={`/printables/${p.id}.pdf`} download className="mt-2 inline-block text-sm font-bold text-ink underline underline-offset-4">
+                <a href={`/printables/${p.id}.pdf`} download className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-ink underline underline-offset-4">
                   ⬇ {tt("Download the PDF", "حمّل ملف PDF")}
                 </a>
               </div>

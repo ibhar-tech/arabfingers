@@ -223,7 +223,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-3 border-t-2 border-ink/10 pt-6 text-sm">
+        <div className="mt-10 flex flex-wrap gap-x-5 border-t-2 border-ink/10 pt-3 text-sm *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/terms`} className="font-bold text-ink/70 underline hover:text-qalam">
             {isAr ? "شروط الاستخدام" : "Terms of Use"}
           </Link>

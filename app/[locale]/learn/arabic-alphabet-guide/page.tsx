@@ -210,7 +210,7 @@ export default async function ArabicAlphabetGuide({ params }: { params: Promise<
                   monthly impressions never converted into clicks. */}
               <Link
                 href={`/${locale}/printables/letters/${l.enName.toLowerCase()}`}
-                className="inline-block text-sm font-bold text-teal-800 underline underline-offset-4"
+                className="inline-flex min-h-11 items-center text-sm font-bold text-teal-800 underline underline-offset-4"
               >
                 {isAr
                   ? `ورقة تتبّع حرف ال${l.arName} + النطق ←`

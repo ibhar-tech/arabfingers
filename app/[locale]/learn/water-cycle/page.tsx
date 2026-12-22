@@ -421,7 +421,7 @@ export default async function WaterCyclePage({ params }: { params: Promise<{ loc
       </section>
 
       {/* Nav links */}
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="mb-8 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href={`/${locale}/learn`} className="inline-flex min-h-11 items-center text-xs text-accent underline">
           {isAr ? "← العودة إلى قائمة الدروس" : "← Back to Learn Menu"}
         </Link>

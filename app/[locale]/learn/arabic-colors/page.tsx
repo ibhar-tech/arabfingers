@@ -411,7 +411,7 @@ export default async function ArabicColorsPage({ params }: { params: Promise<{ l
         items={isAr ? faqAr : faqEn}
       />
 
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="mb-8 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href={`/${locale}/learn/arabic-numbers`} className="text-sm text-ink underline">
           {isAr ? "← الأرقام العربية" : "← Arabic Numbers"}
         </Link>

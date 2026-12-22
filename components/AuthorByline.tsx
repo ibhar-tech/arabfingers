@@ -43,7 +43,7 @@ export function AuthorByline({ locale, datePublished, dateModified }: AuthorByli
       <div className="text-sm">
         <div className="text-ink/70 font-semibold">
           {isAr ? "بقلم " : "By "}
-          <Link href={`/${locale}/author`} className="font-extrabold text-ink hover:text-qalam transition">
+          <Link href={`/${locale}/author`} className="-my-1 inline-block py-1 font-extrabold text-ink hover:text-qalam transition">
             {AUTHOR_NAME}
           </Link>
         </div>

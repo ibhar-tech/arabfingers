@@ -264,7 +264,7 @@ export default async function ArabicNumbersPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="mb-8 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href={`/${locale}/learn/arabic-alphabet-guide`} className="text-sm text-ink underline">
           {isAr ? "← دليل الأبجدية العربية" : "← Arabic Alphabet Guide"}
         </Link>

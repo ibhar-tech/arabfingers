@@ -171,7 +171,7 @@ export default async function StoriesPage({ params }: Props) {
             "كل قصة مبنية من كلمات يعلّمها الموقع أصلاً. بعد القراءة، اطبع كتاب التلوين المرافق أو العبوا لعبة الحروف بالكلمات التي قابلتموها:",
           )}
         </p>
-        <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+        <div className="mt-4 flex flex-wrap gap-x-5 text-sm font-bold *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/printables/arabic-alphabet-coloring`} className="text-teal-800 underline underline-offset-4">
             ✏️ {tt("Alphabet coloring book", "كتاب تلوين الحروف")}
           </Link>

@@ -199,7 +199,7 @@ export default async function ArabicLanguageDayPage({ params }: { params: Promis
               </div>
               <p className="text-sm text-ink/80 leading-relaxed">{tt(a.en, a.ar)}</p>
               {a.link && (
-                <Link href={`/${locale}${a.link.href}`} className="mt-2 inline-block text-sm font-semibold text-ink underline">
+                <Link href={`/${locale}${a.link.href}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline">
                   {tt(a.link.en, a.link.ar)} →
                 </Link>
               )}

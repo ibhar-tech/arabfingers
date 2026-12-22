@@ -203,7 +203,7 @@ export default async function StoryPage({ params }: Props) {
             </Link>
           ))}
         </div>
-        <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
+        <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-bold *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/stories`} className="text-teal-800 underline underline-offset-4">
             ← {tt("All stories", "كل القصص")}
           </Link>

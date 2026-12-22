@@ -191,7 +191,7 @@ export default async function RamadanActivitiesPage({ params }: { params: Promis
               <h3 className="text-lg font-semibold text-ink mb-2">{i + 1}. {tt(a.titleEn, a.titleAr)}</h3>
               <p className="text-sm text-ink/80 leading-relaxed">{tt(a.en, a.ar)}</p>
               {a.link && (
-                <Link href={`/${locale}${a.link.href}`} className="mt-2 inline-block text-sm font-semibold text-ink underline">
+                <Link href={`/${locale}${a.link.href}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline">
                   {tt(a.link.en, a.link.ar)} →
                 </Link>
               )}

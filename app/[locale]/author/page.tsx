@@ -128,7 +128,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ locale:
           </p>
           <a
             href={`mailto:${AUTHOR_EMAIL}`}
-            className="mt-3 inline-block text-sm text-ink/70 underline hover:text-accent"
+            className="mt-1 inline-flex min-h-11 items-center text-sm text-ink/70 underline hover:text-accent"
             dir="ltr"
           >
             {AUTHOR_EMAIL}

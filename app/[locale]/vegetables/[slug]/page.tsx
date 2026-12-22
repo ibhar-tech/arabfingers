@@ -136,7 +136,7 @@ export default async function VegetablePage({ params }: Props) {
             </ul>
           </>
         )}
-        <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
+        <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-bold *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/vegetables`} className="text-teal-800 underline underline-offset-4">{tt("All vegetable friends", "كل الأصدقاء")}</Link>
           <Link href={`/${locale}/learn/arabic-fruits-vegetables`} className="text-teal-800 underline underline-offset-4">{tt("Fruit and vegetable names in Arabic", "أسماء الفواكه والخضروات")}</Link>
           <Link href={`/${locale}/printables/arabic-fruits-vegetables-coloring`} className="text-teal-800 underline underline-offset-4">{tt("Fruit and vegetable colouring book", "كتاب تلوين الفواكه والخضروات")}</Link>

@@ -106,7 +106,7 @@ function AuthorBlock({ isAr }: { isAr?: boolean }) {
     <div className="flex items-center gap-3 mt-2 mb-8 text-xs text-ink/70">
       <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-ink text-sm font-bold">IT</div>
       <div>
-        <Link href={`/${isAr ? "ar" : "en"}/author`} className="text-ink/70 font-medium hover:text-accent transition">IBHAR TECH LEARNING</Link>
+        <Link href={`/${isAr ? "ar" : "en"}/author`} className="-my-1 inline-block py-1 text-ink/70 font-medium hover:text-accent transition">IBHAR TECH LEARNING</Link>
         <span className="mx-2">·</span>
         <time dateTime="2026-05-05">{isAr ? "5 مايو 2026" : "May 5, 2026"}</time>
         <span className="mx-2">·</span>
@@ -257,7 +257,7 @@ function ContentEn() {
         </section>
       </div>
 
-      <div className="flex flex-wrap gap-3 mt-10 mb-4">
+      <div className="mt-8 mb-2 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href="/en/blog/screen-time-guidelines-arabic-learning" className="text-xs text-ink underline">← Screen Time Guide</Link>
         <Link href="/en/blog/arabic-calligraphy-for-kids" className="text-xs text-ink underline">Arabic Calligraphy →</Link>
       </div>
@@ -403,7 +403,7 @@ function ContentAr() {
         </section>
       </div>
 
-      <div className="flex flex-wrap gap-3 mt-10 mb-4">
+      <div className="mt-8 mb-2 flex flex-wrap gap-x-5 *:inline-flex *:min-h-11 *:items-center">
         <Link href="/ar/blog/screen-time-guidelines-arabic-learning" className="text-xs text-ink underline">← دليل وقت الشاشة</Link>
         <Link href="/ar/blog/arabic-calligraphy-for-kids" className="text-xs text-ink underline">الخط العربي للأطفال →</Link>
       </div>

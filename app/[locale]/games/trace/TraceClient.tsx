@@ -7,22 +7,25 @@ import confetti from "canvas-confetti";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { arabicLetters } from "@/lib/arabicMap";
 import { playLetterSound, primeLetterSounds } from "@/lib/letterSounds";
+import { aloneForm } from "@/lib/letterWords";
 import { award, getProgress } from "@/lib/progress";
 import { isTraceComplete, traceCoverage, TRACE_DONE_AT } from "@/lib/games/scoring";
+import { drawWithLetterFont, letterFont, letterInk } from "@/lib/games/letterFont";
+import { traceStart } from "@/lib/games/traceStart";
 import { useAppStore } from "@/store/useAppStore";
 
 /**
- * Trace-the-letter game. One glyph at a time as a dashed outline; the child draws
+ * Trace-the-letter game. One glyph at a time as a dotted outline; the child draws
  * over it with a finger and earns a star at ~70% coverage.
  *
  * The canvas mechanics (device-pixel backing store, the ink-bounds anchor that keeps
  * outline/mask/scoring aligned, and the sampled coverage mask) are the same proven
- * approach as the colouring sheet — this is the tracing variant: one pen, a fixed
- * brush, and a start hint, so it reads as writing practice rather than free colouring.
+ * approach as the colouring sheet — this is the tracing variant: one pen, one brush
+ * as wide as the letter's stroke, and a dot where the pen starts, so it reads as
+ * writing practice rather than free colouring.
  */
 
 const PEN = "#10a39a"; // qalam teal — high contrast on the cream canvas
-const BRUSH = 24;
 
 export default function TraceClient() {
   const params = useParams();
@@ -38,7 +41,8 @@ export default function TraceClient() {
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
   const [traced, setTraced] = useState<string[]>([]);
-  const [hint, setHint] = useState<{ x: number; y: number } | null>(null);
+  const [start, setStart] = useState<{ x: number; y: number } | null>(null);
+  const [started, setStarted] = useState(false);
 
   /* Pointer state lives in a ref: startDrawing sets it and calls draw() in the same
      tick, where a state value would still read the previous `false`. */
@@ -50,6 +54,7 @@ export default function TraceClient() {
   const anchor = useRef({ x: 0, y: 0, font: 0 });
 
   const letter = arabicLetters[index];
+  const shape = aloneForm(letter.ar);
 
   // The parent-panel Sound toggle must reach the games too, not just /play.
   // Imperative read: no re-render, and callbacks always see the current value.
@@ -74,23 +79,14 @@ export default function TraceClient() {
 
   const glyph = useMemo(() => {
     const { width, height } = size;
-    const top = 72;
+    const top = height < 480 ? 16 : 72; // on a phone's side, the letter goes between the corner buttons
     const bottom = height - 120;
-    const band = Math.max(120, bottom - top);
     return {
-      font: Math.min(width * 0.52, band * 0.96),
+      band: Math.max(120, bottom - top),
       cx: width / 2,
       bandCenter: (top + bottom) / 2,
     };
   }, [size]);
-
-  const fontFor = useCallback((px: number) => {
-    const family =
-      typeof window === "undefined"
-        ? ""
-        : getComputedStyle(document.body).getPropertyValue("--font-noto-naskh").trim();
-    return `800 ${px}px ${family || '"Noto Naskh Arabic"'}, serif`;
-  }, []);
 
   const fitCanvas = useCallback((canvas: HTMLCanvasElement | null, width: number, height: number) => {
     if (!canvas || width === 0) return null;
@@ -115,6 +111,7 @@ export default function TraceClient() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.restore();
     setProgress(0);
+    setStarted(false);
   }, []);
 
   useEffect(() => {
@@ -124,36 +121,36 @@ export default function TraceClient() {
     fitCanvas(paintRef.current, size.width, size.height);
     if (!ctx) return;
 
-    let cancelled = false;
-
     const render = () => {
-      if (cancelled) return;
       ctx.clearRect(0, 0, size.width, size.height);
-      ctx.font = fontFor(glyph.font);
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
 
-      const m = ctx.measureText(letter.ar);
-      const ascent = m.actualBoundingBoxAscent || glyph.font * 0.5;
-      const descent = m.actualBoundingBoxDescent || glyph.font * 0.2;
-      const right = m.actualBoundingBoxRight || glyph.font * 0.3;
-      anchor.current = { x: glyph.cx, y: glyph.bandCenter + (ascent - descent) / 2, font: glyph.font };
-      const { x, y } = anchor.current;
+      // Fit the ink, not the font size, so each letter fills the sheet. The last two
+      // caps keep Alef, a single line, in proportion with the others.
+      const ink = letterInk(shape);
+      const font = Math.min(
+        (size.width * 0.84) / ink.width,
+        (glyph.band * 0.92) / ink.height,
+        glyph.band * 1.2,
+        size.width * 1.3,
+      );
+      const x = glyph.cx + (ink.left - ink.width / 2) * font;
+      const y = glyph.bandCenter + (ink.top - ink.height / 2) * font;
+      anchor.current = { x, y, font };
 
-      // Faint tint so the child can see where to aim before the first stroke.
-      ctx.fillStyle = "rgba(42, 29, 78, 0.05)";
-      ctx.fillText(letter.ar, x, y);
-
-      ctx.lineWidth = Math.max(5, glyph.font * 0.02);
-      ctx.strokeStyle = "rgba(42, 29, 78, 0.5)";
-      ctx.setLineDash([glyph.font * 0.05, glyph.font * 0.045]);
-      ctx.lineJoin = "round";
-      ctx.strokeText(letter.ar, x, y);
+      // The road to follow: a soft body between two dotted edges.
+      ctx.font = letterFont(font);
+      ctx.fillStyle = "rgba(42, 29, 78, 0.09)";
+      ctx.fillText(shape, x, y);
+      ctx.lineWidth = Math.max(3, font * 0.011);
+      ctx.strokeStyle = "rgba(42, 29, 78, 0.6)";
+      ctx.lineCap = "round";
+      ctx.setLineDash([0, ctx.lineWidth * 2.3]);
+      ctx.strokeText(shape, x, y);
       ctx.setLineDash([]);
 
-      // Start hint near the top-right of the ink (Arabic is written right-to-left).
-      // A generic orientation cue, not a per-letter stroke order.
-      setHint({ x: x + right * 0.7, y: y - ascent * 0.7 });
+      const [right, down] = traceStart[letter.ar];
+      setStart({ x: x + right * font, y: y + down * font });
 
       buildMask();
     };
@@ -165,11 +162,10 @@ export default function TraceClient() {
       const octx = off.getContext("2d", { willReadFrequently: true });
       if (!octx) return;
 
-      octx.font = fontFor(glyph.font);
+      octx.font = letterFont(anchor.current.font);
       octx.textAlign = "center";
-      octx.textBaseline = "middle";
       octx.fillStyle = "#000";
-      octx.fillText(letter.ar, anchor.current.x, anchor.current.y);
+      octx.fillText(shape, anchor.current.x, anchor.current.y);
 
       const data = octx.getImageData(0, 0, off.width, off.height).data;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -191,13 +187,8 @@ export default function TraceClient() {
       maskOutside.current = Int32Array.from(outside);
     };
 
-    if (document.fonts?.status === "loaded") render();
-    else document.fonts?.ready.then(render).catch(render);
-
-    return () => {
-      cancelled = true;
-    };
-  }, [letter.ar, size, glyph, fitCanvas, fontFor]);
+    return drawWithLetterFont(shape, render);
+  }, [letter.ar, shape, size, glyph, fitCanvas]);
 
   useEffect(() => {
     clearPaint();
@@ -253,7 +244,8 @@ export default function TraceClient() {
     const ctx = paintRef.current?.getContext("2d");
     if (!ctx) return;
     ctx.globalCompositeOperation = "source-over";
-    ctx.lineWidth = BRUSH;
+    // About as wide as the letter's own stroke, so one careful pass fills it.
+    ctx.lineWidth = Math.max(20, anchor.current.font * 0.1);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.strokeStyle = PEN;
@@ -262,7 +254,7 @@ export default function TraceClient() {
       ctx.stroke();
     } else {
       ctx.beginPath();
-      ctx.arc(x, y, BRUSH / 2, 0, Math.PI * 2);
+      ctx.arc(x, y, ctx.lineWidth / 2, 0, Math.PI * 2);
       ctx.fillStyle = PEN;
       ctx.fill();
     }
@@ -279,7 +271,7 @@ export default function TraceClient() {
       // draw anyway
     }
     drawing.current = true;
-    setHint(null);
+    setStarted(true);
     const { x, y } = pointAt(event);
     paintAt(x, y, false);
   };
@@ -320,7 +312,7 @@ export default function TraceClient() {
       {/* Top bar */}
       <div className="absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-3">
         <div className="card-stock flex items-center gap-2 px-3 py-2">
-          <span className="font-arabic-display text-2xl leading-none text-ink">{letter.ar}</span>
+          <span data-testid="trace-letter" className="font-arabic-display text-2xl leading-none text-ink">{letter.ar}</span>
           <span className="text-sm font-extrabold text-ink/70">{isAr ? letter.arName : letter.enName}</span>
           <button
             type="button"
@@ -362,16 +354,15 @@ export default function TraceClient() {
       />
       <canvas ref={outlineRef} className="pointer-events-none absolute inset-0 z-20" />
 
-      {/* Start hint — pulsing ring where the child should begin */}
-      {hint && progress === 0 && !done && (
+      {/* The dot where the pen starts. The line under the sheet names it, so no words cover the letter. */}
+      {start && !started && !done && (
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2"
-          style={{ left: hint.x, top: hint.y }}
+          data-testid="trace-start"
+          className="pointer-events-none absolute z-20 h-6 w-6 -translate-x-1/2 -translate-y-1/2"
+          style={{ left: start.x, top: start.y }}
         >
-          <span className="cue-ping block h-6 w-6 rounded-full border-[3px] border-qalam bg-qalam/30" />
-          <span className="mt-1 block whitespace-nowrap text-[11px] font-extrabold text-qalam">
-            {isAr ? "ابدأ من هنا" : "Start here"}
-          </span>
+          <span className="cue-ping absolute inset-0 rounded-full bg-qalam" />
+          <span className="absolute inset-0 rounded-full border-[3px] border-white bg-qalam" />
         </div>
       )}
 
@@ -395,7 +386,7 @@ export default function TraceClient() {
             {isAr ? "→" : "←"}
           </button>
           <p className="text-center text-xs font-extrabold text-ink/70">
-            {isAr ? "تتبّع الحرف بإصبعك" : "Trace the letter with your finger"}
+            {isAr ? "ابدأ من النقطة الخضراء وتتبّع الحرف" : "Start at the green dot and trace the letter"}
           </p>
           <button
             type="button"

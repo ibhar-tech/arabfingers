@@ -14,6 +14,15 @@ export const NAV_LINKS = [
   { href: "/learn", labelEn: "For parents", labelAr: "للأهل" },
 ];
 
+/** The phone menu has room for the sections the desktop bar leaves to the footer. */
+const MENU_LINKS = [
+  ...NAV_LINKS.slice(0, -1),
+  { href: "/coloring", labelEn: "Coloring studio", labelAr: "مرسم التلوين" },
+  { href: "/vegetables", labelEn: "Vegetable friends", labelAr: "تعرّف على الخضار" },
+  { href: "/glossary", labelEn: "Arabic word list", labelAr: "قائمة الكلمات" },
+  ...NAV_LINKS.slice(-1),
+];
+
 export function SiteHeader({ locale }: { locale: string }) {
   const ar = locale === "ar";
   const pathname = usePathname();
@@ -51,7 +60,7 @@ export function SiteHeader({ locale }: { locale: string }) {
           <button ref={menuButtonRef} className="nav-menu" type="button" aria-label={ar ? "قائمة التنقل" : "Navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </nav>
-      {menuOpen && <nav id="mobile-navigation" className="mobile-navigation" aria-label={ar ? "قائمة الهاتف" : "Mobile navigation"}>{NAV_LINKS.map((link) => <Link key={link.href} href={`/${locale}${link.href}`} aria-current={isActive(link.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{ar ? link.labelAr : link.labelEn}</Link>)}</nav>}
+      {menuOpen && <nav id="mobile-navigation" className="mobile-navigation" aria-label={ar ? "قائمة الهاتف" : "Mobile navigation"}>{MENU_LINKS.map((link) => <Link key={link.href} href={`/${locale}${link.href}`} aria-current={isActive(link.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{ar ? link.labelAr : link.labelEn}</Link>)}</nav>}
     </header>
   );
 }

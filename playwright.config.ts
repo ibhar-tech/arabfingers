@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Browser smoke suite. Runs against a production build served by `next start`
+ * Browser smoke suite. Runs against a production build served by `wrangler dev`
  * (the webServer below starts it; `npm run build` must have completed first —
  * the CI workflow orders these correctly).
  */

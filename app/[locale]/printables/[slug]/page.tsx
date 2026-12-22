@@ -259,7 +259,7 @@ export default async function Page({ params }: Props) {
         </div>
         <Link
           href={`/${locale}/printables`}
-          className="mt-5 inline-block text-sm font-bold text-qalam underline underline-offset-4"
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-qalam underline underline-offset-4"
         >
           {tt("See all worksheets →", "← كلّ أوراق العمل")}
         </Link>

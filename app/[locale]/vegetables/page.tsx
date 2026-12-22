@@ -84,7 +84,7 @@ export default async function VegetablesPage({ params }: Props) {
             `في كل كتاب ${VEGETABLE_TABS.length} صفحات قصيرة لها ألسنة ملوّنة على الحافة. اضغطوا «استمع» ثم قولوا الجملة معاً. الصوت بالعربية أولاً، ويمكن تحويله إلى الإنجليزية. تعرّفوا على الخضار هنا، ثم ابحثوا عنها في المطبخ.`,
           )}
         </p>
-        <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
+        <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-bold *:inline-flex *:min-h-11 *:items-center">
           <Link href={`/${locale}/learn/arabic-fruits-vegetables`} className="text-teal-800 underline underline-offset-4">{tt("Fruit and vegetable names in Arabic", "أسماء الفواكه والخضروات")}</Link>
           <Link href={`/${locale}/printables/arabic-fruits-vegetables-coloring`} className="text-teal-800 underline underline-offset-4">{tt("Fruit and vegetable colouring book", "كتاب تلوين الفواكه والخضروات")}</Link>
         </div>

@@ -193,7 +193,7 @@ export default async function LetterOfTheWeekPage({ params }: { params: Promise<
                   <div className="mt-0.5 text-sm text-ink/80">
                     {words.map((w) => `${w.emoji} ${w.word}`).join("  ")}
                   </div>
-                  <a href={`/printables/letters/${p.slug}.pdf`} download className="mt-1 inline-block text-xs font-bold text-ink underline underline-offset-4">
+                  <a href={`/printables/letters/${p.slug}.pdf`} download className="inline-flex min-h-11 items-center text-xs font-bold text-ink underline underline-offset-4">
                     ⬇ {tt("Worksheet PDF", "ورقة العمل PDF")}
                   </a>
                 </div>

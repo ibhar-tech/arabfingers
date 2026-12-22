@@ -40,7 +40,7 @@ export function Breadcrumbs({ locale, crumbs }: BreadcrumbsProps) {
               {crumb.href && i < allCrumbs.length - 1 ? (
                 <Link
                   href={crumb.href}
-                  className="hover:text-qalam transition-colors"
+                  className="-my-3 inline-block py-3 transition-colors hover:text-qalam"
                 >
                   {crumb.label}
                 </Link>
