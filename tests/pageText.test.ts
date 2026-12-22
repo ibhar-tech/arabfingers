@@ -66,6 +66,12 @@ describe("the text copy of a page", () => {
     expect(text(`<p class="mt-2 whitespace-pre-line">Wash.\nGrate.</p><p>One\n   line</p>`)).toBe("Wash.\nGrate.\n\nOne line");
   });
 
+  it("says what a drawing shows when it has words in it", () => {
+    expect(text(`<svg role="img" aria-label="Planets"><circle/><text>The Sun's family</text><text>Venus</text></svg><a href="/en/a"><svg role="img" aria-label="Icon"><text>ب</text></svg><span>Next</span></a>`)).toBe(
+      `The Sun's family · Venus\n\n[Next](${SITE}/en/a)`,
+    );
+  });
+
   it("refuses a page without a title or a body, which would publish an empty copy", () => {
     expect(() => page("<p>No heading</p>")).toThrow(/en\/games\/count/);
   });

@@ -6,7 +6,7 @@ const SITE = "https://www.arabfingers.site";
 // Ads, controls and decoration. A section with a role description is the page-turning
 // book: its words stand in full below it. The breadcrumb repeats the address.
 const LEAVE_OUT =
-  'script, style, template, svg, button, label, input, select, textarea, .reading-ad-slot, .sr-only, [aria-hidden="true"], [aria-roledescription], nav[aria-label="Breadcrumb"]';
+  'script, style, template, svg:not([role="img"]), button, label, input, select, textarea, .reading-ad-slot, .sr-only, [aria-hidden="true"], [aria-roledescription], nav[aria-label="Breadcrumb"]';
 const INLINE = /^(a|abbr|b|bdi|br|cite|code|em|i|img|mark|q|small|span|strong|sub|sup|time|u)$/;
 
 const isText = (/** @type {Node} */ n) => n.nodeType === 3;
@@ -23,6 +23,7 @@ export function readPage(document, path) {
   const title = oneLine([...(main?.querySelector("h1")?.childNodes ?? [])].map((n) => n.textContent || " ").join(""));
   if (!main || !title) throw new Error(`/${path} has no <main> with a heading: its text copy would be empty`);
   for (const el of main.querySelectorAll(LEAVE_OUT)) el.remove();
+  for (const icon of main.querySelectorAll("svg")) if (!/\p{L}{2}/u.test(icon.textContent ?? "")) icon.remove();
 
   const full = (/** @type {string | null} */ href) => new URL(href ?? "", `${SITE}/${path}`).href;
 
@@ -96,6 +97,9 @@ export function readPage(document, path) {
     switch (el.localName) {
       case "a":
         return el.querySelector("h2, h3, h4") ? blocks(el, el) : [link(oneLine(blocks(el).join(" ")), el)];
+      // A drawing with words in it: the planets, a letter card.
+      case "svg":
+        return [[...el.querySelectorAll("text")].map((t) => oneLine(t.textContent ?? "")).join(" · ")];
       case "ul": case "ol": {
         const items = [...el.children].map((li) => inside(li).join("\n\n")).filter(Boolean);
         return [items.map((item, i) => (el.localName === "ol" ? `${i + 1}. ` : "- ") + item.replace(/\n(?=.)/g, el.localName === "ol" ? "\n   " : "\n  ")).join("\n")];

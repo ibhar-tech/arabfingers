@@ -66,9 +66,12 @@ automatic notices to Bing when a page changes.
 
 - Only the search and missing addresses run the Worker (100,000 a day free). Pages, copies, pictures and
   PDFs are plain files.
-- 10 ms of CPU per run on the free plan. The first version of the search took 2.8 ms, and 9 ms at worst
-  (measured on Cloudflare). Now the index holds words ready to look up, and `lib/search.mjs` names
-  characters by number, because preparing `\p{…}` rules alone cost over a millisecond.
+- 10 ms of CPU per run on the free plan. The first version of the search took 3.2 ms, and 11.6 ms at
+  worst (measured on Cloudflare); this one takes 1.4 and 7.2. The index holds words ready to look up, and
+  `lib/search.mjs` names characters by number, because preparing `\p{…}` rules alone cost over a
+  millisecond. At the limit one search answer is lost, never a page.
 - `_headers` does not reach answers the Worker writes itself: the search sets its own.
 - Google does not read IndexNow; for Google the dates in `lib/contentDates.ts` still matter.
 - GitHub keeps the list for 90 days. After a longer pause the next push sends every page again.
+- To go back to the version before this one: `npx wrangler rollback 1497d3f1-…` (see `wrangler deployments
+  list`), then revert the commits, because the next push would bring it back.
