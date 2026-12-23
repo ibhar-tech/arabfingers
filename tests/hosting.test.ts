@@ -110,6 +110,11 @@ describe("notices to Bing", () => {
     expect(keys).toHaveLength(1);
     expect(readFileSync(`public/${keys[0]}`, "utf8")).toBe(keys[0].slice(0, 32));
   });
+
+  // Bing asks for this file again from time to time; without it the owner loses the site's Bing reports.
+  it("keeps the file that proves the site to Bing Webmaster Tools", () => {
+    expect(readFileSync("public/BingSiteAuth.xml", "utf8")).toMatch(/^<\?xml version="1\.0"\?>\s*<users>\s*<user>[0-9A-F]{32}<\/user>\s*<\/users>\s*$/);
+  });
 });
 
 describe("offline worker", () => {
